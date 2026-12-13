@@ -12,10 +12,10 @@ export function CustomerMarquee() {
     <section className="py-12 bg-[var(--toggle-active)]/60 border-y border-[var(--ink)]/10 overflow-hidden relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-6 text-center space-y-1">
         <span className="text-xs font-mono text-[var(--accent-green)] font-bold">
-          Trusted Across India
+          Trusted Across India &amp; Worldwide
         </span>
-        <h3 className="text-base sm:text-lg font-bold text-[var(--ink)]">
-          Powering Retail Counters &amp; Restaurant Floors Nationwide
+        <h3 className="text-lg sm:text-xl font-normal text-[var(--ink)]">
+          Powering Retail Counters, Restaurants &amp; Fleet Teams
         </h3>
       </div>
 
@@ -24,7 +24,7 @@ export function CustomerMarquee() {
           {verifiedReviews.map((review) => (
             <div
               key={review.id}
-              className="mx-3 p-4 rounded-2xl bg-[var(--toggle-active)] border border-[var(--ink)]/10 shadow-xs hover:border-[var(--accent-green)]/40 hover:shadow-md transition-colors flex flex-col justify-between w-72 sm:w-80 shrink-0"
+              className="mx-3 p-4 rounded-2xl bg-[var(--toggle-active)] border border-[var(--track-beige)] hover:border-[var(--ink)] transition-colors flex flex-col justify-between w-72 sm:w-80 shrink-0"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
@@ -33,17 +33,17 @@ export function CustomerMarquee() {
                       <Star
                         key={i}
                         className={`w-3.5 h-3.5 ${
-                          i < review.rating ? "text-[var(--accent-lavender)] fill-[var(--accent-green)]" : "text-[var(--toggle-active)]"
+                          i < review.rating ? "text-[var(--accent-green)] fill-[var(--accent-green)]" : "text-[var(--track-beige)]"
                         }`}
                       />
                     ))}
                   </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[var(--accent-green)]/5 text-[var(--ink)] font-semibold">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[var(--bg-cream)] border border-[var(--track-beige)] text-[var(--ink)] font-semibold">
                     {review.product}
                   </span>
                 </div>
 
-                <p className="text-xs text-[var(--ink)]/85 font-medium line-clamp-2 italic">
+                <p className="text-sm font-serif text-[var(--ink)] leading-snug line-clamp-2 italic">
                   &ldquo;{review.title}&rdquo;
                 </p>
               </div>

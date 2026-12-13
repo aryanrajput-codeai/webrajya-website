@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import {
   Menu,
   X,
@@ -36,6 +36,7 @@ export function Navbar() {
   const [mobileMenuPathname, setMobileMenuPathname] = useState<string | null>(null);
   const pathname = usePathname();
   const mobileMenuOpen = mobileMenuPathname === pathname;
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -81,12 +82,23 @@ export function Navbar() {
                 <Link
                   key={tab.href}
                   href={tab.href}
-                  className={`px-3.5 py-1 rounded-full text-[13px] font-medium transition-colors duration-150 ${
+                  className={`relative z-10 px-3.5 py-1 rounded-full text-[13px] font-medium transition-colors duration-150 ${
                     isActive
-                      ? "bg-[var(--toggle-active)] text-[var(--ink)] font-semibold shadow-xs"
+                      ? "text-[var(--ink)] font-semibold"
                       : "text-[var(--text-muted)] hover:text-[var(--ink)]"
                   }`}
                 >
+                  {isActive && (
+                    <motion.span
+                      layoutId="navbarProductPill"
+                      transition={
+                        shouldReduceMotion
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 450, damping: 32 }
+                      }
+                      className="absolute inset-0 rounded-full bg-[var(--toggle-active)] shadow-xs -z-10"
+                    />
+                  )}
                   {tab.label}
                 </Link>
               );

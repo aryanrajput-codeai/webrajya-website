@@ -12,12 +12,15 @@ export function DailyCashManagementSection() {
     50: 16
   });
 
+  const [shopExpense, setShopExpense] = useState(250);
+
   const countedTotal = Object.entries(denominations).reduce(
     (acc, [val, count]) => acc + (Number(val) * count),
     0
   );
 
-  const expectedCash = 17000;
+  const grossCashSales = 17250;
+  const expectedCash = grossCashSales - shopExpense;
   const difference = countedTotal - expectedCash;
 
   const PILLARS = [
@@ -106,8 +109,32 @@ export function DailyCashManagementSection() {
             ))}
           </div>
 
+          {/* Shop Expenses Petty Cash Strip */}
+          <div className="p-3.5 rounded-2xl bg-[var(--toggle-active)] border border-[var(--track-beige)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono">
+            <div>
+              <span className="font-semibold text-[var(--ink)] block">Shop Expenses (Petty Cash Outflow)</span>
+              <span className="text-[11px] text-[var(--text-muted)]">Auto-deducted from expected drawer cash</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {[0, 150, 250, 500].map((amt) => (
+                <button
+                  key={amt}
+                  type="button"
+                  onClick={() => setShopExpense(amt)}
+                  className={`px-2.5 py-1 rounded-lg border text-xs tabular-nums transition-colors cursor-pointer ${
+                    shopExpense === amt
+                      ? "bg-[var(--accent-lavender)] text-[var(--ink-on-lavender)] border-[var(--ink)] font-semibold"
+                      : "bg-[var(--bg-cream)] text-[var(--text-muted)] border-[var(--track-beige)] hover:border-[var(--ink)]"
+                  }`}
+                >
+                  {amt === 0 ? "₹0" : `-₹${amt}`}
+                </button>
+              ))}
+            </div>
+          </div>
+
           {/* Reconciliation Box */}
-          <div className="p-4 rounded-2xl bg-[var(--toggle-active)] border border-[var(--track-beige)] font-mono text-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="p-4 rounded-2xl bg-[var(--toggle-active)] border border-[var(--track-beige)] font-mono text-xs flex flex-col sm:flex-row items-center justify-between gap-4 tabular-nums">
             <div>
               <span className="text-[var(--text-muted)] text-[11px] block">Calculated Counter Cash:</span>
               <span className="text-xl font-medium text-[var(--ink)]">
@@ -116,7 +143,7 @@ export function DailyCashManagementSection() {
             </div>
 
             <div>
-              <span className="text-[var(--text-muted)] text-[11px] block">Expected System Sales:</span>
+              <span className="text-[var(--text-muted)] text-[11px] block">Expected (Sales − Expenses):</span>
               <span className="text-base font-bold text-[var(--text-muted)]">
                 ₹{expectedCash.toLocaleString("en-IN")}
               </span>

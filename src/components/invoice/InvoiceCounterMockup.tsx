@@ -43,6 +43,7 @@ export function InvoiceCounterMockup() {
   const [paymentMode, setPaymentMode] = useState<"cash" | "upi" | "card" | "khata">("cash");
   const [billPrinted, setBillPrinted] = useState(false);
   const [isOfflineMode, setIsOfflineMode] = useState(false);
+  const [showReceipt, setShowReceipt] = useState(false);
 
   const updateQty = (id: string, delta: number) => {
     setItems(prev =>
@@ -263,35 +264,76 @@ export function InvoiceCounterMockup() {
         {/* Right Side: Totals, Payment Method & Print Action (4 cols) */}
         <div className="lg:col-span-4 p-4 sm:p-6 flex flex-col justify-between bg-[var(--toggle-active)] space-y-6">
           <div className="space-y-4">
-            <span className="text-xs font-mono text-[var(--text-muted)] font-bold block pb-1 border-b border-[var(--track-beige)]">
-              Bill Summary
-            </span>
-
-            {/* Breakdown */}
-            <div className="space-y-2 text-xs font-mono">
-              <div className="flex justify-between text-[var(--text-muted)]">
-                <span>Items Subtotal:</span>
-                <span>₹{rawSubtotal}</span>
-              </div>
-              {totalDiscount > 0 && (
-                <div className="flex justify-between text-[var(--accent-green)] font-semibold">
-                  <span>Discounts Applied:</span>
-                  <span>-₹{Math.round(totalDiscount)}</span>
-                </div>
-              )}
-              <div className="flex justify-between text-[var(--text-muted)]">
-                <span>Estimated Taxes (GST):</span>
-                <span>+₹{Math.round(totalGST)}</span>
-              </div>
-
-              {/* Grand Total Callout */}
-              <div className="pt-3 pb-1 border-t-2 border-[var(--ink)] flex justify-between items-baseline">
-                <span className="font-bold text-sm text-[var(--ink)]">Net Payable</span>
-                <span className="text-3xl font-medium text-[var(--accent-green)]">
-                  ₹{grandTotal.toLocaleString("en-IN")}
-                </span>
-              </div>
+            <div className="flex items-center justify-between pb-1.5 border-b border-[var(--track-beige)] gap-2">
+              <span className="text-xs font-mono text-[var(--text-muted)] font-bold">
+                {showReceipt ? "80mm Thermal Receipt" : "Bill Summary"}
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowReceipt((prev) => !prev)}
+                className="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-lg bg-[var(--bg-cream)] border border-[var(--track-beige)] hover:border-[var(--ink)] text-[var(--ink)] transition-colors cursor-pointer"
+              >
+                {showReceipt ? "View Summary" : "Preview 80mm Receipt"}
+              </button>
             </div>
+
+            {showReceipt ? (
+              <div className="p-3.5 rounded-xl bg-[var(--bg-cream)] border border-dashed border-[var(--ink)]/30 font-mono text-[11px] space-y-2 tabular-nums">
+                <div className="text-center border-b border-dashed border-[var(--track-beige)] pb-2">
+                  <div className="font-bold text-[var(--ink)]">WEBRAJYA RETAIL</div>
+                  <div className="text-[10px] text-[var(--text-muted)]">Inv #WR-IN-2026-0418</div>
+                </div>
+                <div className="space-y-1">
+                  {items.map((item) => {
+                    const mrp = Math.round(item.price * 1.1);
+                    const lineTotal = Math.round(item.qty * item.price * (1 - item.discountPct / 100));
+                    return (
+                      <div key={item.id} className="flex justify-between gap-2">
+                        <span className="truncate text-[var(--ink)]">{item.qty}× {item.name}</span>
+                        <span className="shrink-0 text-[var(--ink)]">
+                          <span className="line-through text-[var(--text-label)] mr-1">₹{mrp * item.qty}</span>
+                          ₹{lineTotal}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+                <div className="border-t border-dashed border-[var(--track-beige)] pt-1.5 flex justify-between font-bold text-[var(--ink)]">
+                  <span>NET PAYABLE</span>
+                  <span>₹{grandTotal.toLocaleString("en-IN")}</span>
+                </div>
+                <div className="p-2 rounded-lg bg-[var(--accent-lavender)] text-[var(--ink-on-lavender)] font-bold flex justify-between">
+                  <span>YOU SAVED ON MRP</span>
+                  <span>₹{Math.max(19, Math.round(rawSubtotal * 0.1 + totalDiscount)).toLocaleString("en-IN")}</span>
+                </div>
+              </div>
+            ) : (
+              /* Breakdown */
+              <div className="space-y-2 text-xs font-mono tabular-nums">
+                <div className="flex justify-between text-[var(--text-muted)]">
+                  <span>Items Subtotal:</span>
+                  <span>₹{rawSubtotal}</span>
+                </div>
+                {totalDiscount > 0 && (
+                  <div className="flex justify-between text-[var(--accent-green)] font-semibold">
+                    <span>Discounts Applied:</span>
+                    <span>-₹{Math.round(totalDiscount)}</span>
+                  </div>
+                )}
+                <div className="flex justify-between text-[var(--text-muted)]">
+                  <span>Estimated Taxes (GST):</span>
+                  <span>+₹{Math.round(totalGST)}</span>
+                </div>
+
+                {/* Grand Total Callout */}
+                <div className="pt-3 pb-1 border-t-2 border-[var(--ink)] flex justify-between items-baseline">
+                  <span className="font-bold text-sm text-[var(--ink)]">Net Payable</span>
+                  <span className="text-3xl font-medium text-[var(--accent-green)]">
+                    ₹{grandTotal.toLocaleString("en-IN")}
+                  </span>
+                </div>
+              </div>
+            )}
 
             {/* Payment Mode Selector */}
             <div className="space-y-2 pt-2">

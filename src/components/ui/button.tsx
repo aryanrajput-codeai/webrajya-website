@@ -8,11 +8,11 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-[var(--accent-lavender)] text-[var(--ink-on-lavender)] border-2 border-[var(--ink)] hover:-translate-y-px",
-        primary: "bg-[var(--accent-lavender)] text-[var(--ink-on-lavender)] border-2 border-[var(--ink)] hover:-translate-y-px",
-        cta: "bg-[var(--accent-lavender)] text-[var(--ink-on-lavender)] border-2 border-[var(--ink)] hover:-translate-y-px",
-        secondary: "bg-[var(--toggle-active)] text-[var(--ink)] border border-[var(--track-beige)] hover:-translate-y-px",
-        outline: "bg-transparent text-[var(--ink)] border-2 border-[var(--ink)] hover:-translate-y-px",
+        default: "bg-[var(--accent-lavender)] text-[var(--ink-on-lavender)] border-2 border-[var(--ink)] hover:-translate-y-px active:translate-y-px",
+        primary: "bg-[var(--accent-lavender)] text-[var(--ink-on-lavender)] border-2 border-[var(--ink)] hover:-translate-y-px active:translate-y-px",
+        cta: "bg-[var(--accent-lavender)] text-[var(--ink-on-lavender)] border-2 border-[var(--ink)] hover:-translate-y-px active:translate-y-px",
+        secondary: "bg-[var(--toggle-active)] text-[var(--ink)] border border-[var(--track-beige)] hover:-translate-y-px active:translate-y-px",
+        outline: "bg-transparent text-[var(--ink)] border-2 border-[var(--ink)] hover:-translate-y-px active:translate-y-px",
         ghost: "text-[var(--ink)] hover:bg-[var(--track-beige)]/40",
         pos: "bg-[var(--accent-lavender)] text-[var(--ink-on-lavender)] border-2 border-[var(--ink)] hover:-translate-y-px",
         invoice: "bg-[var(--accent-lavender)] text-[var(--ink-on-lavender)] border-2 border-[var(--ink)] hover:-translate-y-px",
