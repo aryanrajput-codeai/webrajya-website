@@ -20,12 +20,12 @@ export const buttonVariants = cva(
         link: "text-[var(--ink)] underline-offset-4 hover:underline"
       },
       size: {
-        default: "text-sm px-4 py-2 gap-2 h-10",
-        xs: "text-xs px-2.5 py-1 gap-1 h-7 rounded-lg",
-        sm: "text-xs px-3.5 py-1.5 gap-1.5 h-8.5 rounded-lg",
-        md: "text-sm px-4 py-2.5 gap-2 h-10 rounded-xl",
-        lg: "text-base px-6 py-3 gap-2.5 h-12 rounded-xl",
-        xl: "text-lg px-7 py-3.5 gap-3 h-14 rounded-2xl",
+        default: "text-sm px-4 py-2 gap-2 min-h-10 h-auto",
+        xs: "text-xs px-2.5 py-1 gap-1 min-h-7 h-auto rounded-lg",
+        sm: "text-xs px-3.5 py-1.5 gap-1.5 min-h-8.5 h-auto rounded-lg",
+        md: "text-sm px-4 py-2.5 gap-2 min-h-10 h-auto rounded-xl",
+        lg: "text-base px-6 py-3 gap-2.5 min-h-12 h-auto rounded-xl",
+        xl: "text-lg px-7 py-3.5 gap-3 min-h-14 h-auto rounded-2xl",
         icon: "h-9 w-9 p-0 rounded-lg",
         "icon-xs": "h-6 w-6 p-0 rounded-md",
         "icon-sm": "h-7 w-7 p-0 rounded-md",

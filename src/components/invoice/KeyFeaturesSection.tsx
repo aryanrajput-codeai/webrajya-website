@@ -106,8 +106,8 @@ export function KeyFeaturesSection() {
   ];
 
   return (
-    <section id="key-features" className="py-24 bg-[var(--bg-cream)] border-t border-[var(--track-beige)] relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
+    <section id="key-features" className="py-12 sm:py-20 bg-[var(--bg-cream)] border-t border-[var(--track-beige)] relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10 sm:space-y-16">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">

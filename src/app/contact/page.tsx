@@ -250,7 +250,7 @@ export default function ContactPage() {
                   placeholder="Tell us about your billing setup, current software, or questions..."
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full px-3 py-2 text-sm rounded-xl border border-[var(--track-beige)] bg-[var(--toggle-active)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-green)]"
+                  className="w-full px-3 py-2 text-base sm:text-sm rounded-xl min-h-[44px] border border-[var(--track-beige)] bg-[var(--toggle-active)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-green)]"
                 />
               </div>
 

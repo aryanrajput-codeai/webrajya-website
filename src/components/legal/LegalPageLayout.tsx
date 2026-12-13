@@ -25,10 +25,10 @@ export function LegalPageLayout({
   children
 }: LegalPageLayoutProps) {
   return (
-    <div className="min-h-screen bg-[var(--bg-cream)]/50 text-[var(--ink)]">
+    <div className="min-h-screen bg-[var(--bg-cream)]/50 text-[var(--ink)] pt-20 sm:pt-24">
       {/* Draft banner while pending legal counsel review */}
       {!LEGAL_CONFIG.LEGAL_APPROVED && (
-        <div className="bg-[var(--accent-lavender)] border-b border-[var(--track-beige)] text-[var(--accent-green)] px-4 py-3 sticky top-0 z-40 shadow-sm">
+        <div className="bg-[var(--accent-lavender)] border-y border-[var(--track-beige)] text-[var(--accent-green)] px-4 py-3">
           <div className="max-w-[760px] mx-auto flex items-start gap-3 text-sm">
             <AlertCircle className="w-5 h-5 text-[var(--accent-green)] shrink-0 mt-0.5" />
             <div>

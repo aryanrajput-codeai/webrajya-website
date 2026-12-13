@@ -26,7 +26,7 @@ export function PosHero({ onBookDemoClick }: PosHeroProps) {
         
         {/* Hero Header */}
         <div className="text-center max-w-4xl mx-auto space-y-6">
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-medium text-[var(--ink)] tracking-tight leading-[1.08]">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-medium text-[var(--ink)] tracking-tight leading-[1.08]">
             The Lightning-Fast Restaurant POS <br />
             <span className="text-[var(--accent-green)]">
               Built for Zero-Lag Cashier Speed.

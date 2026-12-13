@@ -44,8 +44,8 @@ export function DailyCashManagementSection() {
   ];
 
   return (
-    <section id="daily-cash" className="py-24 bg-[var(--toggle-active)] border-t border-[var(--track-beige)] relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
+    <section id="daily-cash" className="py-12 sm:py-20 bg-[var(--toggle-active)] border-t border-[var(--track-beige)] relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10 sm:space-y-16">
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
@@ -58,23 +58,23 @@ export function DailyCashManagementSection() {
         </div>
 
         {/* 4 Pillars Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {PILLARS.map(p => (
             <div
               key={p.title}
-              className="p-6 rounded-3xl bg-[var(--bg-cream)] border border-[var(--track-beige)] shadow-xs hover:border-[var(--accent-green)]/40 hover:shadow-md transition-colors space-y-3"
+              className="p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl bg-[var(--bg-cream)] border border-[var(--track-beige)] hover:border-[var(--ink)] transition-colors space-y-2 sm:space-y-3"
             >
-              <div className="w-10 h-10 rounded-2xl bg-[var(--toggle-active)] border border-[var(--track-beige)] flex items-center justify-center shadow-xs">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[var(--toggle-active)] border border-[var(--track-beige)] flex items-center justify-center">
                 {p.icon}
               </div>
-              <h3 className="text-base font-bold text-[var(--ink)]">{p.title}</h3>
-              <p className="text-xs text-[var(--text-muted)] leading-relaxed">{p.desc}</p>
+              <h3 className="text-sm sm:text-base font-medium text-[var(--ink)] leading-snug">{p.title}</h3>
+              <p className="text-[11px] sm:text-xs text-[var(--text-muted)] leading-relaxed">{p.desc}</p>
             </div>
           ))}
         </div>
 
         {/* Interactive Denomination Counter Preview */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-[var(--bg-cream)] border border-[var(--track-beige)] max-w-3xl mx-auto space-y-6">
+        <div className="p-4 sm:p-10 rounded-2xl sm:rounded-3xl bg-[var(--bg-cream)] border border-[var(--track-beige)] max-w-3xl mx-auto space-y-4 sm:space-y-6">
           <div className="flex items-center justify-between pb-4 border-b border-[var(--track-beige)] flex-wrap gap-2">
             <div>
               <h3 className="text-lg font-bold text-[var(--ink)]">Denomination Cash Counter Tool</h3>

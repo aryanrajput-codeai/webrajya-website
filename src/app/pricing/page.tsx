@@ -174,19 +174,19 @@ function PricingContent() {
               return (
                 <Card
                   key={plan.id}
-                  className="rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-colors bg-[var(--toggle-active)] border border-[var(--track-beige)]/90 shadow-sm hover:shadow-md relative"
+                  className="rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 flex flex-col justify-between transition-colors bg-[var(--toggle-active)] border border-[var(--track-beige)] relative"
                 >
                   <div className="flex-1 flex flex-col">
                     {/* Aligned Badge Slot */}
-                    <div className="h-6 flex items-center mb-2">
+                    <div className="min-h-6 flex items-center mb-2">
                       {isEarlyLifetime ? (
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[var(--accent-green)] text-[var(--toggle-active)]">
-                          <Flame className="w-3 h-3" />
-                          Limited · 50 Slots
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[var(--accent-green)] text-[var(--toggle-active)] whitespace-nowrap">
+                          <Flame className="w-3 h-3 shrink-0" />
+                          <span>{LAUNCH_CONFIG.EARLY_LIFETIME_SLOTS_REMAINING} Slots</span>
                         </span>
                       ) : isYearly ? (
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[var(--accent-green)]/10 text-[var(--accent-green)] border border-[var(--accent-green)]/20">
-                          <Sparkles className="w-3 h-3" /> Most Popular
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[var(--accent-green)]/10 text-[var(--accent-green)] border border-[var(--accent-green)]/20 whitespace-nowrap">
+                          <Sparkles className="w-3 h-3 shrink-0" /> Popular
                         </span>
                       ) : (
                         <div className="h-6" aria-hidden="true" />
@@ -195,28 +195,28 @@ function PricingContent() {
 
                     {/* Aligned Plan Name & Tagline */}
                     <div>
-                      <h3 className="text-2xl font-medium text-[var(--ink)] tracking-tight">
+                      <h3 className="text-base sm:text-2xl font-medium text-[var(--ink)] tracking-tight">
                         {plan.name}
                       </h3>
-                      <p className="text-xs text-[var(--text-muted)] mt-1 h-9 line-clamp-2 leading-relaxed">
+                      <p className="text-[11px] sm:text-xs text-[var(--text-muted)] mt-1 line-clamp-2 leading-snug sm:leading-relaxed">
                         {plan.tagline}
                       </p>
                     </div>
 
                     {/* Clean Open Price Section (No heavy box) */}
-                    <div className="pt-4 pb-4 border-b border-[var(--track-beige)] flex flex-col justify-end min-h-[125px]">
+                    <div className="pt-3 pb-3 sm:pt-4 sm:pb-4 border-b border-[var(--track-beige)] flex flex-col justify-end sm:min-h-[125px]">
                       <div className="h-4 flex items-center">
                         {plan.formattedRegularPrice ? (
-                          <span className="text-xs line-through text-[var(--text-label)]">
+                          <span className="text-[10px] sm:text-xs line-through text-[var(--text-label)] tabular-nums">
                             Regular {plan.formattedRegularPrice}
                           </span>
                         ) : (
-                          <span className="invisible text-xs">Regular</span>
+                          <span className="invisible text-[10px] sm:text-xs">Regular</span>
                         )}
                       </div>
 
-                      <div className="flex items-baseline gap-1.5 my-1">
-                        <span className="text-3xl sm:text-4xl font-medium text-[var(--ink)] tracking-tight leading-none">
+                      <div className="flex flex-wrap items-baseline gap-1 sm:gap-1.5 my-1">
+                        <span className="text-xl sm:text-4xl font-medium text-[var(--ink)] tracking-tight leading-none tabular-nums">
                           {plan.formattedPrice}
                         </span>
                         <span className="text-xs font-semibold text-[var(--text-muted)]">
@@ -224,12 +224,12 @@ function PricingContent() {
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-2 mt-0.5 h-6">
-                        <span className="text-xs font-bold text-[var(--text-muted)]">
+                      <div className="flex flex-wrap items-center gap-1.5 mt-1 min-h-6">
+                        <span className="text-[11px] sm:text-xs font-bold text-[var(--text-muted)]">
                           {plan.effectiveMonthlyCost}
                         </span>
                         {plan.savingsText && (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-[var(--accent-lavender)] text-[var(--accent-green)] border border-[var(--track-beige)]">
+                          <span className="inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded-md text-[10px] font-bold bg-[var(--accent-lavender)] text-[var(--accent-green)] border border-[var(--track-beige)] whitespace-nowrap">
                             {isEarlyLifetime ? "Save ₹6,000" : "Save 17%"}
                           </span>
                         )}
@@ -241,11 +241,11 @@ function PricingContent() {
                     </div>
 
                     {/* Features List */}
-                    <div className="pt-4 space-y-2.5 flex-1">
+                    <div className="pt-3 sm:pt-4 space-y-2 flex-1">
                       <span className="text-[10px] font-mono text-[var(--text-label)] font-bold block">
                         Included:
                       </span>
-                      <ul className="space-y-2 text-xs text-[var(--text-muted)] min-h-[150px]">
+                      <ul className="space-y-1.5 sm:space-y-2 text-[11px] sm:text-xs text-[var(--text-muted)]">
                         {plan.features.map((feat) => (
                           <li key={feat} className="flex items-start gap-2 leading-snug">
                             <CheckCircle2 className="w-4 h-4 shrink-0 text-[var(--accent-green)] mt-0.5" />
@@ -266,15 +266,16 @@ function PricingContent() {
                   </div>
 
                   {/* Card CTA pinned to bottom */}
-                  <div className="mt-6 pt-4 border-t border-[var(--track-beige)]">
+                  <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-[var(--track-beige)]">
                     <Button
                       href={plan.ctaHref(activeTab)}
                       variant={isEarlyLifetime || isYearly ? "cta" : "outline"}
-                      size="lg"
-                      className="w-full font-bold shadow-xs text-sm"
-                      icon={<ArrowRight className="w-4 h-4" />}
+                      size="sm"
+                      className="w-full font-semibold text-xs sm:text-sm whitespace-nowrap px-2.5 sm:px-4"
+                      icon={<ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
                     >
-                      {plan.ctaLabel}
+                      <span className="sm:hidden">Book Demo</span>
+                      <span className="hidden sm:inline">{plan.ctaLabel}</span>
                     </Button>
                   </div>
                 </Card>

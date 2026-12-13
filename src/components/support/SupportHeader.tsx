@@ -14,7 +14,7 @@ export function SupportHeader({
 }: SupportHeaderProps) {
   return (
     <div className="text-center max-w-3xl mx-auto space-y-4 font-sans">
-      <h1 className="text-4xl sm:text-5xl font-medium text-[var(--ink)] tracking-tight">
+      <h1 className="text-3xl sm:text-5xl font-medium text-[var(--ink)] tracking-tight">
         {headline}
       </h1>
 

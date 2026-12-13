@@ -53,7 +53,7 @@ export function SupportSearch({ onSelectArticle }: SupportSearchProps) {
             <button
               key={term}
               onClick={() => setQuery(term)}
-              className="px-2.5 py-1 rounded-lg bg-[var(--toggle-active)] border border-[var(--ink)]/10 hover:border-[var(--accent-green)] text-[var(--ink)] font-semibold transition-colors cursor-pointer"
+              className="min-h-[36px] px-3 py-1.5 rounded-lg bg-[var(--toggle-active)] border border-[var(--ink)]/10 hover:border-[var(--accent-green)] text-[var(--ink)] font-semibold transition-colors cursor-pointer"
             >
               {term}
             </button>

@@ -213,7 +213,7 @@ export function NagpurRetailDemoForm() {
               id="shopType"
               value={formData.shopType}
               onChange={(e) => setFormData({ ...formData, shopType: e.target.value })}
-              className="w-full px-3 py-2 text-sm rounded-xl border border-[var(--track-beige)] bg-[var(--toggle-active)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-green)]"
+              className="w-full px-3 py-2 text-base sm:text-sm rounded-xl min-h-[44px] border border-[var(--track-beige)] bg-[var(--toggle-active)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-green)]"
             >
               {SHOP_TYPES.map((type) => (
                 <option key={type} value={type}>
@@ -258,7 +258,7 @@ export function NagpurRetailDemoForm() {
               placeholder="e.g. Mumbai, Bengaluru, Dubai, London"
               value={formData.areaInNagpur}
               onChange={(e) => setFormData({ ...formData, areaInNagpur: e.target.value })}
-              className="border-[var(--track-beige)] focus:border-[var(--accent-green)] text-sm rounded-xl bg-[var(--toggle-active)]"
+              className="border-[var(--track-beige)] focus:border-[var(--accent-green)] text-base sm:text-sm rounded-xl min-h-[44px] bg-[var(--toggle-active)]"
             />
           </div>
 
@@ -270,7 +270,7 @@ export function NagpurRetailDemoForm() {
               id="preferredTime"
               value={formData.preferredTime}
               onChange={(e) => setFormData({ ...formData, preferredTime: e.target.value })}
-              className="w-full px-3 py-2 text-sm rounded-xl border border-[var(--track-beige)] bg-[var(--toggle-active)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-green)]"
+              className="w-full px-3 py-2 text-base sm:text-sm rounded-xl min-h-[44px] border border-[var(--track-beige)] bg-[var(--toggle-active)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-green)]"
             >
               <option value="Morning (10:00 AM – 1:00 PM)">Morning (10:00 AM – 1:00 PM)</option>
               <option value="Afternoon (1:00 PM – 5:00 PM)">Afternoon (1:00 PM – 5:00 PM)</option>
@@ -289,7 +289,7 @@ export function NagpurRetailDemoForm() {
               id="demoType"
               value={formData.demoType}
               onChange={(e) => setFormData({ ...formData, demoType: e.target.value })}
-              className="w-full px-3 py-2 text-sm rounded-xl border border-[var(--track-beige)] bg-[var(--toggle-active)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-green)]"
+              className="w-full px-3 py-2 text-base sm:text-sm rounded-xl min-h-[44px] border border-[var(--track-beige)] bg-[var(--toggle-active)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-green)]"
             >
               <option value="Google Meet Screen Share">Google Meet Screen Share</option>
               <option value="WhatsApp Video Call">WhatsApp Video Walkthrough</option>
@@ -305,7 +305,7 @@ export function NagpurRetailDemoForm() {
               id="languagePreference"
               value={formData.languagePreference}
               onChange={(e) => setFormData({ ...formData, languagePreference: e.target.value })}
-              className="w-full px-3 py-2 text-sm rounded-xl border border-[var(--track-beige)] bg-[var(--toggle-active)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-green)]"
+              className="w-full px-3 py-2 text-base sm:text-sm rounded-xl min-h-[44px] border border-[var(--track-beige)] bg-[var(--toggle-active)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-green)]"
             >
               <option value="Hindi">Hindi (हिंदी)</option>
               <option value="English">English</option>

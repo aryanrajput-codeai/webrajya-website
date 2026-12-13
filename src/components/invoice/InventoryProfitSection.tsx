@@ -76,7 +76,7 @@ export function InventoryProfitSection() {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left font-mono text-xs">
+            <table className="w-full min-w-[540px] text-left font-mono text-xs tabular-nums">
               <thead>
                 <tr className="border-b border-[var(--track-beige)] text-[var(--text-muted)] text-[11px]">
                   <th className="pb-3 font-semibold">Product Name</th>

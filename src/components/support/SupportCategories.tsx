@@ -29,12 +29,12 @@ export function SupportCategories() {
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
         {SUPPORT_CATEGORIES.map(cat => (
           <Link
             key={cat.slug}
             href={`/support/${cat.slug}`}
-            className="group p-6 rounded-3xl bg-[var(--toggle-active)] border border-[var(--ink)]/10 shadow-sm hover:border-[var(--accent-green)] hover:shadow-md transition-colors duration-300 hover:-translate-y-1 flex flex-col justify-between"
+            className="group p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl bg-[var(--toggle-active)] border border-[var(--track-beige)] hover:border-[var(--ink)] transition-colors flex flex-col justify-between"
           >
             <div className="space-y-4">
               <div className="flex items-center justify-between">
@@ -47,10 +47,10 @@ export function SupportCategories() {
               </div>
 
               <div>
-                <h3 className="text-lg font-bold text-[var(--ink)] group-hover:text-[var(--accent-green)] transition-colors">
+                <h3 className="text-sm sm:text-lg font-medium text-[var(--ink)] group-hover:text-[var(--accent-green)] transition-colors">
                   {cat.name}
                 </h3>
-                <p className="text-xs text-[var(--text-muted)] leading-relaxed mt-1.5">
+                <p className="text-[11px] sm:text-xs text-[var(--text-muted)] leading-relaxed mt-1 sm:mt-1.5 line-clamp-2 sm:line-clamp-none">
                   {cat.description}
                 </p>
               </div>

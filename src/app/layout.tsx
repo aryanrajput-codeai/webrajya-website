@@ -96,7 +96,7 @@ export default function RootLayout({
         <JsonLd />
         <NagpurLocalBusinessSchema />
       </head>
-      <body className="bg-[var(--bg-cream)] text-[var(--ink)] min-h-screen flex flex-col font-sans antialiased selection:bg-[var(--accent-lavender)] selection:text-[var(--ink-on-lavender)] pb-16 md:pb-0">
+      <body className="bg-[var(--bg-cream)] text-[var(--ink)] min-h-screen flex flex-col font-sans antialiased selection:bg-[var(--accent-lavender)] selection:text-[var(--ink-on-lavender)] pb-24 md:pb-0">
         <LanguageProvider>
           <TooltipProvider delay={150}>
             <Navbar />

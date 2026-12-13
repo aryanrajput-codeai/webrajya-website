@@ -58,9 +58,9 @@ export function InvoiceLatestUpdatesSection() {
   return (
     <section
       id="whats-new"
-      className="py-20 bg-[var(--bg-cream)] border-t border-[var(--track-beige)]"
+      className="py-12 sm:py-20 bg-[var(--bg-cream)] border-t border-[var(--track-beige)]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
         <div className="max-w-3xl mx-auto text-center space-y-3">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--accent-lavender)] text-[var(--ink-on-lavender)] border border-[var(--ink)] text-xs font-mono font-bold">
             <Sparkles className="w-3.5 h-3.5" /> Latest Updates — What&apos;s New
@@ -74,13 +74,13 @@ export function InvoiceLatestUpdatesSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
           {LATEST_UPDATES.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.title}
-                className="p-6 rounded-2xl bg-[var(--toggle-active)] border border-[var(--track-beige)] hover:border-[var(--ink)] transition-colors flex flex-col gap-4"
+                className="p-4 sm:p-6 rounded-2xl bg-[var(--toggle-active)] border border-[var(--track-beige)] hover:border-[var(--ink)] transition-colors flex flex-col gap-3 sm:gap-4"
               >
                 <div className="flex items-center justify-between gap-3">
                   <div className="w-10 h-10 rounded-xl bg-[var(--accent-lavender)] text-[var(--ink-on-lavender)] border border-[var(--ink)]/20 flex items-center justify-center shrink-0">

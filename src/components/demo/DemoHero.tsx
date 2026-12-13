@@ -5,7 +5,7 @@ export function DemoHero() {
   return (
     <div className="space-y-6 font-sans">
       <div className="space-y-4">
-        <h1 className="text-4xl sm:text-5xl font-medium text-[var(--ink)] tracking-tight leading-tight">
+        <h1 className="text-3xl sm:text-5xl font-medium text-[var(--ink)] tracking-tight leading-tight">
           See WebRajya in action.
         </h1>
 

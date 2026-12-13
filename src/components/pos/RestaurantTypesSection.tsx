@@ -11,8 +11,8 @@ export function RestaurantTypesSection() {
   ];
 
   return (
-    <section className="py-24 bg-[var(--bg-cream)] border-t border-[var(--ink)]/10 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
+    <section className="py-12 sm:py-20 bg-[var(--bg-cream)] border-t border-[var(--track-beige)] relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8 sm:space-y-12">
         
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <h2 className="text-3xl sm:text-5xl font-medium text-[var(--ink)] tracking-tight">
@@ -24,14 +24,14 @@ export function RestaurantTypesSection() {
         </div>
 
         {/* 5 Venue Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
           {VENUES.map(v => (
-            <div key={v.title} className="p-6 rounded-2xl bg-[var(--toggle-active)] border border-[var(--ink)]/10 hover:border-[var(--accent-green)] transition-colors hover:-translate-y-1 shadow-sm hover:shadow-md space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-[var(--bg-cream)] border border-[var(--ink)]/10 flex items-center justify-center font-bold">
+            <div key={v.title} className="p-3.5 sm:p-6 rounded-2xl bg-[var(--toggle-active)] border border-[var(--track-beige)] hover:border-[var(--ink)] transition-colors space-y-2 sm:space-y-3">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[var(--bg-cream)] border border-[var(--track-beige)] flex items-center justify-center font-bold">
                 {v.icon}
               </div>
-              <h3 className="text-xl font-bold text-[var(--ink)]">{v.title}</h3>
-              <p className="text-xs text-[var(--text-muted)] leading-relaxed">{v.desc}</p>
+              <h3 className="text-base sm:text-xl font-medium text-[var(--ink)]">{v.title}</h3>
+              <p className="text-[11px] sm:text-xs text-[var(--text-muted)] leading-relaxed">{v.desc}</p>
             </div>
           ))}
         </div>

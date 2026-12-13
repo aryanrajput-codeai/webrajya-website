@@ -18,7 +18,7 @@ export function MyGarageHero() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
         {/* Hero Header */}
         <div className="text-center max-w-4xl mx-auto space-y-6">
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-medium text-[var(--ink)] tracking-tight leading-[1.08]">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-medium text-[var(--ink)] tracking-tight leading-[1.08]">
             Never Miss RC, Insurance or <br />
             <span className="text-[var(--accent-green)]">
               PUC Expiries Ever Again.

@@ -32,35 +32,35 @@ export function MobileBottomDock() {
         {/* 1. Home Link */}
         <Link
           href="/"
-          className="flex flex-col items-center justify-center py-1 px-2.5 rounded-full text-[var(--text-muted)] hover:text-[var(--ink)] transition-colors"
+          className="flex flex-col items-center justify-center gap-0.5 py-1 px-2 min-w-[50px] rounded-xl text-[var(--text-muted)] hover:text-[var(--ink)] transition-colors"
           aria-label="Home"
         >
-          <Home className="w-4 h-4" />
-          <span className="text-[10px] font-bold tracking-tight">Home</span>
+          <div className="w-7 h-7 rounded-full flex items-center justify-center">
+            <Home className="w-4 h-4" />
+          </div>
+          <span className="text-[10px] font-semibold leading-none">Home</span>
         </Link>
 
         {/* 2. Direct Call Action */}
         <a
           href={`tel:${LAUNCH_CONFIG.PHONE}`}
           onClick={handleCallClick}
-          className="flex flex-col items-center justify-center py-1 px-2.5 rounded-full text-[var(--text-muted)] hover:text-[var(--ink)] transition-colors"
+          className="flex flex-col items-center justify-center gap-0.5 py-1 px-2 min-w-[50px] rounded-xl text-[var(--text-muted)] hover:text-[var(--ink)] transition-colors"
           aria-label={`Call WebRajya at ${LAUNCH_CONFIG.PHONE_DISPLAY}`}
         >
-          <div className="w-8 h-8 rounded-full bg-[var(--bg-cream)] flex items-center justify-center text-[var(--ink)]">
+          <div className="w-7 h-7 rounded-full bg-[var(--bg-cream)] flex items-center justify-center text-[var(--ink)]">
             <Phone className="w-4 h-4" />
           </div>
-          <span className="text-[10px] font-bold tracking-tight mt-0.5">Call</span>
+          <span className="text-[10px] font-semibold leading-none">Call</span>
         </a>
 
         {/* 3. Center CTA: Book Demo */}
         <Link
           href="/demo"
-          className="flex flex-col items-center justify-center px-3 py-1.5 rounded-xl bg-[var(--accent-lavender)] text-[var(--ink-on-lavender)] border-[1.5px] border-[var(--ink)] active:scale-95 transition-transform"
+          className="flex flex-col items-center justify-center gap-0.5 px-3.5 py-1.5 rounded-xl bg-[var(--accent-lavender)] text-[var(--ink-on-lavender)] border-[1.5px] border-[var(--ink)] active:scale-95 transition-transform"
         >
           <CalendarCheck className="w-4 h-4" />
-          <span className="text-[10px] font-semibold mt-0.5">
-            {t("book_demo", "Demo", "Demo")}
-          </span>
+          <span className="text-[10px] font-semibold leading-none">Demo</span>
         </Link>
 
         {/* 4. WhatsApp Quick Enquiry */}
@@ -69,23 +69,25 @@ export function MobileBottomDock() {
           target="_blank"
           rel="noopener noreferrer"
           onClick={handleWhatsAppClick}
-          className="flex flex-col items-center justify-center py-1 px-2.5 rounded-full text-[var(--accent-green)] hover:text-[var(--accent-green)] transition-colors"
+          className="flex flex-col items-center justify-center gap-0.5 py-1 px-2 min-w-[50px] rounded-xl text-[var(--accent-green)] transition-colors"
           aria-label="Enquire via WhatsApp"
         >
-          <div className="w-8 h-8 rounded-full bg-[var(--accent-lavender)] flex items-center justify-center text-[var(--accent-green)]">
+          <div className="w-7 h-7 rounded-full bg-[var(--accent-lavender)] flex items-center justify-center text-[var(--accent-green)]">
             <MessageCircle className="w-4 h-4" />
           </div>
-          <span className="text-[10px] font-bold tracking-tight mt-0.5">WhatsApp</span>
+          <span className="text-[10px] font-semibold leading-none">WhatsApp</span>
         </a>
 
         {/* 5. Pricing Link */}
         <Link
           href="/pricing"
-          className="flex flex-col items-center justify-center py-1 px-2.5 rounded-full text-[var(--text-muted)] hover:text-[var(--ink)] transition-colors"
+          className="flex flex-col items-center justify-center gap-0.5 py-1 px-2 min-w-[50px] rounded-xl text-[var(--text-muted)] hover:text-[var(--ink)] transition-colors"
           aria-label="Pricing"
         >
-          <Tag className="w-4 h-4" />
-          <span className="text-[10px] font-bold tracking-tight">Pricing</span>
+          <div className="w-7 h-7 rounded-full flex items-center justify-center">
+            <Tag className="w-4 h-4" />
+          </div>
+          <span className="text-[10px] font-semibold leading-none">Pricing</span>
         </Link>
       </nav>
     </div>

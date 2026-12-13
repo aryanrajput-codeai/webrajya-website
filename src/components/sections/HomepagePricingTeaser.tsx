@@ -96,15 +96,15 @@ export function HomepagePricingTeaser() {
                 >
                   <div className="flex-1 flex flex-col">
                     {/* Aligned Badge Slot */}
-                    <div className="h-6 flex items-center mb-2">
+                    <div className="min-h-6 flex items-center mb-2">
                       {isEarlyLifetime ? (
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[var(--accent-green)] text-[var(--toggle-active)]">
-                          <Flame className="w-3 h-3" />
-                          Limited • {LAUNCH_CONFIG.EARLY_LIFETIME_SLOTS_REMAINING} Slots
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[var(--accent-green)] text-[var(--toggle-active)] whitespace-nowrap">
+                          <Flame className="w-3 h-3 shrink-0" />
+                          <span>{LAUNCH_CONFIG.EARLY_LIFETIME_SLOTS_REMAINING} Slots</span>
                         </span>
                       ) : isYearly ? (
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[var(--accent-green)]/10 text-[var(--accent-green)] border border-[var(--accent-green)]/20">
-                          <Sparkles className="w-3 h-3" /> Most Popular
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[var(--accent-green)]/10 text-[var(--accent-green)] border border-[var(--accent-green)]/20 whitespace-nowrap">
+                          <Sparkles className="w-3 h-3 shrink-0" /> Popular
                         </span>
                       ) : (
                         <div className="h-6" aria-hidden="true" />
@@ -142,12 +142,12 @@ export function HomepagePricingTeaser() {
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-2 mt-0.5 h-6">
-                        <span className="text-xs font-bold text-[var(--text-muted)]">
+                      <div className="flex flex-wrap items-center gap-1.5 mt-1 min-h-6">
+                        <span className="text-[11px] sm:text-xs font-bold text-[var(--text-muted)]">
                           {plan.effectiveMonthlyCost}
                         </span>
                         {plan.savingsText && (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-[var(--accent-lavender)] text-[var(--accent-green)] border border-[var(--track-beige)]">
+                          <span className="inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded-md text-[10px] font-bold bg-[var(--accent-lavender)] text-[var(--accent-green)] border border-[var(--track-beige)] whitespace-nowrap">
                             {isEarlyLifetime ? "Save ₹6,000" : "Save 17%"}
                           </span>
                         )}
@@ -184,15 +184,16 @@ export function HomepagePricingTeaser() {
                   </div>
 
                   {/* Card CTA */}
-                  <div className="mt-6 pt-4 border-t border-[var(--track-beige)]">
+                  <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-[var(--track-beige)]">
                     <Button
                       href={plan.ctaHref(selectedProduct)}
                       variant={isEarlyLifetime || isYearly ? "cta" : "outline"}
-                      size="lg"
-                      className="w-full font-bold shadow-xs text-sm"
-                      icon={<ArrowRight className="w-4 h-4" />}
+                      size="sm"
+                      className="w-full font-semibold text-xs sm:text-sm whitespace-nowrap px-2.5 sm:px-4"
+                      icon={<ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
                     >
-                      {plan.ctaLabel}
+                      <span className="sm:hidden">Book Demo</span>
+                      <span className="hidden sm:inline">{plan.ctaLabel}</span>
                     </Button>
                   </div>
                 </div>

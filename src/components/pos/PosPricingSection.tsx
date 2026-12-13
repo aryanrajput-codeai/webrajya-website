@@ -136,15 +136,18 @@ export function PosPricingSection() {
                 </div>
 
                 {/* Card CTA */}
-                <div className="mt-8 pt-4 border-t border-[var(--track-beige)]/20">
+                <div className="mt-5 sm:mt-8 pt-3 sm:pt-4 border-t border-[var(--track-beige)]/20">
                   <Button
                     href={plan.ctaHref("pos")}
                     variant={isYearly ? "cta" : isLifetime ? "cta" : "outline"}
-                    size="lg"
-                    className="w-full font-bold shadow-xs"
-                    icon={<ArrowRight className="w-4 h-4" />}
+                    size="sm"
+                    className={`w-full font-semibold text-xs sm:text-sm whitespace-nowrap px-2.5 sm:px-4 ${
+                      !isYearly && !isLifetime ? "" : ""
+                    }`}
+                    icon={<ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
                   >
-                    {plan.ctaLabel}
+                    <span className="sm:hidden">Book Demo</span>
+                    <span className="hidden sm:inline">{plan.ctaLabel}</span>
                   </Button>
                 </div>
               </div>
