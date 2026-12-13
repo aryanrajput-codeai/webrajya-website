@@ -23,7 +23,7 @@ export default function RefundPolicyPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">When we will refund</h2>
+          <h2 className="text-lg font-bold text-[var(--ink)] mb-2">When we will refund</h2>
           <p>
             Raise your claim within 7 days of payment. We will refund the affected amount if:
           </p>
@@ -36,13 +36,13 @@ export default function RefundPolicyPage() {
               You were charged after you had validly told us you were stopping, before the next payment was due.
             </li>
           </ul>
-          <p className="mt-3 text-slate-600 italic">
+          <p className="mt-3 text-[var(--text-muted)] italic">
             Problems you find after the 7-day claim window are still fixed under your plan’s support and bug-fix terms.
           </p>
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">What is not refundable</h2>
+          <h2 className="text-lg font-bold text-[var(--ink)] mb-2">What is not refundable</h2>
           <ul className="list-disc pl-5 space-y-1.5">
             <li>Change of mind, or not using the software after you bought it.</li>
             <li>Unused time left in a plan after you cancel.</li>
@@ -53,10 +53,10 @@ export default function RefundPolicyPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">How to claim</h2>
+          <h2 className="text-lg font-bold text-[var(--ink)] mb-2">How to claim</h2>
           <p>
             Send your payment proof and a short description by WhatsApp or email to{" "}
-            <a href={`mailto:${LEGAL_CONFIG.CONTACT_EMAIL}`} className="text-emerald-700 underline font-medium">
+            <a href={`mailto:${LEGAL_CONFIG.CONTACT_EMAIL}`} className="text-[var(--accent-green)] underline font-medium">
               {LEGAL_CONFIG.CONTACT_EMAIL}
             </a>{" "}
             / {LEGAL_CONFIG.CONTACT_PHONE}. We will reply within 2 working days. Approved refunds go back to the original payment method, or to the paying account for UPI or bank transfers, within 7 to 10 working days.
@@ -64,14 +64,14 @@ export default function RefundPolicyPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">Amount</h2>
+          <h2 className="text-lg font-bold text-[var(--ink)] mb-2">Amount</h2>
           <p>
             Refunds are the amount you actually paid. While we are not GST-registered, no GST is included. After registration, GST on a refunded invoice is handled as the law requires.
           </p>
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">Your legal rights</h2>
+          <h2 className="text-lg font-bold text-[var(--ink)] mb-2">Your legal rights</h2>
           <p>
             Nothing in this policy limits any right you have under Indian consumer law.
           </p>

@@ -41,14 +41,9 @@ function PricingContent() {
   const searchParams = useSearchParams();
   const rawProduct = searchParams.get("product");
 
-  const initialTab = rawProduct === "pos" ? "pos" : "invoice";
-  const [activeTab, setActiveTab] = useState<"pos" | "invoice">(initialTab);
-
-  useEffect(() => {
-    if (rawProduct === "pos" || rawProduct === "invoice") {
-      setActiveTab(rawProduct);
-    }
-  }, [rawProduct]);
+  const [manualTab, setManualTab] = useState<"pos" | "invoice" | null>(null);
+  const activeTab = manualTab ?? (rawProduct === "pos" ? "pos" : "invoice");
+  const setActiveTab = (tab: "pos" | "invoice") => setManualTab(tab);
 
   const currentProduct = PRICING_CONFIG[activeTab];
   const plans = currentProduct.plans || [];
@@ -108,12 +103,12 @@ function PricingContent() {
       id: "faq-both",
       question: "Can I use both WebRajya Invoice and WebRajya POS together?",
       answer:
-        "Yes! Many businesses operating both a retail counter and a dining area or cafe connect WebRajya POS and WebRajya Invoice together. Contact our Nagpur onboarding team to discuss your multi-counter setup."
+        "Yes! Many businesses operating both a retail counter and a dining area or cafe connect WebRajya POS and WebRajya Invoice together. Contact our onboarding team to discuss your multi-counter setup."
     }
   ];
 
   return (
-    <div className="w-full bg-[#F8F3EB] text-[#020C2B] min-h-screen pt-28 pb-20 font-sans relative overflow-hidden">
+    <div className="w-full bg-[var(--bg-cream)] text-[var(--ink)] min-h-screen pt-28 pb-20 font-sans relative overflow-hidden">
       {/* December Launch Offer Banner */}
       <div className="mb-8">
         <DecemberOfferBanner />
@@ -123,22 +118,22 @@ function PricingContent() {
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <h1 className="text-3xl sm:text-5xl font-black text-[#020C2B] tracking-tight">
+          <h1 className="text-3xl sm:text-5xl font-medium text-[var(--ink)] tracking-tight">
             Simple, Fair Pricing for Your Shop
           </h1>
-          <p className="text-[#020C2B]/80 text-base sm:text-lg leading-relaxed">
+          <p className="text-[var(--ink)]/80 text-base sm:text-lg leading-relaxed">
             All core features included across every plan. No hidden charges, zero surprise price hikes.
           </p>
 
           {/* Product Switch Tabs */}
           <div className="pt-2 flex justify-center">
-            <div className="inline-flex p-1.5 rounded-full bg-white border border-[#020C2B]/10 shadow-xs">
+            <div className="inline-flex p-1.5 rounded-full bg-[var(--toggle-active)] border border-[var(--ink)]/10 shadow-xs">
               <button
                 onClick={() => setActiveTab("invoice")}
-                className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
                   activeTab === "invoice"
-                    ? "bg-[#2563EB] text-white shadow-sm"
-                    : "text-[#020C2B]/80 hover:text-[#020C2B]"
+                    ? "bg-[var(--accent-green)] text-[var(--toggle-active)] shadow-sm"
+                    : "text-[var(--ink)]/80 hover:text-[var(--ink)]"
                 }`}
               >
                 <FileText className="w-4 h-4" />
@@ -146,10 +141,10 @@ function PricingContent() {
               </button>
               <button
                 onClick={() => setActiveTab("pos")}
-                className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
                   activeTab === "pos"
-                    ? "bg-[#E58145] text-white shadow-sm"
-                    : "text-[#020C2B]/80 hover:text-[#020C2B]"
+                    ? "bg-[var(--accent-green)] text-[var(--toggle-active)] shadow-sm"
+                    : "text-[var(--ink)]/80 hover:text-[var(--ink)]"
                 }`}
               >
                 <Utensils className="w-4 h-4" />
@@ -167,9 +162,9 @@ function PricingContent() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25 }}
-            className={`grid grid-cols-1 ${
-              activeTab === "invoice" ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"
-            } gap-6 sm:gap-8 items-stretch`}
+            className={`grid grid-cols-2 ${
+              activeTab === "invoice" ? "lg:grid-cols-4" : "md:grid-cols-3"
+            } gap-3 sm:gap-6 items-stretch`}
           >
             {plans.map((plan) => {
               const isYearly = plan.id === "yearly";
@@ -179,18 +174,18 @@ function PricingContent() {
               return (
                 <Card
                   key={plan.id}
-                  className="rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-all bg-white border border-slate-200/90 shadow-sm hover:shadow-md relative"
+                  className="rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-colors bg-[var(--toggle-active)] border border-[var(--track-beige)]/90 shadow-sm hover:shadow-md relative"
                 >
                   <div className="flex-1 flex flex-col">
                     {/* Aligned Badge Slot */}
                     <div className="h-6 flex items-center mb-2">
                       {isEarlyLifetime ? (
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase font-bold tracking-wider bg-[#E58145] text-white">
-                          <Flame className="w-3 h-3 animate-pulse" />
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[var(--accent-green)] text-[var(--toggle-active)]">
+                          <Flame className="w-3 h-3" />
                           Limited · 50 Slots
                         </span>
                       ) : isYearly ? (
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase font-bold tracking-wider bg-[#2563EB]/10 text-[#2563EB] border border-[#2563EB]/20">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[var(--accent-green)]/10 text-[var(--accent-green)] border border-[var(--accent-green)]/20">
                           <Sparkles className="w-3 h-3" /> Most Popular
                         </span>
                       ) : (
@@ -200,19 +195,19 @@ function PricingContent() {
 
                     {/* Aligned Plan Name & Tagline */}
                     <div>
-                      <h3 className="text-2xl font-black text-[#020C2B] tracking-tight">
+                      <h3 className="text-2xl font-medium text-[var(--ink)] tracking-tight">
                         {plan.name}
                       </h3>
-                      <p className="text-xs text-slate-500 mt-1 h-9 line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-[var(--text-muted)] mt-1 h-9 line-clamp-2 leading-relaxed">
                         {plan.tagline}
                       </p>
                     </div>
 
                     {/* Clean Open Price Section (No heavy box) */}
-                    <div className="pt-4 pb-4 border-b border-slate-100 flex flex-col justify-end min-h-[125px]">
+                    <div className="pt-4 pb-4 border-b border-[var(--track-beige)] flex flex-col justify-end min-h-[125px]">
                       <div className="h-4 flex items-center">
                         {plan.formattedRegularPrice ? (
-                          <span className="text-xs line-through text-slate-400">
+                          <span className="text-xs line-through text-[var(--text-label)]">
                             Regular {plan.formattedRegularPrice}
                           </span>
                         ) : (
@@ -221,39 +216,39 @@ function PricingContent() {
                       </div>
 
                       <div className="flex items-baseline gap-1.5 my-1">
-                        <span className="text-3xl sm:text-4xl font-black text-[#020C2B] tracking-tight leading-none">
+                        <span className="text-3xl sm:text-4xl font-medium text-[var(--ink)] tracking-tight leading-none">
                           {plan.formattedPrice}
                         </span>
-                        <span className="text-xs font-semibold text-slate-500">
+                        <span className="text-xs font-semibold text-[var(--text-muted)]">
                           {plan.billingPeriod}
                         </span>
                       </div>
 
                       <div className="flex items-center gap-2 mt-0.5 h-6">
-                        <span className="text-xs font-bold text-slate-700">
+                        <span className="text-xs font-bold text-[var(--text-muted)]">
                           {plan.effectiveMonthlyCost}
                         </span>
                         {plan.savingsText && (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-[var(--accent-lavender)] text-[var(--accent-green)] border border-[var(--track-beige)]">
                             {isEarlyLifetime ? "Save ₹6,000" : "Save 17%"}
                           </span>
                         )}
                       </div>
 
-                      <div className="mt-2 text-[11px] text-slate-400">
+                      <div className="mt-2 text-[11px] text-[var(--text-label)]">
                         <GstNote />
                       </div>
                     </div>
 
                     {/* Features List */}
                     <div className="pt-4 space-y-2.5 flex-1">
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-bold block">
+                      <span className="text-[10px] font-mono text-[var(--text-label)] font-bold block">
                         Included:
                       </span>
-                      <ul className="space-y-2 text-xs text-slate-700 min-h-[150px]">
+                      <ul className="space-y-2 text-xs text-[var(--text-muted)] min-h-[150px]">
                         {plan.features.map((feat) => (
                           <li key={feat} className="flex items-start gap-2 leading-snug">
-                            <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600 mt-0.5" />
+                            <CheckCircle2 className="w-4 h-4 shrink-0 text-[var(--accent-green)] mt-0.5" />
                             <span>{feat}</span>
                           </li>
                         ))}
@@ -263,7 +258,7 @@ function PricingContent() {
                     {/* Lifetime Note (Clean subtle note, no heavy dashed box) */}
                     <div className="min-h-[55px] pt-3 flex flex-col justify-end">
                       {plan.lifetimeNote ? (
-                        <p className="text-[11px] text-slate-400 leading-relaxed font-sans italic">
+                        <p className="text-[11px] text-[var(--text-label)] leading-relaxed font-sans italic">
                           {plan.lifetimeNote}
                         </p>
                       ) : null}
@@ -271,7 +266,7 @@ function PricingContent() {
                   </div>
 
                   {/* Card CTA pinned to bottom */}
-                  <div className="mt-6 pt-4 border-t border-slate-100">
+                  <div className="mt-6 pt-4 border-t border-[var(--track-beige)]">
                     <Button
                       href={plan.ctaHref(activeTab)}
                       variant={isEarlyLifetime || isYearly ? "cta" : "outline"}
@@ -291,66 +286,66 @@ function PricingContent() {
         {/* Compact Comparison Table */}
         <div className="space-y-6 pt-6">
           <div className="text-center space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#020C2B]">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--ink)]">
               Monthly vs Annual vs Lifetime Comparison
             </h2>
-            <p className="text-xs text-slate-600 font-mono">
+            <p className="text-xs text-[var(--text-muted)] font-mono">
               All core software features are identical across all plans. Only the billing period and savings differ.
             </p>
           </div>
 
-          <div className="rounded-3xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+          <div className="rounded-3xl border border-[var(--track-beige)] bg-[var(--toggle-active)] shadow-sm overflow-hidden">
             <Table>
               <TableHeader>
-                <TableRow className="bg-[#FAF6F0] font-mono text-[#020C2B]">
+                <TableRow className="bg-[var(--bg-cream)] font-mono text-[var(--ink)]">
                   <TableHead className="p-4 sm:p-5 font-bold">Feature / Plan Term</TableHead>
                   <TableHead className="p-4 sm:p-5 font-bold">Monthly Plan</TableHead>
-                  <TableHead className="p-4 sm:p-5 font-bold text-[#2563EB]">Annual Plan (Best Value)</TableHead>
-                  <TableHead className="p-4 sm:p-5 font-bold text-[#020C2B]">Lifetime License</TableHead>
+                  <TableHead className="p-4 sm:p-5 font-bold text-[var(--accent-green)]">Annual Plan (Best Value)</TableHead>
+                  <TableHead className="p-4 sm:p-5 font-bold text-[var(--ink)]">Lifetime License</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody className="text-xs sm:text-sm">
                 <TableRow>
-                  <TableCell className="p-4 font-semibold text-slate-800">Software Price</TableCell>
+                  <TableCell className="p-4 font-semibold text-[var(--ink)]">Software Price</TableCell>
                   <TableCell className="p-4 font-mono font-bold">₹599 / month</TableCell>
-                  <TableCell className="p-4 font-mono font-bold text-[#2563EB]">₹5,999 / year (~₹500/mo)</TableCell>
-                  <TableCell className="p-4 font-mono font-bold text-emerald-700">₹19,999 (First 50) / ₹25,999</TableCell>
+                  <TableCell className="p-4 font-mono font-bold text-[var(--accent-green)]">₹5,999 / year (~₹500/mo)</TableCell>
+                  <TableCell className="p-4 font-mono font-bold text-[var(--accent-green)]">₹19,999 (First 50) / ₹25,999</TableCell>
                 </TableRow>
                 <TableRow>
-                  <TableCell className="p-4 font-semibold text-slate-800">Annual Savings</TableCell>
-                  <TableCell className="p-4 font-mono text-slate-500">—</TableCell>
-                  <TableCell className="p-4 font-mono font-bold text-emerald-600">Saves ₹1,189 / year</TableCell>
-                  <TableCell className="p-4 font-mono font-bold text-emerald-600">Zero recurring fees forever</TableCell>
+                  <TableCell className="p-4 font-semibold text-[var(--ink)]">Annual Savings</TableCell>
+                  <TableCell className="p-4 font-mono text-[var(--text-muted)]">—</TableCell>
+                  <TableCell className="p-4 font-mono font-bold text-[var(--accent-green)]">Saves ₹1,189 / year</TableCell>
+                  <TableCell className="p-4 font-mono font-bold text-[var(--accent-green)]">Zero recurring fees forever</TableCell>
                 </TableRow>
                 <TableRow>
-                  <TableCell className="p-4 font-semibold text-slate-800">Fast Counter Billing</TableCell>
-                  <TableCell className="p-4">Included</TableCell>
-                  <TableCell className="p-4">Included</TableCell>
-                  <TableCell className="p-4">Included</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell className="p-4 font-semibold text-slate-800">Inventory &amp; Khata</TableCell>
+                  <TableCell className="p-4 font-semibold text-[var(--ink)]">Fast Counter Billing</TableCell>
                   <TableCell className="p-4">Included</TableCell>
                   <TableCell className="p-4">Included</TableCell>
                   <TableCell className="p-4">Included</TableCell>
                 </TableRow>
                 <TableRow>
-                  <TableCell className="p-4 font-semibold text-slate-800">Customer Support SLA</TableCell>
+                  <TableCell className="p-4 font-semibold text-[var(--ink)]">Inventory &amp; Khata</TableCell>
+                  <TableCell className="p-4">Included</TableCell>
+                  <TableCell className="p-4">Included</TableCell>
+                  <TableCell className="p-4">Included</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell className="p-4 font-semibold text-[var(--ink)]">Customer Support SLA</TableCell>
                   <TableCell className="p-4">Standard (Mon-Sat)</TableCell>
-                  <TableCell className="p-4 font-semibold text-[#2563EB]">Priority WhatsApp &amp; Remote Desk</TableCell>
+                  <TableCell className="p-4 font-semibold text-[var(--accent-green)]">Priority WhatsApp &amp; Remote Desk</TableCell>
                   <TableCell className="p-4">Basic support &amp; bug fixes included</TableCell>
                 </TableRow>
                 <TableRow>
-                  <TableCell className="p-4 font-semibold text-slate-800">3-Day View-Only Grace Period</TableCell>
+                  <TableCell className="p-4 font-semibold text-[var(--ink)]">3-Day View-Only Grace Period</TableCell>
                   <TableCell className="p-4">3 days</TableCell>
                   <TableCell className="p-4">3 days</TableCell>
-                  <TableCell className="p-4 font-mono text-slate-500">Not applicable (Perpetual)</TableCell>
+                  <TableCell className="p-4 font-mono text-[var(--text-muted)]">Not applicable (Perpetual)</TableCell>
                 </TableRow>
                 <TableRow>
-                  <TableCell className="p-4 font-semibold text-slate-800">Advance Renewal Notices</TableCell>
+                  <TableCell className="p-4 font-semibold text-[var(--ink)]">Advance Renewal Notices</TableCell>
                   <TableCell className="p-4">7 days &amp; 2 days prior</TableCell>
                   <TableCell className="p-4">7 days &amp; 2 days prior</TableCell>
-                  <TableCell className="p-4 font-mono text-slate-500">Not applicable (Perpetual)</TableCell>
+                  <TableCell className="p-4 font-mono text-[var(--text-muted)]">Not applicable (Perpetual)</TableCell>
                 </TableRow>
               </TableBody>
             </Table>
@@ -360,35 +355,35 @@ function PricingContent() {
         {/* Pricing FAQ Section */}
         <div className="space-y-8 max-w-4xl mx-auto pt-8">
           <div className="text-center space-y-2">
-            <h2 className="text-3xl font-black text-[#020C2B]">
+            <h2 className="text-3xl font-medium text-[var(--ink)]">
               Frequently Asked Pricing Questions
             </h2>
-            <p className="text-xs text-slate-600">
+            <p className="text-xs text-[var(--text-muted)]">
               Clear answers regarding renewals, 3-day grace period, upgrades, and refunds.
             </p>
           </div>
 
-          <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs">
+          <div className="bg-[var(--toggle-active)] rounded-3xl border border-[var(--track-beige)] p-6 sm:p-8 shadow-xs">
             <Accordion className="space-y-4">
               {FAQS.map((faq) => (
                 <AccordionItem
                   key={faq.id}
                   value={faq.id}
-                  className="rounded-2xl border border-slate-200 p-2 sm:p-3 overflow-hidden"
+                  className="rounded-2xl border border-[var(--track-beige)] p-2 sm:p-3 overflow-hidden"
                 >
-                  <AccordionTrigger className="font-bold text-sm sm:text-base text-[#020C2B] px-3 hover:no-underline cursor-pointer">
+                  <AccordionTrigger className="font-bold text-sm sm:text-base text-[var(--ink)] px-3 hover:no-underline cursor-pointer">
                     <span className="flex items-center gap-3 text-left">
-                      <HelpCircle className="w-5 h-5 text-[#E58145] shrink-0" />
+                      <HelpCircle className="w-5 h-5 text-[var(--accent-green)] shrink-0" />
                       <span>{faq.question}</span>
                     </span>
                   </AccordionTrigger>
-                  <AccordionContent className="px-3 pt-2 text-slate-600 text-xs sm:text-sm leading-relaxed space-y-2 pl-11">
+                  <AccordionContent className="px-3 pt-2 text-[var(--text-muted)] text-xs sm:text-sm leading-relaxed space-y-2 pl-11">
                     <p>{faq.answer}</p>
                     {faq.linkHref && faq.linkText && (
                       <p className="pt-1">
                         <Link
                           href={faq.linkHref}
-                          className="text-[#2563EB] hover:text-[#020C2B] font-semibold underline underline-offset-2 transition-colors"
+                          className="text-[var(--accent-green)] hover:text-[var(--ink)] font-semibold underline underline-offset-2 transition-colors"
                         >
                           {faq.linkText} &rarr;
                         </Link>
@@ -404,7 +399,7 @@ function PricingContent() {
         {/* Policy Links & Refund Note Banner */}
         <div className="text-center space-y-2 pt-4">
           <RefundNote className="text-center" />
-          <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-500 pt-2">
+          <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-[var(--text-muted)] pt-2">
             <Link href="/subscription-terms" className="hover:underline">
               Subscription and Renewal Terms
             </Link>
@@ -432,7 +427,7 @@ export default function PricingPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen pt-32 text-center text-sm font-mono text-slate-500">
+        <div className="min-h-screen pt-32 text-center text-sm font-mono text-[var(--text-muted)]">
           Loading WebRajya Pricing...
         </div>
       }

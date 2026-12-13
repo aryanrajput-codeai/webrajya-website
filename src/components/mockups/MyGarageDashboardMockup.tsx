@@ -86,26 +86,26 @@ export function MyGarageDashboardMockup() {
   const vehicle = SAMPLE_VEHICLES.find((v) => v.id === selectedVehicleId) || SAMPLE_VEHICLES[0];
 
   return (
-    <div className="w-full rounded-2xl overflow-hidden border border-[#020C2B]/15 bg-[#FAF5EF] text-[#020C2B] shadow-2xl font-sans text-xs sm:text-sm">
+    <div className="w-full rounded-2xl overflow-hidden border border-[var(--ink)]/15 bg-[var(--bg-cream)] text-[var(--ink)] shadow-2xl font-sans text-xs sm:text-sm">
       {/* Top App Header */}
-      <div className="bg-[#020C2B] text-white px-4 py-3 flex items-center justify-between flex-wrap gap-3">
+      <div className="bg-[var(--accent-green)] text-[var(--toggle-active)] px-4 py-3 flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-xl bg-[#0EA5E9] text-white flex items-center justify-center font-bold shadow-md">
+          <div className="w-8 h-8 rounded-xl bg-[var(--accent-green)] text-[var(--toggle-active)] flex items-center justify-center font-bold shadow-md">
             <Car className="w-4.5 h-4.5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-bold tracking-tight text-sm sm:text-base text-white">MyGarage SaaS</span>
-              <span className="text-[10px] bg-[#0EA5E9]/20 text-[#0EA5E9] px-2 py-0.5 rounded-full border border-[#0EA5E9]/30 font-mono font-semibold">
+              <span className="font-bold tracking-tight text-sm sm:text-base text-[var(--toggle-active)]">MyGarage SaaS</span>
+              <span className="text-[10px] bg-[var(--accent-green)]/20 text-[var(--accent-green)] px-2 py-0.5 rounded-full border border-[var(--accent-green)]/30 font-mono font-semibold">
                 v1.0 LIVE DEMO
               </span>
             </div>
-            <p className="text-[11px] text-slate-400">Digital Vehicle Locker &amp; Maintenance Ledger</p>
+            <p className="text-[11px] text-[var(--text-label)]">Digital Vehicle Locker &amp; Maintenance Ledger</p>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-[11px] bg-slate-800 text-slate-300 px-3 py-1 rounded-lg border border-slate-700 font-mono">
+          <span className="text-[11px] bg-[var(--accent-green)] text-[var(--toggle-active)] px-3 py-1 rounded-lg border border-[var(--ink)] font-mono">
             LocalStorage &amp; Supabase Ready
           </span>
         </div>
@@ -116,10 +116,10 @@ export function MyGarageDashboardMockup() {
         {/* Vehicle Selection Carousel / Tabs */}
         <div>
           <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#020C2B]/70 flex items-center gap-1.5">
-              <Car className="w-4 h-4 text-[#0EA5E9]" /> Select Active Vehicle ({SAMPLE_VEHICLES.length})
+            <span className="text-xs font-bold text-[var(--ink)]/70 flex items-center gap-1.5">
+              <Car className="w-4 h-4 text-[var(--accent-green)]" /> Select Active Vehicle ({SAMPLE_VEHICLES.length})
             </span>
-            <span className="text-[11px] text-[#0EA5E9] font-medium hover:underline cursor-pointer flex items-center gap-1">
+            <span className="text-[11px] text-[var(--accent-green)] font-medium hover:underline cursor-pointer flex items-center gap-1">
               <Plus className="w-3.5 h-3.5" /> Add New Vehicle
             </span>
           </div>
@@ -129,22 +129,22 @@ export function MyGarageDashboardMockup() {
               <button
                 key={v.id}
                 onClick={() => setSelectedVehicleId(v.id)}
-                className={`p-3.5 rounded-xl border text-left transition-all flex flex-col justify-between ${
+                className={`p-3.5 rounded-xl border text-left transition-colors flex flex-col justify-between ${
                   v.id === vehicle.id
-                    ? "bg-white border-[#0EA5E9] shadow-md ring-2 ring-[#0EA5E9]/20"
-                    : "bg-[#F2ECE1] border-[#020C2B]/10 hover:border-[#0EA5E9]/50"
+                    ? "bg-[var(--toggle-active)] border-[var(--accent-green)] shadow-md ring-2 ring-[var(--accent-green)]/20"
+                    : "bg-[var(--bg-cream)] border-[var(--ink)]/10 hover:border-[var(--accent-green)]/50"
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-xs sm:text-sm text-[#020C2B] truncate">{v.name}</span>
-                  <span className="text-[10px] bg-[#020C2B]/10 font-mono px-2 py-0.5 rounded text-[#020C2B] font-semibold">
+                  <span className="font-bold text-xs sm:text-sm text-[var(--ink)] truncate">{v.name}</span>
+                  <span className="text-[10px] bg-[var(--accent-green)]/10 font-mono px-2 py-0.5 rounded text-[var(--ink)] font-semibold">
                     {v.regNo}
                   </span>
                 </div>
-                <div className="mt-2 flex items-center justify-between text-[11px] text-slate-600 font-mono">
+                <div className="mt-2 flex items-center justify-between text-[11px] text-[var(--text-muted)] font-mono">
                   <span>{v.odometer.toLocaleString()} km</span>
                   <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                    v.pucDaysLeft <= 14 ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800"
+                    v.pucDaysLeft <= 14 ? "bg-[var(--accent-lavender)] text-[var(--accent-green)]" : "bg-[var(--accent-lavender)] text-[var(--accent-green)]"
                   }`}>
                     {v.pucDaysLeft <= 14 ? `PUC: ${v.pucDaysLeft}d left` : "All Docs Valid"}
                   </span>
@@ -155,25 +155,25 @@ export function MyGarageDashboardMockup() {
         </div>
 
         {/* Selected Vehicle Main Banner & Highlights */}
-        <div className="bg-white rounded-xl border border-[#020C2B]/10 p-4 sm:p-5 shadow-sm space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div className="bg-[var(--toggle-active)] rounded-xl border border-[var(--ink)]/10 p-4 sm:p-5 shadow-sm space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--track-beige)] pb-4">
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-lg font-black text-[#020C2B] tracking-tight">{vehicle.name}</h3>
-                <span className="bg-[#0EA5E9]/10 text-[#0EA5E9] text-xs font-mono font-bold px-2.5 py-0.5 rounded-full border border-[#0EA5E9]/20">
+                <h3 className="text-lg font-medium text-[var(--ink)] tracking-tight">{vehicle.name}</h3>
+                <span className="bg-[var(--accent-green)]/10 text-[var(--accent-green)] text-xs font-mono font-bold px-2.5 py-0.5 rounded-full border border-[var(--accent-green)]/20">
                   {vehicle.regNo}
                 </span>
               </div>
-              <p className="text-xs text-slate-500 mt-0.5 font-mono">
+              <p className="text-xs text-[var(--text-muted)] mt-0.5 font-mono">
                 {vehicle.type} • {vehicle.fuelType} Engine • Model Year {vehicle.year}
               </p>
             </div>
 
             <div className="flex items-center gap-2">
-              <button className="flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-[#020C2B] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
-                <QrCode className="w-3.5 h-3.5 text-[#0EA5E9]" /> QR Emergency Card
+              <button className="flex items-center gap-1.5 bg-[var(--bg-cream)] hover:bg-[var(--track-beige)] text-[var(--ink)] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+                <QrCode className="w-3.5 h-3.5 text-[var(--accent-green)]" /> QR Emergency Card
               </button>
-              <button className="flex items-center gap-1.5 bg-[#0EA5E9] hover:bg-[#0284C7] text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors shadow-sm">
+              <button className="flex items-center gap-1.5 bg-[var(--accent-green)] hover:bg-[var(--accent-green)] text-[var(--toggle-active)] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors shadow-sm">
                 <Download className="w-3.5 h-3.5" /> Export PDF Ledger
               </button>
             </div>
@@ -181,43 +181,43 @@ export function MyGarageDashboardMockup() {
 
           {/* Quick Metrics Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
-            <div className="bg-[#FAF5EF] p-3 rounded-lg border border-[#020C2B]/5">
-              <span className="text-[11px] text-slate-500 font-medium block">Odometer Reading</span>
-              <span className="text-base font-bold text-[#020C2B] font-mono">{vehicle.odometer.toLocaleString()} km</span>
+            <div className="bg-[var(--bg-cream)] p-3 rounded-lg border border-[var(--ink)]/5">
+              <span className="text-[11px] text-[var(--text-muted)] font-medium block">Odometer Reading</span>
+              <span className="text-base font-bold text-[var(--ink)] font-mono">{vehicle.odometer.toLocaleString()} km</span>
             </div>
 
-            <div className="bg-[#FAF5EF] p-3 rounded-lg border border-[#020C2B]/5">
-              <span className="text-[11px] text-slate-500 font-medium block">Insurance Status</span>
+            <div className="bg-[var(--bg-cream)] p-3 rounded-lg border border-[var(--ink)]/5">
+              <span className="text-[11px] text-[var(--text-muted)] font-medium block">Insurance Status</span>
               <div className="flex items-center gap-1.5 mt-0.5">
-                <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                <span className="text-xs font-bold text-emerald-700">{vehicle.insuranceDaysLeft} Days Remaining</span>
+                <ShieldCheck className="w-4 h-4 text-[var(--accent-green)]" />
+                <span className="text-xs font-bold text-[var(--accent-green)]">{vehicle.insuranceDaysLeft} Days Remaining</span>
               </div>
             </div>
 
-            <div className="bg-[#FAF5EF] p-3 rounded-lg border border-[#020C2B]/5">
-              <span className="text-[11px] text-slate-500 font-medium block">PUC Expiry Alert</span>
+            <div className="bg-[var(--bg-cream)] p-3 rounded-lg border border-[var(--ink)]/5">
+              <span className="text-[11px] text-[var(--text-muted)] font-medium block">PUC Expiry Alert</span>
               <div className="flex items-center gap-1.5 mt-0.5">
                 {vehicle.pucDaysLeft <= 14 ? (
                   <>
-                    <AlertTriangle className="w-4 h-4 text-amber-600" />
-                    <span className="text-xs font-bold text-amber-700">{vehicle.pucDaysLeft} Days Left</span>
+                    <AlertTriangle className="w-4 h-4 text-[var(--accent-green)]" />
+                    <span className="text-xs font-bold text-[var(--accent-green)]">{vehicle.pucDaysLeft} Days Left</span>
                   </>
                 ) : (
                   <>
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                    <span className="text-xs font-bold text-emerald-700">Valid</span>
+                    <CheckCircle2 className="w-4 h-4 text-[var(--accent-green)]" />
+                    <span className="text-xs font-bold text-[var(--accent-green)]">Valid</span>
                   </>
                 )}
               </div>
             </div>
 
-            <div className="bg-[#FAF5EF] p-3 rounded-lg border border-[#020C2B]/5">
-              <span className="text-[11px] text-slate-500 font-medium block">Traffic Challans</span>
+            <div className="bg-[var(--bg-cream)] p-3 rounded-lg border border-[var(--ink)]/5">
+              <span className="text-[11px] text-[var(--text-muted)] font-medium block">Traffic Challans</span>
               <div className="flex items-center gap-1.5 mt-0.5">
                 {vehicle.pendingChallans > 0 ? (
-                  <span className="text-xs font-bold text-rose-600">{vehicle.pendingChallans} Pending Fine</span>
+                  <span className="text-xs font-bold text-[var(--accent-green)]">{vehicle.pendingChallans} Pending Fine</span>
                 ) : (
-                  <span className="text-xs font-bold text-emerald-600">0 Pending Fine</span>
+                  <span className="text-xs font-bold text-[var(--accent-green)]">0 Pending Fine</span>
                 )}
               </div>
             </div>
@@ -225,12 +225,12 @@ export function MyGarageDashboardMockup() {
         </div>
 
         {/* Feature Tabs & Active Module Display */}
-        <div className="bg-white rounded-xl border border-[#020C2B]/10 p-4 sm:p-5 shadow-sm space-y-4">
-          <div className="flex border-b border-slate-200 gap-4 text-xs font-bold">
+        <div className="bg-[var(--toggle-active)] rounded-xl border border-[var(--ink)]/10 p-4 sm:p-5 shadow-sm space-y-4">
+          <div className="flex border-b border-[var(--track-beige)] gap-4 text-xs font-bold">
             <button
               onClick={() => setActiveTab("overview")}
               className={`pb-2.5 transition-colors border-b-2 ${
-                activeTab === "overview" ? "border-[#0EA5E9] text-[#0EA5E9]" : "border-transparent text-slate-500 hover:text-slate-800"
+                activeTab === "overview" ? "border-[var(--accent-green)] text-[var(--accent-green)]" : "border-transparent text-[var(--text-muted)] hover:text-[var(--ink)]"
               }`}
             >
               Document Locker (5 Cards)
@@ -238,7 +238,7 @@ export function MyGarageDashboardMockup() {
             <button
               onClick={() => setActiveTab("ledger")}
               className={`pb-2.5 transition-colors border-b-2 ${
-                activeTab === "ledger" ? "border-[#0EA5E9] text-[#0EA5E9]" : "border-transparent text-slate-500 hover:text-slate-800"
+                activeTab === "ledger" ? "border-[var(--accent-green)] text-[var(--accent-green)]" : "border-transparent text-[var(--text-muted)] hover:text-[var(--ink)]"
               }`}
             >
               Service History Ledger
@@ -246,7 +246,7 @@ export function MyGarageDashboardMockup() {
             <button
               onClick={() => setActiveTab("expenses")}
               className={`pb-2.5 transition-colors border-b-2 ${
-                activeTab === "expenses" ? "border-[#0EA5E9] text-[#0EA5E9]" : "border-transparent text-slate-500 hover:text-slate-800"
+                activeTab === "expenses" ? "border-[var(--accent-green)] text-[var(--accent-green)]" : "border-transparent text-[var(--text-muted)] hover:text-[var(--ink)]"
               }`}
             >
               Expense Analytics &amp; CSV
@@ -256,42 +256,42 @@ export function MyGarageDashboardMockup() {
           {/* Tab 1: Document Locker */}
           {activeTab === "overview" && (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-              <div className="p-3.5 bg-slate-50 rounded-lg border border-slate-200 space-y-2">
+              <div className="p-3.5 bg-[var(--bg-cream)] rounded-lg border border-[var(--track-beige)] space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-slate-800 text-xs flex items-center gap-1.5">
-                    <FileCheck className="w-4 h-4 text-[#0EA5E9]" /> Registration Certificate (RC)
+                  <span className="font-bold text-[var(--ink)] text-xs flex items-center gap-1.5">
+                    <FileCheck className="w-4 h-4 text-[var(--accent-green)]" /> Registration Certificate (RC)
                   </span>
-                  <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded">Active</span>
+                  <span className="bg-[var(--accent-lavender)] text-[var(--accent-green)] text-[10px] font-bold px-2 py-0.5 rounded">Active</span>
                 </div>
-                <p className="text-[11px] text-slate-500 font-mono">Reg Date: 12 Mar 2023 • Validity: 15 Yrs</p>
+                <p className="text-[11px] text-[var(--text-muted)] font-mono">Reg Date: 12 Mar 2023 • Validity: 15 Yrs</p>
               </div>
 
-              <div className="p-3.5 bg-slate-50 rounded-lg border border-slate-200 space-y-2">
+              <div className="p-3.5 bg-[var(--bg-cream)] rounded-lg border border-[var(--track-beige)] space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-slate-800 text-xs flex items-center gap-1.5">
-                    <ShieldCheck className="w-4 h-4 text-[#0EA5E9]" /> Comprehensive Insurance
+                  <span className="font-bold text-[var(--ink)] text-xs flex items-center gap-1.5">
+                    <ShieldCheck className="w-4 h-4 text-[var(--accent-green)]" /> Comprehensive Insurance
                   </span>
-                  <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded">
+                  <span className="bg-[var(--accent-lavender)] text-[var(--accent-green)] text-[10px] font-bold px-2 py-0.5 rounded">
                     {vehicle.insuranceDaysLeft} Days
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-500 font-mono">Policy: HDFC ERGO Motor • #9842109</p>
+                <p className="text-[11px] text-[var(--text-muted)] font-mono">Policy: HDFC ERGO Motor • #9842109</p>
               </div>
 
               <div className={`p-3.5 rounded-lg border space-y-2 ${
-                vehicle.pucDaysLeft <= 14 ? "bg-amber-50/70 border-amber-200" : "bg-slate-50 border-slate-200"
+                vehicle.pucDaysLeft <= 14 ? "bg-[var(--accent-lavender)]/60 border-[var(--track-beige)]" : "bg-[var(--bg-cream)] border-[var(--track-beige)]"
               }`}>
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-slate-800 text-xs flex items-center gap-1.5">
-                    <AlertTriangle className={`w-4 h-4 ${vehicle.pucDaysLeft <= 14 ? "text-amber-600" : "text-[#0EA5E9]"}`} /> PUC Certificate
+                  <span className="font-bold text-[var(--ink)] text-xs flex items-center gap-1.5">
+                    <AlertTriangle className={`w-4 h-4 ${vehicle.pucDaysLeft <= 14 ? "text-[var(--accent-green)]" : "text-[var(--accent-green)]"}`} /> PUC Certificate
                   </span>
                   <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
-                    vehicle.pucDaysLeft <= 14 ? "bg-amber-200 text-amber-900" : "bg-emerald-100 text-emerald-800"
+                    vehicle.pucDaysLeft <= 14 ? "bg-[var(--accent-lavender)] text-[var(--accent-green)]" : "bg-[var(--accent-lavender)] text-[var(--accent-green)]"
                   }`}>
                     {vehicle.pucDaysLeft <= 14 ? "Renew Soon" : "Valid"}
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-500 font-mono">Pollution Test Center ID: #PUC-MH12-990</p>
+                <p className="text-[11px] text-[var(--text-muted)] font-mono">Pollution Test Center ID: #PUC-MH12-990</p>
               </div>
             </div>
           )}
@@ -299,19 +299,19 @@ export function MyGarageDashboardMockup() {
           {/* Tab 2: Service Ledger */}
           {activeTab === "ledger" && (
             <div className="space-y-3 pt-2">
-              <div className="flex items-center justify-between text-xs text-slate-600 font-mono bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+              <div className="flex items-center justify-between text-xs text-[var(--text-muted)] font-mono bg-[var(--bg-cream)] p-2.5 rounded-lg border border-[var(--track-beige)]">
                 <span className="flex items-center gap-2">
-                  <Wrench className="w-4 h-4 text-[#0EA5E9]" /> <strong>Periodic Service #3 (15,000 km)</strong>
+                  <Wrench className="w-4 h-4 text-[var(--accent-green)]" /> <strong>Periodic Service #3 (15,000 km)</strong>
                 </span>
                 <span>Logged: {vehicle.lastService}</span>
-                <span className="font-bold text-[#020C2B]">₹12,450 (Invoice Attached)</span>
+                <span className="font-bold text-[var(--ink)]">₹12,450 (Invoice Attached)</span>
               </div>
-              <div className="flex items-center justify-between text-xs text-slate-600 font-mono bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+              <div className="flex items-center justify-between text-xs text-[var(--text-muted)] font-mono bg-[var(--bg-cream)] p-2.5 rounded-lg border border-[var(--track-beige)]">
                 <span className="flex items-center gap-2">
-                  <Wrench className="w-4 h-4 text-[#0EA5E9]" /> Synthetic Engine Oil &amp; Filter Change
+                  <Wrench className="w-4 h-4 text-[var(--accent-green)]" /> Synthetic Engine Oil &amp; Filter Change
                 </span>
                 <span>Logged: 10 Jan 2025</span>
-                <span className="font-bold text-[#020C2B]">₹4,800</span>
+                <span className="font-bold text-[var(--ink)]">₹4,800</span>
               </div>
             </div>
           )}
@@ -319,22 +319,22 @@ export function MyGarageDashboardMockup() {
           {/* Tab 3: Expense Analytics */}
           {activeTab === "expenses" && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              <div className="bg-slate-50 p-3.5 rounded-lg border border-slate-200 space-y-2">
-                <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                  <Fuel className="w-4 h-4 text-[#0EA5E9]" /> Monthly Fuel &amp; Charge Log
+              <div className="bg-[var(--bg-cream)] p-3.5 rounded-lg border border-[var(--track-beige)] space-y-2">
+                <span className="text-xs font-bold text-[var(--text-muted)] flex items-center gap-1.5">
+                  <Fuel className="w-4 h-4 text-[var(--accent-green)]" /> Monthly Fuel &amp; Charge Log
                 </span>
-                <p className="text-xl font-black text-[#020C2B] font-mono">₹{vehicle.monthlyExpense.toLocaleString()}</p>
-                <p className="text-[11px] text-slate-500 font-mono">Avg fuel cost per km: ₹7.20 / km</p>
+                <p className="text-xl font-medium text-[var(--ink)] font-mono">₹{vehicle.monthlyExpense.toLocaleString()}</p>
+                <p className="text-[11px] text-[var(--text-muted)] font-mono">Avg fuel cost per km: ₹7.20 / km</p>
               </div>
 
-              <div className="bg-slate-50 p-3.5 rounded-lg border border-slate-200 space-y-2 flex flex-col justify-between">
+              <div className="bg-[var(--bg-cream)] p-3.5 rounded-lg border border-[var(--track-beige)] space-y-2 flex flex-col justify-between">
                 <div>
-                  <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                    <Download className="w-4 h-4 text-[#0EA5E9]" /> Accounting CSV Spreadsheet Export
+                  <span className="text-xs font-bold text-[var(--text-muted)] flex items-center gap-1.5">
+                    <Download className="w-4 h-4 text-[var(--accent-green)]" /> Accounting CSV Spreadsheet Export
                   </span>
-                  <p className="text-[11px] text-slate-500 mt-1">Download raw fuel, service, and tax logs formatted for Excel/Tally.</p>
+                  <p className="text-[11px] text-[var(--text-muted)] mt-1">Download raw fuel, service, and tax logs formatted for Excel/Tally.</p>
                 </div>
-                <button className="bg-[#020C2B] text-white px-3 py-1.5 rounded text-xs font-semibold hover:bg-slate-800 transition-colors self-start">
+                <button className="bg-[var(--accent-green)] text-[var(--toggle-active)] px-3 py-1.5 rounded text-xs font-semibold hover:bg-[var(--accent-green)] transition-colors self-start">
                   Download .CSV Report
                 </button>
               </div>

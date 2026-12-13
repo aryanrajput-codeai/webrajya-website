@@ -43,14 +43,14 @@ export function ProblemToSolutionStrip() {
   ];
 
   return (
-    <section className="py-24 bg-white border-y border-[#020C2B]/10 px-4 sm:px-6 lg:px-8">
+    <section className="py-24 bg-[var(--toggle-active)] border-y border-[var(--ink)]/10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto space-y-14">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <h2 className="text-3xl sm:text-5xl font-black text-[#020C2B] tracking-tight">
+          <h2 className="text-3xl sm:text-5xl font-medium text-[var(--ink)] tracking-tight">
             Stop Counter Bottlenecks in Your Shop
           </h2>
-          <p className="text-slate-600 text-base sm:text-lg">
+          <p className="text-[var(--text-muted)] text-base sm:text-lg">
             How WebRajya Invoice replaces manual retail chaos with dependable, error-free counter operations.
           </p>
         </div>
@@ -62,31 +62,31 @@ export function ProblemToSolutionStrip() {
             return (
               <div
                 key={index}
-                className="rounded-3xl p-6 sm:p-8 bg-[#F8F3EB]/60 border border-slate-200 shadow-xs flex flex-col justify-between space-y-6"
+                className="rounded-3xl p-6 sm:p-8 bg-[var(--bg-cream)]/60 border border-[var(--track-beige)] shadow-xs flex flex-col justify-between space-y-6"
               >
                 {/* Problem Block */}
                 <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-rose-600 text-xs font-mono font-bold uppercase tracking-wide">
+                  <div className="flex items-center gap-2 text-[var(--accent-green)] text-xs font-mono font-bold tracking-wide">
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>The Everyday Challenge</span>
                   </div>
-                  <h3 className="text-lg font-bold text-slate-800">{item.problemTitle}</h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                  <h3 className="text-lg font-bold text-[var(--ink)]">{item.problemTitle}</h3>
+                  <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed font-normal">
                     {item.problemDesc}
                   </p>
                 </div>
 
                 {/* Solution Block */}
-                <div className="pt-5 border-t border-slate-200/80 space-y-2 bg-white -mx-6 -mb-6 sm:-mx-8 sm:-mb-8 p-6 sm:p-8 rounded-b-3xl">
-                  <div className="flex items-center gap-2 text-emerald-700 text-xs font-mono font-bold uppercase tracking-wide">
-                    <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
+                <div className="pt-5 border-t border-[var(--track-beige)]/80 space-y-2 bg-[var(--toggle-active)] -mx-6 -mb-6 sm:-mx-8 sm:-mb-8 p-6 sm:p-8 rounded-b-3xl">
+                  <div className="flex items-center gap-2 text-[var(--accent-green)] text-xs font-mono font-bold tracking-wide">
+                    <CheckCircle2 className="w-4 h-4 shrink-0 text-[var(--accent-green)]" />
                     <span>How WebRajya Fixes It</span>
                   </div>
-                  <h4 className="text-base font-bold text-[#020C2B] flex items-center gap-2">
-                    <Icon className="w-4 h-4 text-[#2563EB]" />
+                  <h4 className="text-base font-bold text-[var(--ink)] flex items-center gap-2">
+                    <Icon className="w-4 h-4 text-[var(--accent-green)]" />
                     {item.solutionTitle}
                   </h4>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                  <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed font-normal">
                     {item.solutionDesc}
                   </p>
                 </div>

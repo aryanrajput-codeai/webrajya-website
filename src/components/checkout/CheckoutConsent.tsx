@@ -37,7 +37,7 @@ export function CheckoutConsent({
   };
 
   return (
-    <div className={`space-y-3 p-4 rounded-xl border border-slate-200 bg-slate-50/70 text-xs ${className}`}>
+    <div className={`space-y-3 p-4 rounded-xl border border-[var(--track-beige)] bg-[var(--bg-cream)]/70 text-xs ${className}`}>
       {/* 1. Terms, Refund & Subscription Agreement (Always Required) */}
       <div className="flex items-start gap-2.5">
         <input
@@ -45,39 +45,39 @@ export function CheckoutConsent({
           type="checkbox"
           checked={termsAccepted}
           onChange={(e) => handleTermsChange(e.target.checked)}
-          className="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+          className="mt-0.5 h-4 w-4 rounded border-[var(--track-beige)] text-[var(--accent-green)] focus:ring-[var(--ink)] cursor-pointer"
           required
         />
-        <label htmlFor="checkout-terms-consent" className="text-slate-700 leading-relaxed cursor-pointer select-none">
+        <label htmlFor="checkout-terms-consent" className="text-[var(--text-muted)] leading-relaxed cursor-pointer select-none">
           I have read and agree to the{" "}
-          <Link href="/terms" target="_blank" className="text-emerald-700 font-semibold underline hover:text-emerald-800">
+          <Link href="/terms" target="_blank" className="text-[var(--accent-green)] font-semibold underline hover:text-[var(--accent-green)]">
             Terms and Conditions
           </Link>
           ,{" "}
-          <Link href="/refund-policy" target="_blank" className="text-emerald-700 font-semibold underline hover:text-emerald-800">
+          <Link href="/refund-policy" target="_blank" className="text-[var(--accent-green)] font-semibold underline hover:text-[var(--accent-green)]">
             Cancellation and Refund Policy
           </Link>
           , and{" "}
-          <Link href="/subscription-terms" target="_blank" className="text-emerald-700 font-semibold underline hover:text-emerald-800">
+          <Link href="/subscription-terms" target="_blank" className="text-[var(--accent-green)] font-semibold underline hover:text-[var(--accent-green)]">
             Subscription and Auto-Renewal Terms
           </Link>
-          . <span className="text-rose-600 font-bold">*</span>
+          . <span className="text-[var(--accent-green)] font-bold">*</span>
         </label>
       </div>
 
       {/* 2. Monthly Autopay Specific Consent (Only when Monthly plan is chosen) */}
       {isMonthlyAutopay && (
-        <div className="flex items-start gap-2.5 pt-2 border-t border-slate-200/80">
+        <div className="flex items-start gap-2.5 pt-2 border-t border-[var(--track-beige)]/80">
           <input
             id="checkout-autopay-consent"
             type="checkbox"
             checked={autopayConsent}
             onChange={(e) => handleAutopayChange(e.target.checked)}
-            className="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+            className="mt-0.5 h-4 w-4 rounded border-[var(--track-beige)] text-[var(--accent-green)] focus:ring-[var(--ink)] cursor-pointer"
             required
           />
-          <label htmlFor="checkout-autopay-consent" className="text-slate-700 leading-relaxed cursor-pointer select-none">
-            <strong>Auto-renewal consent:</strong> I authorise recurring monthly payments for this subscription until I cancel. I understand I can cancel at any time via WhatsApp or email before the next renewal date, and reminders will be sent 7 days and 2 days before charge. <span className="text-rose-600 font-bold">*</span>
+          <label htmlFor="checkout-autopay-consent" className="text-[var(--text-muted)] leading-relaxed cursor-pointer select-none">
+            <strong>Auto-renewal consent:</strong> I authorise recurring monthly payments for this subscription until I cancel. I understand I can cancel at any time via WhatsApp or email before the next renewal date, and reminders will be sent 7 days and 2 days before charge. <span className="text-[var(--accent-green)] font-bold">*</span>
           </label>
         </div>
       )}

@@ -22,7 +22,7 @@ export function WebRajyaLogo({
     <div className="flex items-center gap-3">
       {/* WR Emblem Icon in crisp white box for 100% visibility */}
       <div
-        className="relative flex items-center justify-center shrink-0 bg-white p-1 rounded-xl border border-[#020C2B]/10 shadow-xs transition-transform duration-300 group-hover:scale-105"
+        className="relative flex items-center justify-center shrink-0 bg-[var(--toggle-active)] p-1 rounded-xl border border-[var(--ink)]/10 shadow-xs transition-transform duration-300"
         style={{ width: size, height: size }}
       >
         <Image
@@ -39,16 +39,16 @@ export function WebRajyaLogo({
       {showText && (
         <div className="flex flex-col">
           <span
-            className={`font-sans font-black tracking-tight leading-none ${
-              whiteContainer || !lightText ? "text-[#020C2B]" : "text-white"
-            } group-hover:text-[#E58145] transition-colors`}
+            className={`font-sans font-medium tracking-tight leading-none ${
+              whiteContainer || !lightText ? "text-[var(--ink)]" : "text-[var(--toggle-active)]"
+            } group-hover:text-[var(--accent-green)] transition-colors`}
             style={{ fontSize: `${Math.max(16, size * 0.45)}px` }}
           >
             WEBRAJYA
           </span>
           <span
-            className={`tracking-widest uppercase font-medium mt-0.5 ${
-              whiteContainer || !lightText ? "text-[#525866]" : "text-[#F8F3EB]/70"
+            className={`font-medium mt-0.5 ${
+              whiteContainer || !lightText ? "text-[var(--text-muted)]" : "text-[var(--bg-cream)]/70"
             }`}
             style={{ fontSize: `${Math.max(9, size * 0.22)}px` }}
           >
@@ -61,7 +61,7 @@ export function WebRajyaLogo({
 
   if (whiteContainer) {
     return (
-      <div className={`inline-flex items-center bg-white px-3.5 py-2 rounded-2xl border border-[#020C2B]/10 shadow-md ${className}`}>
+      <div className={`inline-flex items-center bg-[var(--toggle-active)] px-3.5 py-2 rounded-2xl border border-[var(--ink)]/10 shadow-md ${className}`}>
         {content}
       </div>
     );

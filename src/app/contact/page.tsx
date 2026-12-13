@@ -53,7 +53,7 @@ export default function ContactPage() {
         throw new Error("Failed to send message.");
       }
 
-      setSuccessMessage("Thank you! Your message has been sent to our Nagpur team. We will call you back shortly.");
+      setSuccessMessage("Thank you! Your message has been sent to our team. We will get back to you shortly.");
       setFormData({ name: "", email: "", phone: "", businessName: "", message: "" });
     } catch {
       setErrorMessage("Unable to send message right now. Please message us directly on WhatsApp.");
@@ -63,23 +63,23 @@ export default function ContactPage() {
   };
 
   const whatsappUrl = `https://wa.me/${LAUNCH_CONFIG.WHATSAPP}?text=${encodeURIComponent(
-    "Hi WebRajya, I want to speak with your Nagpur team about WebRajya Invoice."
+    "Hi WebRajya, I want to speak with your team about WebRajya software."
   )}`;
 
   return (
-    <div className="w-full bg-[#F8F3EB] text-[#020C2B] min-h-screen pt-32 pb-24 relative overflow-hidden font-sans">
+    <div className="w-full bg-[var(--bg-cream)] text-[var(--ink)] min-h-screen pt-32 pb-24 relative overflow-hidden font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <span className="text-xs font-mono uppercase tracking-wider text-[#2563EB] font-bold">
-            Nagpur Onboarding &amp; Support Hub
+          <span className="text-xs font-mono text-[var(--accent-green)] font-bold">
+            Global Onboarding &amp; Support Hub
           </span>
-          <h1 className="text-3xl sm:text-5xl font-black text-[#020C2B] tracking-tight">
-            Contact the Nagpur Team
+          <h1 className="text-3xl sm:text-5xl font-medium text-[var(--ink)] tracking-tight">
+            Contact WebRajya Support
           </h1>
-          <p className="text-slate-700 text-base sm:text-lg">
-            Have questions about WebRajya Invoice or want an in-shop demonstration in Nagpur?
+          <p className="text-[var(--text-muted)] text-base sm:text-lg">
+            Have questions about WebRajya Invoice, POS, or MyGarage? Reach our team from anywhere in India or worldwide.
             Our local software specialists are ready to assist you.
           </p>
         </div>
@@ -89,20 +89,20 @@ export default function ContactPage() {
           
           {/* Left Column: Direct Info & Map */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-6">
-              <h3 className="text-xl font-bold text-[#020C2B]">Direct Contact</h3>
+            <div className="p-6 sm:p-8 rounded-3xl bg-[var(--toggle-active)] border border-[var(--track-beige)] shadow-sm space-y-6">
+              <h3 className="text-xl font-bold text-[var(--ink)]">Direct Contact</h3>
               
               <div className="space-y-4 text-sm">
                 <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-orange-50 text-[#E58145] border border-orange-100 flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-[var(--accent-lavender)] text-[var(--accent-green)] border border-[var(--track-beige)] flex items-center justify-center shrink-0">
                     <Phone className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-xs text-slate-500 block font-mono">Phone Desk</span>
+                    <span className="text-xs text-[var(--text-muted)] block font-mono">Phone Desk</span>
                     <a
                       href={`tel:${LAUNCH_CONFIG.PHONE}`}
                       onClick={() => trackEvent("call_click", { location: "contact_page" })}
-                      className="font-bold text-[#020C2B] hover:text-[#E58145] transition-colors font-mono"
+                      className="font-bold text-[var(--ink)] hover:text-[var(--accent-green)] transition-colors font-mono"
                     >
                       {LAUNCH_CONFIG.PHONE_DISPLAY}
                     </a>
@@ -110,17 +110,17 @@ export default function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-[var(--accent-lavender)] text-[var(--accent-green)] border border-[var(--track-beige)] flex items-center justify-center shrink-0">
                     <MessageCircle className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-xs text-slate-500 block font-mono">WhatsApp Support</span>
+                    <span className="text-xs text-[var(--text-muted)] block font-mono">WhatsApp Support</span>
                     <a
                       href={whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackEvent("whatsapp_click", { location: "contact_page" })}
-                      className="font-bold text-emerald-700 hover:underline"
+                      className="font-bold text-[var(--accent-green)] hover:underline"
                     >
                       +{LAUNCH_CONFIG.WHATSAPP} &rarr;
                     </a>
@@ -128,27 +128,27 @@ export default function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-blue-50 text-[#2563EB] border border-blue-100 flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-[var(--accent-lavender)] text-[var(--accent-green)] border border-[var(--track-beige)] flex items-center justify-center shrink-0">
                     <Mail className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-xs text-slate-500 block font-mono">Official Email</span>
-                    <a href={`mailto:${LAUNCH_CONFIG.EMAIL}`} className="font-medium text-[#020C2B] hover:underline">
+                    <span className="text-xs text-[var(--text-muted)] block font-mono">Official Email</span>
+                    <a href={`mailto:${LAUNCH_CONFIG.EMAIL}`} className="font-medium text-[var(--ink)] hover:underline">
                       {LAUNCH_CONFIG.EMAIL}
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 border border-slate-200 flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-[var(--bg-cream)] text-[var(--text-muted)] border border-[var(--track-beige)] flex items-center justify-center shrink-0">
                     <Clock className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-xs text-slate-500 block font-mono">Support Hours</span>
-                    <span className="font-medium text-[#020C2B] text-xs">
+                    <span className="text-xs text-[var(--text-muted)] block font-mono">Support Hours</span>
+                    <span className="font-medium text-[var(--ink)] text-xs">
                       {LAUNCH_CONFIG.OPERATING_HOURS.weekdays}
                     </span>
-                    <p className="text-[11px] text-slate-500">
+                    <p className="text-[11px] text-[var(--text-muted)]">
                       {LAUNCH_CONFIG.OPERATING_HOURS.sunday}
                     </p>
                   </div>
@@ -161,24 +161,24 @@ export default function ContactPage() {
           </div>
 
           {/* Right Column: Contact Form */}
-          <div className="lg:col-span-7 bg-white p-6 sm:p-10 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+          <div className="lg:col-span-7 bg-[var(--toggle-active)] p-6 sm:p-10 rounded-3xl border border-[var(--track-beige)] shadow-sm space-y-6">
             <div className="space-y-1">
-              <h3 className="text-2xl font-black text-[#020C2B]">Send Us a Message</h3>
-              <p className="text-xs text-slate-600">
+              <h3 className="text-2xl font-medium text-[var(--ink)]">Send Us a Message</h3>
+              <p className="text-xs text-[var(--text-muted)]">
                 Let us know what shop you run and what you need help with.
               </p>
             </div>
 
             {successMessage && (
-              <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+              <div className="p-4 rounded-xl bg-[var(--accent-lavender)] border border-[var(--track-beige)] text-[var(--accent-green)] text-xs sm:text-sm flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-[var(--accent-green)] shrink-0 mt-0.5" />
                 <span>{successMessage}</span>
               </div>
             )}
 
             {errorMessage && (
-              <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm flex items-start gap-2.5">
-                <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+              <div className="p-4 rounded-xl bg-[var(--accent-lavender)] border border-[var(--track-beige)] text-[var(--accent-green)] text-xs sm:text-sm flex items-start gap-2.5">
+                <AlertCircle className="w-4 h-4 text-[var(--accent-green)] shrink-0 mt-0.5" />
                 <span>{errorMessage}</span>
               </div>
             )}
@@ -186,7 +186,7 @@ export default function ContactPage() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <Label htmlFor="contactName" className="text-xs font-bold text-slate-800">
+                  <Label htmlFor="contactName" className="text-xs font-bold text-[var(--ink)]">
                     Your Name *
                   </Label>
                   <Input
@@ -199,7 +199,7 @@ export default function ContactPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="contactPhone" className="text-xs font-bold text-slate-800">
+                  <Label htmlFor="contactPhone" className="text-xs font-bold text-[var(--ink)]">
                     Phone / WhatsApp Number *
                   </Label>
                   <Input
@@ -215,7 +215,7 @@ export default function ContactPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <Label htmlFor="contactEmail" className="text-xs font-bold text-slate-800">
+                  <Label htmlFor="contactEmail" className="text-xs font-bold text-[var(--ink)]">
                     Email Address
                   </Label>
                   <Input
@@ -228,7 +228,7 @@ export default function ContactPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="businessName" className="text-xs font-bold text-slate-800">
+                  <Label htmlFor="businessName" className="text-xs font-bold text-[var(--ink)]">
                     Shop / Store Name
                   </Label>
                   <Input
@@ -241,7 +241,7 @@ export default function ContactPage() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="contactMessage" className="text-xs font-bold text-slate-800">
+                <Label htmlFor="contactMessage" className="text-xs font-bold text-[var(--ink)]">
                   How can we help your shop?
                 </Label>
                 <textarea
@@ -250,7 +250,7 @@ export default function ContactPage() {
                   placeholder="Tell us about your billing setup, current software, or questions..."
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                  className="w-full px-3 py-2 text-sm rounded-xl border border-[var(--track-beige)] bg-[var(--toggle-active)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-green)]"
                 />
               </div>
 
@@ -261,7 +261,7 @@ export default function ContactPage() {
                 disabled={loading}
                 className="w-full font-bold shadow-md"
               >
-                {loading ? "Sending..." : "Send Message to Nagpur Team"}
+                {loading ? "Sending..." : "Send Message"}
               </Button>
             </form>
           </div>

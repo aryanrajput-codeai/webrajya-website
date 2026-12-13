@@ -16,7 +16,7 @@ export default function LifetimeTermsPage() {
     >
       <section className="space-y-6">
         <div>
-          <h2 className="!mt-0 !pt-0 !border-0 text-lg font-bold text-slate-900 mb-2">
+          <h2 className="!mt-0 !pt-0 !border-0 text-lg font-bold text-[var(--ink)] mb-2">
             1. What you get
           </h2>
           <p>
@@ -26,7 +26,7 @@ export default function LifetimeTermsPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">
+          <h2 className="text-lg font-bold text-[var(--ink)] mb-2">
             2. More locations
           </h2>
           <p>
@@ -35,7 +35,7 @@ export default function LifetimeTermsPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">
+          <h2 className="text-lg font-bold text-[var(--ink)] mb-2">
             3. What “lifetime” means
           </h2>
           <p>
@@ -44,7 +44,7 @@ export default function LifetimeTermsPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">
+          <h2 className="text-lg font-bold text-[var(--ink)] mb-2">
             4. What is included
           </h2>
           <ul className="list-disc pl-5 space-y-1.5">
@@ -59,7 +59,7 @@ export default function LifetimeTermsPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">
+          <h2 className="text-lg font-bold text-[var(--ink)] mb-2">
             5. What is a major upgrade
           </h2>
           <p>We may charge separately for:</p>
@@ -75,7 +75,7 @@ export default function LifetimeTermsPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">
+          <h2 className="text-lg font-bold text-[var(--ink)] mb-2">
             6. Fair use
           </h2>
           <p>
@@ -84,7 +84,7 @@ export default function LifetimeTermsPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">
+          <h2 className="text-lg font-bold text-[var(--ink)] mb-2">
             7. Ending the licence
           </h2>
           <p>
@@ -93,7 +93,7 @@ export default function LifetimeTermsPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">
+          <h2 className="text-lg font-bold text-[var(--ink)] mb-2">
             8. Refunds
           </h2>
           <p>
@@ -102,7 +102,7 @@ export default function LifetimeTermsPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">
+          <h2 className="text-lg font-bold text-[var(--ink)] mb-2">
             9. GST
           </h2>
           <p>

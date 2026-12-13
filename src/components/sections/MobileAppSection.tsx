@@ -49,17 +49,17 @@ export function MobileAppSection() {
   const isLive = LAUNCH_CONFIG.APP_LIVE;
 
   return (
-    <section className="py-20 bg-white border-y border-[#020C2B]/10 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+    <section className="py-20 bg-[var(--toggle-active)] border-y border-[var(--ink)]/10 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         {/* Left Col: Explainer & Action */}
         <div className="space-y-6">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#020C2B] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium text-[var(--ink)] tracking-tight">
             {isLive
               ? "Manage Your Shop from Anywhere with WebRajya Mobile"
               : "WebRajya Mobile App is Coming to Android & iOS"}
           </h2>
 
-          <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
+          <p className="text-[var(--text-muted)] text-base sm:text-lg leading-relaxed">
             {isLive
               ? "Download WebRajya Invoice on your smartphone to check live shop billing, review daily closing cash, and monitor Khata balances on the move."
               : "We are currently finalizing our companion mobile application for Android and iOS. View live sales reports, customer Khata, and stock alerts straight from your phone."}
@@ -94,7 +94,7 @@ export function MobileAppSection() {
                   </Button>
                 )}
               </div>
-              <p className="text-xs text-slate-500 font-mono">
+              <p className="text-xs text-[var(--text-muted)] font-mono">
                 Scan QR code on your phone or search WebRajya Invoice on your app store.
               </p>
             </div>
@@ -102,12 +102,12 @@ export function MobileAppSection() {
             /* NOTIFY-ME WAITLIST FORM (ACTIVE WHEN APP_LIVE = false) */
             <div className="pt-2">
               {submitted ? (
-                <div className="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-1.5 animate-in fade-in">
+                <div className="p-5 rounded-2xl bg-[var(--accent-lavender)] border border-[var(--track-beige)] text-[var(--accent-green)] space-y-1.5 animate-in fade-in">
                   <div className="flex items-center gap-2 font-bold text-sm">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                    <CheckCircle2 className="w-5 h-5 text-[var(--accent-green)]" />
                     <span>You&apos;re on the early access priority list!</span>
                   </div>
-                  <p className="text-xs text-emerald-700">
+                  <p className="text-xs text-[var(--accent-green)]">
                     We will send a direct WhatsApp alert with the download link the moment the mobile
                     app launches.
                   </p>
@@ -120,7 +120,7 @@ export function MobileAppSection() {
                       placeholder="Your name"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB] bg-slate-50 flex-1"
+                      className="px-4 py-2.5 rounded-xl border border-[var(--track-beige)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent-green)] bg-[var(--bg-cream)] flex-1"
                       required
                     />
                     <input
@@ -128,7 +128,7 @@ export function MobileAppSection() {
                       placeholder="WhatsApp number"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB] bg-slate-50 flex-1 font-mono"
+                      className="px-4 py-2.5 rounded-xl border border-[var(--track-beige)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent-green)] bg-[var(--bg-cream)] flex-1 font-mono"
                       required
                     />
                   </div>
@@ -141,7 +141,7 @@ export function MobileAppSection() {
                   >
                     {loading ? "Joining..." : "Get Notified on WhatsApp"}
                   </Button>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-[var(--text-muted)]">
                     Source tag: source=app_waitlist • No spam, strictly launch notification.
                   </p>
                 </form>
@@ -152,30 +152,30 @@ export function MobileAppSection() {
 
         {/* Right Col: Graphic Preview */}
         <div className="flex justify-center">
-          <div className="relative w-full max-w-sm p-6 sm:p-8 rounded-3xl bg-[#F8F3EB] border border-slate-200 shadow-md text-center space-y-4">
-            <div className="w-16 h-16 rounded-2xl bg-white text-[#2563EB] flex items-center justify-center shadow-xs mx-auto border border-slate-200">
+          <div className="relative w-full max-w-sm p-6 sm:p-8 rounded-3xl bg-[var(--bg-cream)] border border-[var(--track-beige)] shadow-md text-center space-y-4">
+            <div className="w-16 h-16 rounded-2xl bg-[var(--toggle-active)] text-[var(--accent-green)] flex items-center justify-center shadow-xs mx-auto border border-[var(--track-beige)]">
               <Smartphone className="w-8 h-8" />
             </div>
 
             <div className="space-y-1">
-              <h3 className="text-lg font-bold text-[#020C2B]">
+              <h3 className="text-lg font-bold text-[var(--ink)]">
                 {isLive ? "Quick Scan QR Code" : "Companion Mobile Interface"}
               </h3>
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-[var(--text-muted)]">
                 {isLive
                   ? "Scan with your Android or iPhone camera to open direct app link."
                   : "Daily sales summaries, low stock notifications, and customer balance reminders."}
               </p>
             </div>
 
-            <div className="bg-white p-4 rounded-2xl border border-slate-200 flex items-center justify-center">
+            <div className="bg-[var(--toggle-active)] p-4 rounded-2xl border border-[var(--track-beige)] flex items-center justify-center">
               {isLive ? (
-                <div className="w-32 h-32 bg-slate-100 flex items-center justify-center rounded-xl text-slate-400">
-                  <QrCode className="w-20 h-20 text-[#020C2B]" />
+                <div className="w-32 h-32 bg-[var(--bg-cream)] flex items-center justify-center rounded-xl text-[var(--text-label)]">
+                  <QrCode className="w-20 h-20 text-[var(--ink)]" />
                 </div>
               ) : (
-                <div className="py-6 space-y-2 text-slate-500">
-                  <span className="text-xs font-mono uppercase tracking-wider font-semibold block text-[#E58145]">
+                <div className="py-6 space-y-2 text-[var(--text-muted)]">
+                  <span className="text-xs font-mono font-semibold block text-[var(--accent-green)]">
                     Beta Testing Phase
                   </span>
                   <p className="text-xs max-w-xs mx-auto">

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   title: "Demo Request Received — WebRajya Invoice",
-  description: "Thank you for scheduling your WebRajya Invoice demonstration in Nagpur.",
+  description: "Thank you for scheduling your WebRajya live demonstration.",
   robots: { index: false, follow: false }
 };
 
@@ -17,43 +17,43 @@ export default function ThankYouPage() {
   )}`;
 
   return (
-    <div className="w-full bg-[#F8F3EB] text-[#020C2B] min-h-screen pt-32 pb-24 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
-      <div className="max-w-xl w-full bg-white rounded-3xl border border-slate-200 p-8 sm:p-12 shadow-xl text-center space-y-8 animate-in fade-in duration-300">
+    <div className="w-full bg-[var(--bg-cream)] text-[var(--ink)] min-h-screen pt-32 pb-24 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
+      <div className="max-w-xl w-full bg-[var(--toggle-active)] rounded-3xl border border-[var(--track-beige)] p-8 sm:p-12 shadow-xl text-center space-y-8 animate-in fade-in duration-300">
         {/* Success Icon */}
-        <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-xs">
+        <div className="w-16 h-16 rounded-full bg-[var(--accent-lavender)] text-[var(--accent-green)] flex items-center justify-center mx-auto shadow-xs">
           <CheckCircle2 className="w-10 h-10" />
         </div>
 
         {/* Heading */}
         <div className="space-y-2">
-          <span className="text-xs font-mono uppercase text-[#2563EB] font-bold tracking-wider">
+          <span className="text-xs font-mono text-[var(--accent-green)] font-bold">
             Booking Confirmed
           </span>
-          <h1 className="text-2xl sm:text-4xl font-black text-[#020C2B] tracking-tight">
+          <h1 className="text-2xl sm:text-4xl font-medium text-[var(--ink)] tracking-tight">
             Thank You! We&apos;ve Received Your Request
           </h1>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Our local Nagpur team will reach out to you within 2 business hours via WhatsApp or
+          <p className="text-[var(--text-muted)] text-sm sm:text-base leading-relaxed">
+            Our onboarding team will reach out to you within 2 business hours via WhatsApp or
             phone to confirm your preferred in-shop or online demo slot.
           </p>
         </div>
 
         {/* What Happens Next Card */}
-        <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-left space-y-3">
-          <span className="text-xs font-mono uppercase text-slate-500 font-bold block">
+        <div className="p-5 rounded-2xl bg-[var(--bg-cream)] border border-[var(--track-beige)] text-left space-y-3">
+          <span className="text-xs font-mono text-[var(--text-muted)] font-bold block">
             What Happens Next:
           </span>
-          <ul className="space-y-2 text-xs sm:text-sm text-slate-700">
+          <ul className="space-y-2 text-xs sm:text-sm text-[var(--text-muted)]">
             <li className="flex items-start gap-2">
-              <Calendar className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
-              <span>We confirm your preferred time and in-shop visit date in Nagpur.</span>
+              <Calendar className="w-4 h-4 text-[var(--accent-green)] shrink-0 mt-0.5" />
+              <span>We confirm your preferred time and live online demo link.</span>
             </li>
             <li className="flex items-start gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
+              <ShieldCheck className="w-4 h-4 text-[var(--accent-green)] shrink-0 mt-0.5" />
               <span>You receive a 20-minute live demonstration tailored to your shop type.</span>
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-[var(--accent-green)] shrink-0 mt-0.5" />
               <span>Your 3-day free trial starts on your own counter with personal setup help.</span>
             </li>
           </ul>
@@ -69,15 +69,15 @@ export default function ThankYouPage() {
             rel="noopener noreferrer"
             className="w-full flex items-center justify-center gap-2"
           >
-            <MessageCircle className="w-5 h-5 text-white" />
+            <MessageCircle className="w-5 h-5 text-[var(--toggle-active)]" />
             Fast-Track on WhatsApp
           </Button>
 
-          <p className="text-xs text-slate-500">
-            Urgent query? Call our Nagpur desk directly at{" "}
+          <p className="text-xs text-[var(--text-muted)]">
+            Urgent query? Call our support desk directly at{" "}
             <a
               href={`tel:${LAUNCH_CONFIG.PHONE}`}
-              className="text-[#2563EB] font-bold underline font-mono"
+              className="text-[var(--accent-green)] font-bold underline font-mono"
             >
               {LAUNCH_CONFIG.PHONE_DISPLAY}
             </a>
@@ -88,7 +88,7 @@ export default function ThankYouPage() {
         <div className="pt-2">
           <Link
             href="/"
-            className="text-xs font-semibold text-slate-600 hover:text-[#020C2B] transition-colors"
+            className="text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--ink)] transition-colors"
           >
             &larr; Return to Homepage
           </Link>

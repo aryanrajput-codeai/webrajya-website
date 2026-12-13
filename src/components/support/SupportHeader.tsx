@@ -14,12 +14,12 @@ export function SupportHeader({
 }: SupportHeaderProps) {
   return (
     <div className="text-center max-w-3xl mx-auto space-y-4 font-sans">
-      <h1 className="text-4xl sm:text-5xl font-black text-[#020C2B] tracking-tight">
+      <h1 className="text-4xl sm:text-5xl font-medium text-[var(--ink)] tracking-tight">
         {headline}
       </h1>
 
       {subheadline && (
-        <p className="text-base sm:text-lg text-[#525866] leading-relaxed max-w-2xl mx-auto">
+        <p className="text-base sm:text-lg text-[var(--text-muted)] leading-relaxed max-w-2xl mx-auto">
           {subheadline}
         </p>
       )}

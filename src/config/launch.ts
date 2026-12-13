@@ -82,9 +82,9 @@ export const LAUNCH_CONFIG: LaunchConfig = {
   APP_PLAY_URL: "",
   APP_IOS_URL: "",
 
-  // December Launch Offer for Nagpur
-  OFFER_TITLE: "Nagpur Retail Launch Offer",
-  OFFER_TEXT: "Get a 3-Day Free In-Shop Trial + 100% Free Personal Setup Assistance by our local Nagpur onboarding team.",
+  // Launch Offer
+  OFFER_TITLE: "Global Launch Offer",
+  OFFER_TEXT: "Get a 3-Day Free Trial + 100% Free Personal Onboarding Support for your business in India or worldwide.",
   OFFER_EXPIRY: "2026-12-31",
   OFFER_EXPIRY_DISPLAY: "31 December 2026",
   EARLY_LIFETIME_SLOTS_TOTAL: 50,

@@ -24,13 +24,13 @@ export function DemoDetailsStep({
   return (
     <div className="space-y-6 font-sans">
       <div className="space-y-1">
-        <span className="text-xs font-mono uppercase text-[#E58145] tracking-wider font-bold block">
+        <span className="text-xs font-mono text-[var(--accent-green)] font-bold block">
           STEP 03 OF 04
         </span>
-        <h2 className="text-2xl font-extrabold text-[#020C2B]">
+        <h2 className="text-2xl font-medium text-[var(--ink)]">
           Your Contact Details
         </h2>
-        <p className="text-xs text-[#525866]">
+        <p className="text-xs text-[var(--text-muted)]">
           Enter your contact information so our team can coordinate your walkthrough.
         </p>
       </div>
@@ -39,7 +39,7 @@ export function DemoDetailsStep({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* Full Name */}
           <div className="space-y-1.5">
-            <Label htmlFor="fullName-input" className="text-xs font-mono text-[#020C2B] font-bold">
+            <Label htmlFor="fullName-input" className="text-xs font-mono text-[var(--ink)] font-bold">
               Full Name *
             </Label>
             <Input
@@ -50,12 +50,12 @@ export function DemoDetailsStep({
               placeholder="e.g. Rajesh Patel"
               aria-invalid={!!errors.fullName}
               aria-describedby={errors.fullName ? "fullName-error" : undefined}
-              className={`h-11 rounded-xl bg-[#F8F3EB] border ${
-                errors.fullName ? "border-rose-500 bg-rose-50/50" : "border-[#020C2B]/15"
+              className={`h-11 rounded-xl bg-[var(--bg-cream)] border ${
+                errors.fullName ? "border-[var(--ink)] bg-[var(--accent-lavender)]/60" : "border-[var(--ink)]/15"
               }`}
             />
             {errors.fullName && (
-              <p id="fullName-error" className="text-xs font-mono text-rose-600">
+              <p id="fullName-error" className="text-xs font-mono text-[var(--accent-green)]">
                 {errors.fullName}
               </p>
             )}
@@ -63,7 +63,7 @@ export function DemoDetailsStep({
 
           {/* Business Name */}
           <div className="space-y-1.5">
-            <Label htmlFor="businessName-input" className="text-xs font-mono text-[#020C2B] font-bold">
+            <Label htmlFor="businessName-input" className="text-xs font-mono text-[var(--ink)] font-bold">
               Business Name *
             </Label>
             <Input
@@ -74,12 +74,12 @@ export function DemoDetailsStep({
               placeholder="e.g. Om Sai Mart"
               aria-invalid={!!errors.businessName}
               aria-describedby={errors.businessName ? "businessName-error" : undefined}
-              className={`h-11 rounded-xl bg-[#F8F3EB] border ${
-                errors.businessName ? "border-rose-500 bg-rose-50/50" : "border-[#020C2B]/15"
+              className={`h-11 rounded-xl bg-[var(--bg-cream)] border ${
+                errors.businessName ? "border-[var(--ink)] bg-[var(--accent-lavender)]/60" : "border-[var(--ink)]/15"
               }`}
             />
             {errors.businessName && (
-              <p id="businessName-error" className="text-xs font-mono text-rose-600">
+              <p id="businessName-error" className="text-xs font-mono text-[var(--accent-green)]">
                 {errors.businessName}
               </p>
             )}
@@ -89,7 +89,7 @@ export function DemoDetailsStep({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* Phone Number */}
           <div className="space-y-1.5">
-            <Label htmlFor="phone-input" className="text-xs font-mono text-[#020C2B] font-bold">
+            <Label htmlFor="phone-input" className="text-xs font-mono text-[var(--ink)] font-bold">
               Phone Number (WhatsApp) *
             </Label>
             <Input
@@ -100,12 +100,12 @@ export function DemoDetailsStep({
               placeholder="+91 98765 43210"
               aria-invalid={!!errors.phone}
               aria-describedby={errors.phone ? "phone-error" : undefined}
-              className={`h-11 rounded-xl bg-[#F8F3EB] border ${
-                errors.phone ? "border-rose-500 bg-rose-50/50" : "border-[#020C2B]/15"
+              className={`h-11 rounded-xl bg-[var(--bg-cream)] border ${
+                errors.phone ? "border-[var(--ink)] bg-[var(--accent-lavender)]/60" : "border-[var(--ink)]/15"
               }`}
             />
             {errors.phone && (
-              <p id="phone-error" className="text-xs font-mono text-rose-600">
+              <p id="phone-error" className="text-xs font-mono text-[var(--accent-green)]">
                 {errors.phone}
               </p>
             )}
@@ -113,7 +113,7 @@ export function DemoDetailsStep({
 
           {/* Email Address */}
           <div className="space-y-1.5">
-            <Label htmlFor="email-input" className="text-xs font-mono text-[#020C2B] font-bold">
+            <Label htmlFor="email-input" className="text-xs font-mono text-[var(--ink)] font-bold">
               Email Address *
             </Label>
             <Input
@@ -124,12 +124,12 @@ export function DemoDetailsStep({
               placeholder="rajesh@example.com"
               aria-invalid={!!errors.email}
               aria-describedby={errors.email ? "email-error" : undefined}
-              className={`h-11 rounded-xl bg-[#F8F3EB] border ${
-                errors.email ? "border-rose-500 bg-rose-50/50" : "border-[#020C2B]/15"
+              className={`h-11 rounded-xl bg-[var(--bg-cream)] border ${
+                errors.email ? "border-[var(--ink)] bg-[var(--accent-lavender)]/60" : "border-[var(--ink)]/15"
               }`}
             />
             {errors.email && (
-              <p id="email-error" className="text-xs font-mono text-rose-600">
+              <p id="email-error" className="text-xs font-mono text-[var(--accent-green)]">
                 {errors.email}
               </p>
             )}
@@ -138,7 +138,7 @@ export function DemoDetailsStep({
 
         {/* Optional Notes */}
         <div className="space-y-1.5">
-          <Label htmlFor="notes-input" className="text-xs font-mono text-[#020C2B] font-bold">
+          <Label htmlFor="notes-input" className="text-xs font-mono text-[var(--ink)] font-bold">
             Operational Requirements or Questions (Optional)
           </Label>
           <textarea
@@ -147,7 +147,7 @@ export function DemoDetailsStep({
             value={message || ""}
             onChange={(e) => onChangeField("message", e.target.value)}
             placeholder="Tell us about your counter setup, number of billing lanes, or printer models..."
-            className="w-full bg-[#F8F3EB] border border-[#020C2B]/15 rounded-xl px-4 py-2.5 text-[#020C2B] text-sm focus:outline-none focus:border-[#E58145] focus:ring-2 focus:ring-[#E58145]/20 resize-none transition-colors"
+            className="w-full bg-[var(--bg-cream)] border border-[var(--ink)]/15 rounded-xl px-4 py-2.5 text-[var(--ink)] text-sm focus:outline-none focus:border-[var(--accent-green)] focus:ring-2 focus:ring-[var(--accent-green)]/20 resize-none transition-colors"
           />
         </div>
       </div>

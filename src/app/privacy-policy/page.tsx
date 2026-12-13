@@ -32,13 +32,13 @@ export default function PrivacyPolicyPage() {
       <section id="who-we-are">
         <p>
           <strong>Who we are.</strong> WebRajya Invoice (“we”, “us”) is operated by {LEGAL_CONFIG.OWNER_FULL_NAME}, trading as WebRajya, at {LEGAL_CONFIG.CONTACT_ADDRESS}, India. Contact:{" "}
-          <a href={`mailto:${LEGAL_CONFIG.CONTACT_EMAIL}`} className="text-emerald-700 underline font-medium">
+          <a href={`mailto:${LEGAL_CONFIG.CONTACT_EMAIL}`} className="text-[var(--accent-green)] underline font-medium">
             {LEGAL_CONFIG.CONTACT_EMAIL}
           </a>
           , {LEGAL_CONFIG.CONTACT_PHONE}.
         </p>
 
-        <h3 className="text-lg font-semibold text-slate-900 mt-6 mb-2">Two roles.</h3>
+        <h3 className="text-lg font-semibold text-[var(--ink)] mt-6 mb-2">Two roles.</h3>
         <ul>
           <li>
             For your own account and contact details, we decide why and how the data is used. We are the data fiduciary.
@@ -144,7 +144,7 @@ export default function PrivacyPolicyPage() {
         </ul>
         <p>
           Email {LEGAL_CONFIG.PRIVACY_CONTACT_NAME} at{" "}
-          <a href={`mailto:${LEGAL_CONFIG.CONTACT_EMAIL}`} className="text-emerald-700 underline font-medium">
+          <a href={`mailto:${LEGAL_CONFIG.CONTACT_EMAIL}`} className="text-[var(--accent-green)] underline font-medium">
             {LEGAL_CONFIG.CONTACT_EMAIL}
           </a>
           . We will acknowledge within 7 days and aim to resolve within 30 days. We may need to verify your identity first. A full export of your business data is a paid service (see the Data Retention and Deletion Policy), and this does not reduce any right you have under law. If your concern is not resolved, you may approach the Data Protection Board of India once its complaint process is available to you.
@@ -168,7 +168,7 @@ export default function PrivacyPolicyPage() {
         <h2>Grievance contact.</h2>
         <p>
           {LEGAL_CONFIG.PRIVACY_CONTACT_NAME},{" "}
-          <a href={`mailto:${LEGAL_CONFIG.CONTACT_EMAIL}`} className="text-emerald-700 underline font-medium">
+          <a href={`mailto:${LEGAL_CONFIG.CONTACT_EMAIL}`} className="text-[var(--accent-green)] underline font-medium">
             {LEGAL_CONFIG.CONTACT_EMAIL}
           </a>
           , {LEGAL_CONFIG.CONTACT_PHONE}.<br />

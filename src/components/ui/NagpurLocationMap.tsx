@@ -19,16 +19,16 @@ export function NagpurLocationMap({ className = "" }: NagpurLocationMapProps) {
 
   return (
     <div
-      className={`rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden ${className}`}
+      className={`rounded-2xl border border-[var(--track-beige)] bg-[var(--toggle-active)] shadow-xs overflow-hidden ${className}`}
     >
-      <div className="p-4 border-b border-slate-100 flex items-center justify-between">
+      <div className="p-4 border-b border-[var(--track-beige)] flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-orange-50 text-[#E58145] flex items-center justify-center border border-orange-100">
+          <div className="w-8 h-8 rounded-lg bg-[var(--accent-lavender)] text-[var(--accent-green)] flex items-center justify-center border border-[var(--track-beige)]">
             <MapPin className="w-4 h-4" />
           </div>
           <div>
-            <h4 className="text-xs font-bold text-slate-900">Nagpur Onboarding Hub</h4>
-            <p className="text-[11px] text-slate-500 font-mono">
+            <h4 className="text-xs font-bold text-[var(--ink)]">Nagpur Onboarding Hub</h4>
+            <p className="text-[11px] text-[var(--text-muted)] font-mono">
               {LAUNCH_CONFIG.TARGET_CITY}, {LAUNCH_CONFIG.TARGET_STATE}
             </p>
           </div>
@@ -38,7 +38,7 @@ export function NagpurLocationMap({ className = "" }: NagpurLocationMapProps) {
           href={googleMapsDirectionsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#2563EB] hover:text-[#020C2B] transition-colors"
+          className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--accent-green)] hover:text-[var(--ink)] transition-colors"
         >
           <Navigation className="w-3 h-3" />
           <span>Get Directions</span>
@@ -46,7 +46,7 @@ export function NagpurLocationMap({ className = "" }: NagpurLocationMapProps) {
         </a>
       </div>
 
-      <div className="relative w-full h-56 sm:h-64 bg-slate-100">
+      <div className="relative w-full h-56 sm:h-64 bg-[var(--bg-cream)]">
         <iframe
           title="WebRajya Nagpur Location Map"
           width="100%"
@@ -58,9 +58,9 @@ export function NagpurLocationMap({ className = "" }: NagpurLocationMapProps) {
         />
       </div>
 
-      <div className="p-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-600 font-mono">
+      <div className="p-3 bg-[var(--bg-cream)] border-t border-[var(--track-beige)] flex items-center justify-between text-[11px] text-[var(--text-muted)] font-mono">
         <span>Address: {LAUNCH_CONFIG.NAGPUR_ADDRESS}</span>
-        <span className="text-slate-400">© OpenStreetMap</span>
+        <span className="text-[var(--text-label)]">© OpenStreetMap</span>
       </div>
     </div>
   );

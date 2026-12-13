@@ -70,15 +70,15 @@ const policies = [
 
 export default function LegalIndexPage() {
   return (
-    <div className="min-h-screen bg-slate-50/50 text-slate-800">
+    <div className="min-h-screen bg-[var(--bg-cream)]/50 text-[var(--ink)]">
       {/* Draft banner while pending legal counsel review */}
       {!LEGAL_CONFIG.LEGAL_APPROVED && (
-        <div className="bg-amber-100 border-b border-amber-300 text-amber-950 px-4 py-3 sticky top-0 z-40 shadow-sm">
+        <div className="bg-[var(--accent-lavender)] border-b border-[var(--track-beige)] text-[var(--accent-green)] px-4 py-3 sticky top-0 z-40 shadow-sm">
           <div className="max-w-[760px] mx-auto flex items-start gap-3 text-sm">
-            <AlertCircle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
+            <AlertCircle className="w-5 h-5 text-[var(--accent-green)] shrink-0 mt-0.5" />
             <div>
               <p className="font-semibold tracking-tight">Draft: pending legal review</p>
-              <p className="text-xs text-amber-900 mt-0.5">
+              <p className="text-xs text-[var(--accent-green)] mt-0.5">
                 The legal documents below are currently in draft status for legal counsel review.
               </p>
             </div>
@@ -87,19 +87,19 @@ export default function LegalIndexPage() {
       )}
 
       <main className="max-w-[760px] mx-auto px-4 sm:px-6 py-10 sm:py-16">
-        <header className="border-b border-slate-200 pb-6 mb-8">
-          <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+        <header className="border-b border-[var(--track-beige)] pb-6 mb-8">
+          <span className="text-xs font-bold text-[var(--accent-green)]">
             Compliance & Transparency
           </span>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mt-1">
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--ink)] mt-1">
             WebRajya Legal Policies
           </h1>
-          <p className="text-slate-600 text-base mt-2">
+          <p className="text-[var(--text-muted)] text-base mt-2">
             The agreements, operational policies, and terms governing WebRajya Invoice and services.
           </p>
-          <div className="mt-4 inline-flex items-center gap-2 text-xs text-slate-700 font-medium bg-slate-100 px-3 py-1.5 rounded-md border border-slate-200">
+          <div className="mt-4 inline-flex items-center gap-2 text-xs text-[var(--text-muted)] font-medium bg-[var(--bg-cream)] px-3 py-1.5 rounded-md border border-[var(--track-beige)]">
             <span>Effective date:</span>
-            <span className="font-semibold text-slate-900">{LEGAL_CONFIG.EFFECTIVE_DATE}</span>
+            <span className="font-semibold text-[var(--ink)]">{LEGAL_CONFIG.EFFECTIVE_DATE}</span>
           </div>
         </header>
 
@@ -111,20 +111,20 @@ export default function LegalIndexPage() {
               <Link
                 key={policy.href}
                 href={policy.href}
-                className="group block bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:border-emerald-500 hover:shadow-md transition-all duration-200"
+                className="group block bg-[var(--toggle-active)] rounded-xl border border-[var(--track-beige)] p-5 shadow-sm hover:border-[var(--ink)] hover:shadow-md transition-colors duration-200"
               >
                 <div className="flex items-start gap-4">
-                  <div className="p-2.5 rounded-lg bg-emerald-50 text-emerald-700 group-hover:bg-emerald-600 group-hover:text-white transition-colors shrink-0">
+                  <div className="p-2.5 rounded-lg bg-[var(--accent-lavender)] text-[var(--accent-green)] group-hover:bg-[var(--accent-green)] group-hover:text-[var(--toggle-active)] transition-colors shrink-0">
                     <Icon className="w-5 h-5" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2">
-                      <h2 className="text-base font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
+                      <h2 className="text-base font-bold text-[var(--ink)] group-hover:text-[var(--accent-green)] transition-colors">
                         {policy.title}
                       </h2>
-                      <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-0.5 transition-all shrink-0" />
+                      <ArrowRight className="w-4 h-4 text-[var(--text-label)] group-hover:text-[var(--accent-green)] group-hover:translate-x-0.5 transition-colors shrink-0" />
                     </div>
-                    <p className="text-sm text-slate-600 mt-1 leading-normal">
+                    <p className="text-sm text-[var(--text-muted)] mt-1 leading-normal">
                       {policy.description}
                     </p>
                   </div>
@@ -135,46 +135,46 @@ export default function LegalIndexPage() {
         </div>
 
         {/* Contact Us Box */}
-        <section className="mt-12 pt-8 border-t border-slate-300">
-          <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-            <h2 className="text-lg font-bold text-slate-900 mb-2">
+        <section className="mt-12 pt-8 border-t border-[var(--track-beige)]">
+          <div className="bg-[var(--toggle-active)] rounded-xl border border-[var(--track-beige)] p-6 shadow-sm">
+            <h2 className="text-lg font-bold text-[var(--ink)] mb-2">
               Contact our team
             </h2>
-            <p className="text-sm text-slate-600 mb-4">
+            <p className="text-sm text-[var(--text-muted)] mb-4">
               For any clarification regarding our legal policies, billing, or privacy compliance:
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
               <div className="flex items-start gap-2.5">
-                <Mail className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <Mail className="w-4 h-4 text-[var(--accent-green)] shrink-0 mt-0.5" />
                 <div>
-                  <span className="block text-xs font-semibold text-slate-500 uppercase">Email</span>
+                  <span className="block text-xs font-semibold text-[var(--text-muted)]">Email</span>
                   <a
                     href={`mailto:${LEGAL_CONFIG.CONTACT_EMAIL}`}
-                    className="text-emerald-700 font-medium hover:underline"
+                    className="text-[var(--accent-green)] font-medium hover:underline"
                   >
                     {LEGAL_CONFIG.CONTACT_EMAIL}
                   </a>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
-                <Phone className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <Phone className="w-4 h-4 text-[var(--accent-green)] shrink-0 mt-0.5" />
                 <div>
-                  <span className="block text-xs font-semibold text-slate-500 uppercase">Call & WhatsApp</span>
+                  <span className="block text-xs font-semibold text-[var(--text-muted)]">Call & WhatsApp</span>
                   <a
                     href={`https://wa.me/${LEGAL_CONFIG.CONTACT_PHONE_RAW}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-emerald-700 font-medium hover:underline"
+                    className="text-[var(--accent-green)] font-medium hover:underline"
                   >
                     {LEGAL_CONFIG.CONTACT_PHONE}
                   </a>
                 </div>
               </div>
               <div className="flex items-start gap-2.5 sm:col-span-2">
-                <MapPin className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[var(--accent-green)] shrink-0 mt-0.5" />
                 <div>
-                  <span className="block text-xs font-semibold text-slate-500 uppercase">Address</span>
-                  <span className="text-slate-700">{LEGAL_CONFIG.CONTACT_ADDRESS}</span>
+                  <span className="block text-xs font-semibold text-[var(--text-muted)]">Address</span>
+                  <span className="text-[var(--text-muted)]">{LEGAL_CONFIG.CONTACT_ADDRESS}</span>
                 </div>
               </div>
             </div>

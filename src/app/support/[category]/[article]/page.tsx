@@ -46,20 +46,20 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const categoryArticles = getArticlesByCategory(category.slug);
 
   return (
-    <div className="w-full bg-[#F8F3EB] text-[#020C2B] min-h-screen pt-28 pb-20 relative overflow-hidden font-sans">
+    <div className="w-full bg-[var(--bg-cream)] text-[var(--ink)] min-h-screen pt-28 pb-20 relative overflow-hidden font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
         
         {/* Breadcrumb Navigation */}
-        <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#525866]">
-          <Link href="/support" className="hover:text-[#020C2B] transition-colors">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[var(--text-muted)]">
+          <Link href="/support" className="hover:text-[var(--ink)] transition-colors">
             Support
           </Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <Link href={`/support/${category.slug}`} className="hover:text-[#020C2B] transition-colors">
+          <Link href={`/support/${category.slug}`} className="hover:text-[var(--ink)] transition-colors">
             {category.name}
           </Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-[#020C2B] font-semibold truncate max-w-xs sm:max-w-md">
+          <span className="text-[var(--ink)] font-semibold truncate max-w-xs sm:max-w-md">
             {article.title}
           </span>
         </div>
@@ -69,8 +69,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           
           {/* Left Sidebar Navigation (Desktop) */}
           <aside className="hidden lg:block lg:col-span-3 space-y-6">
-            <div className="p-5 rounded-3xl bg-white border border-[#020C2B]/10 space-y-4 shadow-sm font-mono text-xs">
-              <span className="text-[10px] text-[#525866] uppercase tracking-wider font-bold block pb-2 border-b border-[#020C2B]/10">
+            <div className="p-5 rounded-3xl bg-[var(--toggle-active)] border border-[var(--ink)]/10 space-y-4 shadow-sm font-mono text-xs">
+              <span className="text-[10px] text-[var(--text-muted)] font-bold block pb-2 border-b border-[var(--ink)]/10">
                 In this Category
               </span>
               <div className="space-y-1">
@@ -78,10 +78,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   <Link
                     key={art.id}
                     href={`/support/${category.slug}/${art.slug}`}
-                    className={`block p-2.5 rounded-xl transition-all font-sans font-medium text-xs ${
+                    className={`block p-2.5 rounded-xl transition-colors font-sans font-medium text-xs ${
                       art.slug === article.slug
-                        ? "bg-[#020C2B] text-white font-bold"
-                        : "text-[#020C2B]/80 hover:bg-[#F8F3EB] hover:text-[#020C2B]"
+                        ? "bg-[var(--accent-green)] text-[var(--toggle-active)] font-bold"
+                        : "text-[var(--ink)]/80 hover:bg-[var(--bg-cream)] hover:text-[var(--ink)]"
                     }`}
                   >
                     {art.title}
@@ -90,46 +90,46 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               </div>
             </div>
 
-            <div className="p-5 rounded-3xl bg-[#020C2B] text-white space-y-2 text-xs font-mono shadow-md">
-              <span className="text-[#E58145] font-bold block">Need Personal Setup?</span>
-              <p className="text-[11px] text-[#F8F3EB]/70">
+            <div className="p-5 rounded-3xl bg-[var(--accent-green)] text-[var(--toggle-active)] space-y-2 text-xs font-mono shadow-md">
+              <span className="text-[var(--accent-green)] font-bold block">Need Personal Setup?</span>
+              <p className="text-[11px] text-[var(--bg-cream)]/70">
                 Our support team is available to assist with custom hardware or billing setup.
               </p>
-              <Link href="/contact" className="inline-block pt-1 font-bold text-[#E58145] hover:underline">
+              <Link href="/contact" className="inline-block pt-1 font-bold text-[var(--accent-green)] hover:underline">
                 Contact Team →
               </Link>
             </div>
           </aside>
 
           {/* Center Main Article Document */}
-          <main className="lg:col-span-6 space-y-8 bg-white p-6 sm:p-10 rounded-3xl border border-[#020C2B]/10 shadow-xl">
+          <main className="lg:col-span-6 space-y-8 bg-[var(--toggle-active)] p-6 sm:p-10 rounded-3xl border border-[var(--ink)]/10 shadow-xl">
             
             {/* Header Meta */}
-            <div className="space-y-4 pb-6 border-b border-[#020C2B]/10">
+            <div className="space-y-4 pb-6 border-b border-[var(--ink)]/10">
               <div className="flex items-center justify-between flex-wrap gap-2">
-                <span className="px-3 py-1 rounded-full bg-[#020C2B] text-white text-xs font-mono font-bold uppercase">
+                <span className="px-3 py-1 rounded-full bg-[var(--accent-green)] text-[var(--toggle-active)] text-xs font-mono font-bold">
                   {category.name}
                 </span>
-                <span className="text-xs font-mono text-[#525866] flex items-center gap-1">
+                <span className="text-xs font-mono text-[var(--text-muted)] flex items-center gap-1">
                   <Clock className="w-3.5 h-3.5" /> {article.readTime}
                 </span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl font-black text-[#020C2B] tracking-tight">
+              <h1 className="text-3xl sm:text-4xl font-medium text-[var(--ink)] tracking-tight">
                 {article.title}
               </h1>
 
-              <div className="text-xs font-mono text-[#525866]">
-                Last updated: <span className="font-semibold text-[#020C2B]">{article.lastUpdated}</span>
+              <div className="text-xs font-mono text-[var(--text-muted)]">
+                Last updated: <span className="font-semibold text-[var(--ink)]">{article.lastUpdated}</span>
               </div>
             </div>
 
             {/* Overview Section */}
             <div className="space-y-3">
-              <h2 className="text-lg font-bold text-[#020C2B] flex items-center gap-2">
-                <BookOpen className="w-5 h-5 text-[#E58145]" /> Overview
+              <h2 className="text-lg font-bold text-[var(--ink)] flex items-center gap-2">
+                <BookOpen className="w-5 h-5 text-[var(--accent-green)]" /> Overview
               </h2>
-              <p className="text-sm text-[#020C2B]/80 leading-relaxed bg-[#F8F3EB]/60 p-4 rounded-2xl border border-[#020C2B]/10 font-normal">
+              <p className="text-sm text-[var(--ink)]/80 leading-relaxed bg-[var(--bg-cream)]/60 p-4 rounded-2xl border border-[var(--ink)]/10 font-normal">
                 {article.overview}
               </p>
             </div>
@@ -137,13 +137,13 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             {/* Before You Begin */}
             {article.beforeYouBegin && article.beforeYouBegin.length > 0 && (
               <div className="space-y-3">
-                <h2 className="text-lg font-bold text-[#020C2B] flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-[#E58145]" /> Before You Begin
+                <h2 className="text-lg font-bold text-[var(--ink)] flex items-center gap-2">
+                  <CheckCircle2 className="w-5 h-5 text-[var(--accent-green)]" /> Before You Begin
                 </h2>
-                <ul className="space-y-2 text-xs sm:text-sm text-[#020C2B]/80 font-mono">
+                <ul className="space-y-2 text-xs sm:text-sm text-[var(--ink)]/80 font-mono">
                   {article.beforeYouBegin.map((prereq, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5 p-3 rounded-xl bg-[#F8F3EB] border border-[#020C2B]/10">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#E58145] shrink-0 mt-1.5" />
+                    <li key={idx} className="flex items-start gap-2.5 p-3 rounded-xl bg-[var(--bg-cream)] border border-[var(--ink)]/10">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-green)] shrink-0 mt-1.5" />
                       <span>{prereq}</span>
                     </li>
                   ))}
@@ -153,17 +153,17 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
             {/* Step-by-Step Instructions */}
             <div className="space-y-4">
-              <h2 className="text-lg font-bold text-[#020C2B] flex items-center gap-2">
-                <ChevronRight className="w-5 h-5 text-[#E58145]" /> Step-by-Step Instructions
+              <h2 className="text-lg font-bold text-[var(--ink)] flex items-center gap-2">
+                <ChevronRight className="w-5 h-5 text-[var(--accent-green)]" /> Step-by-Step Instructions
               </h2>
 
               <div className="space-y-4">
                 {article.steps.map((step, idx) => (
-                  <div key={idx} className="p-5 rounded-2xl bg-white border border-[#020C2B]/15 space-y-2 shadow-sm">
-                    <h3 className="font-extrabold text-[#020C2B] text-base">
+                  <div key={idx} className="p-5 rounded-2xl bg-[var(--toggle-active)] border border-[var(--ink)]/15 space-y-2 shadow-sm">
+                    <h3 className="font-medium text-[var(--ink)] text-base">
                       {step.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#525866] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
                       {step.detail}
                     </p>
                   </div>
@@ -173,14 +173,14 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
             {/* Troubleshooting */}
             {article.troubleshooting && article.troubleshooting.length > 0 && (
-              <div className="space-y-3 pt-4 border-t border-[#020C2B]/10">
-                <h2 className="text-lg font-bold text-[#020C2B] flex items-center gap-2">
-                  <AlertTriangle className="w-5 h-5 text-amber-600" /> Troubleshooting &amp; Tips
+              <div className="space-y-3 pt-4 border-t border-[var(--ink)]/10">
+                <h2 className="text-lg font-bold text-[var(--ink)] flex items-center gap-2">
+                  <AlertTriangle className="w-5 h-5 text-[var(--accent-green)]" /> Troubleshooting &amp; Tips
                 </h2>
-                <div className="space-y-2 text-xs sm:text-sm text-[#020C2B]/80 font-mono">
+                <div className="space-y-2 text-xs sm:text-sm text-[var(--ink)]/80 font-mono">
                   {article.troubleshooting.map((tip, idx) => (
-                    <div key={idx} className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-[#020C2B] flex items-start gap-2.5">
-                      <span className="w-2 h-2 rounded-full bg-amber-600 shrink-0 mt-1.5" />
+                    <div key={idx} className="p-3.5 rounded-2xl bg-[var(--accent-green)]/10 border border-[var(--ink)]/20 text-[var(--ink)] flex items-start gap-2.5">
+                      <span className="w-2 h-2 rounded-full bg-[var(--accent-green)] shrink-0 mt-1.5" />
                       <span>{tip}</span>
                     </div>
                   ))}
@@ -195,11 +195,11 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
           {/* Right Table of Contents / Outline (Desktop) */}
           <aside className="hidden lg:block lg:col-span-3 space-y-6">
-            <div className="p-5 rounded-3xl bg-white border border-[#020C2B]/10 space-y-3 shadow-sm font-mono text-xs">
-              <span className="text-[10px] text-[#525866] uppercase tracking-wider font-bold block pb-2 border-b border-[#020C2B]/10">
+            <div className="p-5 rounded-3xl bg-[var(--toggle-active)] border border-[var(--ink)]/10 space-y-3 shadow-sm font-mono text-xs">
+              <span className="text-[10px] text-[var(--text-muted)] font-bold block pb-2 border-b border-[var(--ink)]/10">
                 Article Outline
               </span>
-              <ul className="space-y-2 text-xs text-[#020C2B]/80">
+              <ul className="space-y-2 text-xs text-[var(--ink)]/80">
                 <li>• Overview</li>
                 <li>• Before You Begin</li>
                 <li>• Step-by-Step Instructions</li>

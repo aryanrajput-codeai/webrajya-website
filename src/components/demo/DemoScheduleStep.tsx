@@ -27,13 +27,13 @@ export function DemoScheduleStep({
   return (
     <div className="space-y-6 font-sans">
       <div className="space-y-1">
-        <span className="text-xs font-mono uppercase text-[#E58145] tracking-wider font-bold block">
+        <span className="text-xs font-mono text-[var(--accent-green)] font-bold block">
           STEP 04 OF 04
         </span>
-        <h2 className="text-2xl font-extrabold text-[#020C2B]">
+        <h2 className="text-2xl font-medium text-[var(--ink)]">
           Preferred Demo Schedule
         </h2>
-        <p className="text-xs text-[#525866]">
+        <p className="text-xs text-[var(--text-muted)]">
           We&apos;ll use your preference when arranging the demo walkthrough.
         </p>
       </div>
@@ -41,8 +41,8 @@ export function DemoScheduleStep({
       <div className="space-y-5">
         {/* Preferred Date Input */}
         <div className="space-y-1.5">
-          <Label htmlFor="preferredDate-input" className="text-xs font-mono text-[#020C2B] font-bold flex items-center gap-1.5">
-            <Calendar className="w-3.5 h-3.5 text-[#E58145]" /> Preferred Demo Date *
+          <Label htmlFor="preferredDate-input" className="text-xs font-mono text-[var(--ink)] font-bold flex items-center gap-1.5">
+            <Calendar className="w-3.5 h-3.5 text-[var(--accent-green)]" /> Preferred Demo Date *
           </Label>
           <Input
             id="preferredDate-input"
@@ -52,12 +52,12 @@ export function DemoScheduleStep({
             onChange={(e) => onChangeField("preferredDate", e.target.value)}
             aria-invalid={!!errors.preferredDate}
             aria-describedby={errors.preferredDate ? "preferredDate-error" : undefined}
-            className={`h-11 rounded-xl bg-[#F8F3EB] font-mono ${
-              errors.preferredDate ? "border-rose-500 bg-rose-50/50" : "border-[#020C2B]/15"
+            className={`h-11 rounded-xl bg-[var(--bg-cream)] font-mono ${
+              errors.preferredDate ? "border-[var(--ink)] bg-[var(--accent-lavender)]/60" : "border-[var(--ink)]/15"
             }`}
           />
           {errors.preferredDate && (
-            <p id="preferredDate-error" className="text-xs font-mono text-rose-600">
+            <p id="preferredDate-error" className="text-xs font-mono text-[var(--accent-green)]">
               {errors.preferredDate}
             </p>
           )}
@@ -65,8 +65,8 @@ export function DemoScheduleStep({
 
         {/* Preferred Time Window */}
         <div className="space-y-2">
-          <Label className="text-xs font-mono text-[#020C2B] font-bold flex items-center gap-1.5">
-            <Clock className="w-3.5 h-3.5 text-[#E58145]" /> Preferred Time Window *
+          <Label className="text-xs font-mono text-[var(--ink)] font-bold flex items-center gap-1.5">
+            <Clock className="w-3.5 h-3.5 text-[var(--accent-green)]" /> Preferred Time Window *
           </Label>
           <div className="space-y-2">
             {timeOptions.map((time) => {
@@ -76,20 +76,20 @@ export function DemoScheduleStep({
                   key={time}
                   type="button"
                   onClick={() => onChangeField("preferredTime", time)}
-                  className={`w-full p-3.5 rounded-xl border text-xs font-mono flex items-center justify-between transition-all cursor-pointer text-left focus:outline-none focus:ring-2 focus:ring-[#E58145] ${
+                  className={`w-full p-3.5 rounded-xl border text-xs font-mono flex items-center justify-between transition-colors cursor-pointer text-left focus:outline-none focus:ring-2 focus:ring-[var(--accent-green)] ${
                     isSelected
-                      ? "bg-[#020C2B] text-white border-[#E58145] font-bold shadow-sm"
-                      : "bg-[#F8F3EB] border-[#020C2B]/10 text-[#020C2B] hover:border-[#E58145]/40 hover:bg-white"
+                      ? "bg-[var(--accent-green)] text-[var(--toggle-active)] border-[var(--accent-green)] font-bold shadow-sm"
+                      : "bg-[var(--bg-cream)] border-[var(--ink)]/10 text-[var(--ink)] hover:border-[var(--accent-green)]/40 hover:bg-[var(--toggle-active)]"
                   }`}
                 >
                   <span>{time}</span>
-                  {isSelected && <CheckCircle2 className="w-4 h-4 text-[#E58145] shrink-0" />}
+                  {isSelected && <CheckCircle2 className="w-4 h-4 text-[var(--accent-green)] shrink-0" />}
                 </button>
               );
             })}
           </div>
           {errors.preferredTime && (
-            <p id="preferredTime-error" className="text-xs font-mono text-rose-600 pt-1">
+            <p id="preferredTime-error" className="text-xs font-mono text-[var(--accent-green)] pt-1">
               {errors.preferredTime}
             </p>
           )}

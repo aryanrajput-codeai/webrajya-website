@@ -281,7 +281,7 @@ export function AmbientGlowMesh({
         style={{
           background: `radial-gradient(circle at 50% 50%, ${colorMap[color]} 0%, transparent 70%)`,
         }}
-        className="w-[600px] h-[600px] blur-3xl rounded-full"
+        className="w-[600px] h-[600px] rounded-full"
       />
     </div>
   );

@@ -14,7 +14,7 @@ interface PosHeroProps {
 
 export function PosHero({ onBookDemoClick }: PosHeroProps) {
   return (
-    <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-[#F8F3EB]">
+    <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-[var(--bg-cream)]">
       {/* 3D Constellation Mesh Background */}
       <Canvas3DScene className="absolute inset-0 pointer-events-none w-full h-full z-0 opacity-70" />
 
@@ -26,14 +26,14 @@ export function PosHero({ onBookDemoClick }: PosHeroProps) {
         
         {/* Hero Header */}
         <div className="text-center max-w-4xl mx-auto space-y-6">
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-[#020C2B] tracking-tight leading-[1.08]">
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-medium text-[var(--ink)] tracking-tight leading-[1.08]">
             The Lightning-Fast Restaurant POS <br />
-            <span className="text-[#E58145]">
+            <span className="text-[var(--accent-green)]">
               Built for Zero-Lag Cashier Speed.
             </span>
           </h1>
 
-          <p className="text-lg sm:text-xl text-[#525866] max-w-3xl mx-auto leading-relaxed font-normal">
+          <p className="text-lg sm:text-xl text-[var(--text-muted)] max-w-3xl mx-auto leading-relaxed font-normal">
             Process orders, dispatch KOTs, and settle bills in under 3 seconds. Complete 100% keyboard control engineered natively for Mac and Windows.
           </p>
 
@@ -47,7 +47,7 @@ export function PosHero({ onBookDemoClick }: PosHeroProps) {
               href="#pos-hotkeys"
               variant="outline"
               size="xl"
-              icon={<Play className="w-4 h-4 text-[#020C2B]" />}
+              icon={<Play className="w-4 h-4 text-[var(--ink)]" />}
               iconPosition="left"
             >
               Try Hotkey Simulator
@@ -55,15 +55,15 @@ export function PosHero({ onBookDemoClick }: PosHeroProps) {
           </div>
 
           {/* Trust badges */}
-          <div className="pt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-[#525866] font-mono">
+          <div className="pt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-[var(--text-muted)] font-mono">
             <span className="flex items-center gap-2">
-              <Zap className="w-4 h-4 text-[#E58145]" /> Sub-3s Cashier Billing
+              <Zap className="w-4 h-4 text-[var(--accent-green)]" /> Sub-3s Cashier Billing
             </span>
             <span className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#E58145]" /> Mac (⌘) &amp; Win (Alt) Native Hotkeys
+              <CheckCircle2 className="w-4 h-4 text-[var(--accent-green)]" /> Mac (⌘) &amp; Win (Alt) Native Hotkeys
             </span>
             <span className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#020C2B]" /> 100% Local Timezone Revenue Accuracy
+              <ShieldCheck className="w-4 h-4 text-[var(--ink)]" /> 100% Local Timezone Revenue Accuracy
             </span>
           </div>
         </div>

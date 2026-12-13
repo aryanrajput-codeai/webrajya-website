@@ -36,11 +36,11 @@ export async function POST(request: Request) {
     }
 
     const colorGradients = [
-      "from-emerald-600 to-teal-700",
-      "from-blue-600 to-indigo-700",
-      "from-amber-600 to-orange-700",
-      "from-purple-600 to-pink-700",
-      "from-rose-600 to-red-700",
+      "from-[var(--accent-green)] to-[var(--accent-green)]",
+      "from-[var(--accent-green)] to-[var(--accent-green)]",
+      "from-[var(--accent-green)] to-[var(--accent-green)]",
+      "from-[var(--accent-green)] to-[var(--ink)]",
+      "from-[var(--accent-green)] to-[var(--accent-green)]",
     ];
     const randomGradient = colorGradients[Math.floor(Math.random() * colorGradients.length)];
 

@@ -4,20 +4,20 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 export const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center font-semibold transition-all duration-200 cursor-pointer rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E58145] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none",
+  "group/button inline-flex shrink-0 items-center justify-center font-semibold transition-transform duration-200 cursor-pointer rounded-xl focus:outline-none focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none",
   {
     variants: {
       variant: {
-        default: "bg-[#020C2B] text-white hover:bg-[#E58145] shadow-xs border border-[#020C2B]",
-        primary: "bg-[#020C2B] text-white hover:bg-[#E58145] shadow-md border border-[#020C2B]",
-        cta: "bg-[#E58145] text-white hover:bg-[#d47035] shadow-md shadow-[#E58145]/20 border border-[#E58145]",
-        secondary: "bg-white text-[#020C2B] hover:bg-[#020C2B] hover:text-white border border-[#020C2B]/15 shadow-xs",
-        outline: "bg-transparent text-[#020C2B] border border-[#020C2B]/20 hover:border-[#020C2B] hover:bg-[#020C2B]/5",
-        ghost: "hover:bg-[#020C2B]/5 text-[#020C2B]",
-        pos: "bg-[#E58145] text-white hover:bg-[#d47035] shadow-md border border-[#E58145]",
-        invoice: "bg-[#2563EB] text-white hover:bg-[#1D4ED8] shadow-md border border-[#2563EB]",
-        destructive: "bg-rose-600 text-white hover:bg-rose-700 shadow-xs",
-        link: "text-[#E58145] underline-offset-4 hover:underline"
+        default: "bg-[var(--accent-lavender)] text-[var(--ink-on-lavender)] border-2 border-[var(--ink)] hover:-translate-y-px",
+        primary: "bg-[var(--accent-lavender)] text-[var(--ink-on-lavender)] border-2 border-[var(--ink)] hover:-translate-y-px",
+        cta: "bg-[var(--accent-lavender)] text-[var(--ink-on-lavender)] border-2 border-[var(--ink)] hover:-translate-y-px",
+        secondary: "bg-[var(--toggle-active)] text-[var(--ink)] border border-[var(--track-beige)] hover:-translate-y-px",
+        outline: "bg-transparent text-[var(--ink)] border-2 border-[var(--ink)] hover:-translate-y-px",
+        ghost: "text-[var(--ink)] hover:bg-[var(--track-beige)]/40",
+        pos: "bg-[var(--accent-lavender)] text-[var(--ink-on-lavender)] border-2 border-[var(--ink)] hover:-translate-y-px",
+        invoice: "bg-[var(--accent-lavender)] text-[var(--ink-on-lavender)] border-2 border-[var(--ink)] hover:-translate-y-px",
+        destructive: "bg-[var(--accent-green)] text-[var(--toggle-active)] border-2 border-[var(--ink)] hover:-translate-y-px",
+        link: "text-[var(--ink)] underline-offset-4 hover:underline"
       },
       size: {
         default: "text-sm px-4 py-2 gap-2 h-10",

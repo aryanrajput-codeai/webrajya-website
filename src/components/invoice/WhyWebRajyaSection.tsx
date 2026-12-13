@@ -16,42 +16,42 @@ export function WhyWebRajyaSection() {
   ];
 
   return (
-    <section className="py-24 bg-white border-t border-[#E2E8F0] relative">
+    <section className="py-24 bg-[var(--toggle-active)] border-t border-[var(--track-beige)] relative">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <h2 className="text-3xl sm:text-5xl font-black text-[#0F172A] tracking-tight">
+          <h2 className="text-3xl sm:text-5xl font-medium text-[var(--ink)] tracking-tight">
             Designed Around the Way <br className="hidden sm:inline" />
             Indian Retailers Work.
           </h2>
-          <p className="text-[#64748B] text-base sm:text-lg leading-relaxed">
+          <p className="text-[var(--text-muted)] text-base sm:text-lg leading-relaxed">
             Retail software shouldn&apos;t force you to change how your store operates. It should make your everyday routine simpler, faster, and more dependable.
           </p>
         </div>
 
         {/* Comparison Table */}
-        <div className="rounded-3xl border border-[#E2E8F0] bg-[#F8FAFC] overflow-hidden shadow-xs">
-          <div className="grid grid-cols-1 md:grid-cols-2 bg-[#0F172A] text-white p-4 sm:p-5 font-mono text-xs uppercase tracking-wider font-bold">
+        <div className="rounded-3xl border border-[var(--track-beige)] bg-[var(--bg-cream)] overflow-hidden shadow-xs">
+          <div className="grid grid-cols-1 md:grid-cols-2 bg-[var(--accent-green)] text-[var(--toggle-active)] p-4 sm:p-5 font-mono text-xs font-bold">
             <span className="hidden md:inline">What Your Business Needs</span>
             <span>How WebRajya Invoice Helps</span>
           </div>
 
-          <div className="divide-y divide-[#E2E8F0]">
+          <div className="divide-y divide-[var(--track-beige)]">
             {COMPARISONS.map((row, idx) => (
               <div
                 key={row.need}
                 className={`grid grid-cols-1 md:grid-cols-2 p-4 sm:p-5 text-xs sm:text-sm transition-colors ${
-                  idx % 2 === 0 ? "bg-white" : "bg-[#F8FAFC]"
+                  idx % 2 === 0 ? "bg-[var(--toggle-active)]" : "bg-[var(--bg-cream)]"
                 }`}
               >
-                <div className="font-semibold text-[#0F172A] pb-1 md:pb-0 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#CBD5E1] md:hidden" />
+                <div className="font-semibold text-[var(--ink)] pb-1 md:pb-0 flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-[var(--track-beige)] md:hidden" />
                   <span>{row.need}</span>
                 </div>
-                <div className="text-[#2563EB] font-medium flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0" />
-                  <span className="text-[#0F172A]">{row.help}</span>
+                <div className="text-[var(--accent-green)] font-medium flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[var(--accent-green)] shrink-0" />
+                  <span className="text-[var(--ink)]">{row.help}</span>
                 </div>
               </div>
             ))}
@@ -59,14 +59,13 @@ export function WhyWebRajyaSection() {
         </div>
 
         {/* Closing Card */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-[#0F172A] text-white text-center space-y-6 shadow-xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-[#2563EB]/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="p-8 sm:p-10 rounded-3xl bg-[var(--accent-green)] text-[var(--toggle-active)] text-center space-y-6 shadow-xl relative overflow-hidden">
 
           <div className="space-y-3 relative z-10 max-w-2xl mx-auto">
-            <h3 className="text-2xl sm:text-3xl font-black text-white">
+            <h3 className="text-2xl sm:text-3xl font-medium text-[var(--toggle-active)]">
               Your Shop. Your Workflow. One Connected Platform.
             </h3>
-            <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
+            <p className="text-sm sm:text-base text-[var(--track-beige)] leading-relaxed">
               WebRajya Invoice brings essential retail operations together in one focused billing solution.
             </p>
           </div>
@@ -76,7 +75,7 @@ export function WhyWebRajyaSection() {
               href={INVOICE_PRICING.ctaPrimary.href}
               variant="primary"
               size="xl"
-              className="bg-[#2563EB] hover:bg-[#1D4ED8] border-[#2563EB] text-white shadow-lg"
+              className="bg-[var(--accent-green)] hover:bg-[var(--accent-green)] border-[var(--accent-green)] text-[var(--toggle-active)] shadow-lg"
               icon={<ArrowRight className="w-5 h-5" />}
             >
               Get Started with WebRajya Invoice

@@ -83,24 +83,24 @@ export function CookieConsent() {
     <div
       role="region"
       aria-label="Privacy and Cookie Consent"
-      className="fixed bottom-20 md:bottom-6 left-4 right-4 md:left-6 md:right-auto md:max-w-md bg-white border border-slate-200 rounded-2xl p-4 shadow-xl z-50 animate-in fade-in slide-in-from-bottom-4 duration-300"
+      className="fixed bottom-20 md:bottom-6 left-4 right-4 md:left-6 md:right-auto md:max-w-md bg-[var(--toggle-active)] border border-[var(--track-beige)] rounded-2xl p-4 shadow-xl z-50 animate-in fade-in slide-in-from-bottom-4 duration-300"
     >
       <div className="flex items-start gap-3">
-        <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+        <ShieldCheck className="w-5 h-5 text-[var(--accent-green)] shrink-0 mt-0.5" />
         <div className="space-y-2 flex-1">
-          <p className="text-xs text-slate-700 leading-relaxed">
+          <p className="text-xs text-[var(--text-muted)] leading-relaxed">
             We use necessary cookies to make our site work, and optional analytics cookies to measure site traffic. Analytics cookies are loaded only if you accept.
           </p>
           <div className="flex items-center gap-2 pt-1">
-            <Button size="xs" variant="primary" onClick={handleAccept} className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">
+            <Button size="xs" variant="primary" onClick={handleAccept} className="bg-[var(--accent-green)] hover:bg-[var(--accent-green)] text-[var(--toggle-active)] font-semibold">
               Accept
             </Button>
-            <Button size="xs" variant="outline" onClick={handleReject} className="border-slate-300 text-slate-700 hover:bg-slate-100 font-medium">
+            <Button size="xs" variant="outline" onClick={handleReject} className="border-[var(--track-beige)] text-[var(--text-muted)] hover:bg-[var(--bg-cream)] font-medium">
               Reject
             </Button>
             <Link
               href="/privacy-policy"
-              className="text-[11px] text-emerald-700 hover:underline ml-1 font-semibold"
+              className="text-[11px] text-[var(--accent-green)] hover:underline ml-1 font-semibold"
             >
               Privacy Policy
             </Link>
@@ -109,7 +109,7 @@ export function CookieConsent() {
         <button
           onClick={handleReject}
           aria-label="Reject and close cookie banner"
-          className="text-slate-400 hover:text-slate-600 cursor-pointer"
+          className="text-[var(--text-label)] hover:text-[var(--text-muted)] cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>

@@ -4,20 +4,19 @@ import { Button } from "@/components/ui/button";
 
 export function PosDemoCta() {
   return (
-    <section id="book-demo" className="py-24 bg-[#020C2B] border-t border-[#020C2B]/10 relative overflow-hidden">
+    <section id="book-demo" className="py-24 bg-[var(--accent-green)] border-t border-[var(--ink)]/10 relative overflow-hidden">
       {/* Background Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-[#E58145]/15 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-8">
         
-        <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight">
+        <h2 className="text-3xl sm:text-5xl lg:text-6xl font-medium text-[var(--toggle-active)] tracking-tight leading-tight">
           Your restaurant runs every day. <br />
-          <span className="text-[#E58145]">
+          <span className="text-[var(--accent-green)]">
             Your software should keep up.
           </span>
         </h2>
 
-        <p className="text-[#F8F3EB]/80 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        <p className="text-[var(--bg-cream)]/80 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
           Upgrade your venue operations with WebRajya POS today. Sub-3 second billing, real-time KOT routing, and complete inventory control.
         </p>
 
@@ -37,15 +36,15 @@ export function PosDemoCta() {
             href="/contact?product=pos&demo=true"
             variant="outline"
             size="xl"
-            icon={<Play className="w-4 h-4 fill-[#E58145] text-[#E58145]" />}
+            icon={<Play className="w-4 h-4 fill-[var(--accent-green)] text-[var(--accent-green)]" />}
             iconPosition="left"
-            className="w-full sm:w-auto text-white border-white/20 hover:bg-white/10"
+            className="w-full sm:w-auto text-[var(--toggle-active)] border-[var(--track-beige)]/20 hover:bg-[var(--toggle-active)]/10"
           >
             Book a Demo
           </Button>
         </div>
 
-        <p className="text-xs text-[#F8F3EB]/60 font-mono pt-4">
+        <p className="text-xs text-[var(--bg-cream)]/60 font-mono pt-4">
           Setup menus &amp; thermal printers in under 15 minutes • No mandatory lock-in contract
         </p>
 

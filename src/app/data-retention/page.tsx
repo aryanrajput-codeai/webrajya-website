@@ -17,7 +17,7 @@ export default function DataRetentionPage() {
     >
       <section className="space-y-6">
         <div>
-          <h2 className="!mt-0 !pt-0 !border-0 text-lg font-bold text-slate-900 mb-2">
+          <h2 className="!mt-0 !pt-0 !border-0 text-lg font-bold text-[var(--ink)] mb-2">
             Timeline for a paid plan
           </h2>
           <ol className="list-decimal pl-5 space-y-1.5">
@@ -39,7 +39,7 @@ export default function DataRetentionPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">Other cases</h2>
+          <h2 className="text-lg font-bold text-[var(--ink)] mb-2">Other cases</h2>
           <ul className="list-disc pl-5 space-y-1.5">
             <li>
               <strong>Trial not converted to a paid plan:</strong> the trial account and data are deleted 7 days after the trial ends.
@@ -57,7 +57,7 @@ export default function DataRetentionPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">Getting a copy of your data</h2>
+          <h2 className="text-lg font-bold text-[var(--ink)] mb-2">Getting a copy of your data</h2>
           <ul className="list-disc pl-5 space-y-1.5">
             <li>
               While your plan is active, you can view, print and download your invoices and reports from inside the software at no extra charge.
@@ -72,17 +72,17 @@ export default function DataRetentionPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">Backups</h2>
+          <h2 className="text-lg font-bold text-[var(--ink)] mb-2">Backups</h2>
           <p>
             We take an automatic backup every 24 hours and keep each for 7 days. These are for our own disaster recovery. They are not a customer export service.
           </p>
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">Questions</h2>
+          <h2 className="text-lg font-bold text-[var(--ink)] mb-2">Questions</h2>
           <p>
             {LEGAL_CONFIG.PRIVACY_CONTACT_NAME},{" "}
-            <a href={`mailto:${LEGAL_CONFIG.CONTACT_EMAIL}`} className="text-emerald-700 underline font-medium">
+            <a href={`mailto:${LEGAL_CONFIG.CONTACT_EMAIL}`} className="text-[var(--accent-green)] underline font-medium">
               {LEGAL_CONFIG.CONTACT_EMAIL}
             </a>
             , {LEGAL_CONFIG.CONTACT_PHONE}.

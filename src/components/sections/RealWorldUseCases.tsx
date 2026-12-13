@@ -35,7 +35,7 @@ export function RealWorldUseCases() {
   return (
     <section
       id="real-world-use-cases"
-      className="py-24 bg-[#F8F3EB] border-t border-b border-[#020C2B]/10 relative overflow-hidden font-sans"
+      className="py-24 bg-[var(--bg-cream)] border-t border-b border-[var(--ink)]/10 relative overflow-hidden font-sans"
       aria-labelledby="use-cases-title"
     >
       {/* Background Decorative Pattern */}
@@ -48,12 +48,12 @@ export function RealWorldUseCases() {
 
           <h2
             id="use-cases-title"
-            className="text-3xl sm:text-5xl font-black text-[#020C2B] tracking-tight leading-tight"
+            className="text-3xl sm:text-5xl font-medium text-[var(--ink)] tracking-tight leading-tight"
           >
             Different businesses. Different workflows. One connected platform.
           </h2>
 
-          <p className="text-base sm:text-lg text-[#525866] leading-relaxed max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-[var(--text-muted)] leading-relaxed max-w-2xl mx-auto">
             WebRajya adapts to the way businesses actually work — from taking restaurant orders to sending invoices, tracking payments and understanding what&apos;s happening across the business.
           </p>
         </div>
@@ -63,7 +63,7 @@ export function RealWorldUseCases() {
           <div
             role="tablist"
             aria-label="Business Category Selector"
-            className="p-1.5 rounded-2xl bg-white border border-[#020C2B]/10 shadow-sm flex flex-wrap items-center justify-center gap-1.5 max-w-4xl w-full"
+            className="p-1.5 rounded-2xl bg-[var(--toggle-active)] border border-[var(--ink)]/10 shadow-sm flex flex-wrap items-center justify-center gap-1.5 max-w-4xl w-full"
           >
             {USE_CASES.map(useCase => {
               const isSelected = selectedCaseId === useCase.id;
@@ -81,10 +81,10 @@ export function RealWorldUseCases() {
                       setSelectedCaseId(useCase.id);
                     }
                   }}
-                  className={`px-4 py-2.5 rounded-xl text-xs font-mono font-bold flex items-center gap-2 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#E58145] ${
+                  className={`px-4 py-2.5 rounded-xl text-xs font-mono font-bold flex items-center gap-2 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--accent-green)] ${
                     isSelected
-                      ? "bg-[#E58145] text-white shadow-sm scale-105"
-                      : "text-[#020C2B]/70 hover:text-[#020C2B] hover:bg-[#020C2B]/5"
+                      ? "bg-[var(--accent-green)] text-[var(--toggle-active)] shadow-sm scale-105"
+                      : "text-[var(--ink)]/70 hover:text-[var(--ink)] hover:bg-[var(--accent-green)]/5"
                   }`}
                 >
                   {categoryIcons[useCase.id]}
@@ -100,29 +100,29 @@ export function RealWorldUseCases() {
           id={`usecase-panel-${currentCase.id}`}
           role="tabpanel"
           aria-labelledby={`tab-${currentCase.id}`}
-          className="p-6 sm:p-10 rounded-3xl bg-white border border-[#020C2B]/10 shadow-xl space-y-10 transition-all duration-300"
+          className="p-6 sm:p-10 rounded-3xl bg-[var(--toggle-active)] border border-[var(--ink)]/10 shadow-xl space-y-10 transition-colors duration-300"
         >
           
           {/* Header Row */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-[#020C2B]/10">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-[var(--ink)]/10">
             <div className="space-y-2 max-w-2xl">
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#020C2B]">
+              <h3 className="text-2xl sm:text-3xl font-medium text-[var(--ink)]">
                 {currentCase.headline}
               </h3>
-              <p className="text-sm text-[#525866] leading-relaxed">
+              <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                 {currentCase.description}
               </p>
             </div>
 
             <div className="shrink-0 flex flex-col sm:flex-row items-start sm:items-center gap-3">
-              <div className="p-3.5 rounded-2xl bg-[#020C2B] text-white font-mono text-xs">
-                <span className="text-[#E58145] font-bold block">{currentCase.productName}</span>
-                <span className="text-[11px] text-slate-300">Dedicated Business Software</span>
+              <div className="p-3.5 rounded-2xl bg-[var(--accent-green)] text-[var(--toggle-active)] font-mono text-xs">
+                <span className="text-[var(--accent-green)] font-bold block">{currentCase.productName}</span>
+                <span className="text-[11px] text-[var(--toggle-active)]">Dedicated Business Software</span>
               </div>
 
               <Link
                 href={currentCase.ctaRoute}
-                className="px-5 py-3 rounded-2xl bg-[#E58145] hover:bg-[#020C2B] text-white text-xs font-bold font-mono transition-all flex items-center gap-2 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#E58145]"
+                className="px-5 py-3 rounded-2xl bg-[var(--accent-green)] hover:bg-[var(--accent-green)] text-[var(--toggle-active)] text-xs font-bold font-mono transition-colors flex items-center gap-2 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[var(--accent-green)]"
               >
                 <span>{currentCase.ctaText}</span>
               </Link>
@@ -132,28 +132,28 @@ export function RealWorldUseCases() {
           {/* WORKFLOW VISUALIZATION PIPELINE */}
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono text-[#020C2B] uppercase tracking-wider font-bold flex items-center gap-2">
-                <Sliders className="w-4 h-4 text-[#E58145]" />
+              <span className="text-xs font-mono text-[var(--ink)] font-bold flex items-center gap-2">
+                <Sliders className="w-4 h-4 text-[var(--accent-green)]" />
                 {currentCase.workflowTitle}
               </span>
-              <span className="text-[11px] font-mono text-[#525866]">
+              <span className="text-[11px] font-mono text-[var(--text-muted)]">
                 End-to-End Operational Sequence
               </span>
             </div>
 
             {/* Desktop Horizontal Pipeline */}
-            <div className="hidden md:flex items-center justify-between p-4 rounded-2xl bg-[#020C2B] text-white shadow-inner font-mono text-xs">
+            <div className="hidden md:flex items-center justify-between p-4 rounded-2xl bg-[var(--accent-green)] text-[var(--toggle-active)] shadow-inner font-mono text-xs">
               {currentCase.workflow.map((step, idx) => (
                 <React.Fragment key={step}>
                   <div className="flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-full bg-[#E58145] text-white flex items-center justify-center text-[10px] font-bold">
+                    <span className="w-5 h-5 rounded-full bg-[var(--accent-green)] text-[var(--toggle-active)] flex items-center justify-center text-[10px] font-bold">
                       {idx + 1}
                     </span>
                     <span
                       className={`font-bold tracking-wide transition-colors ${
                         idx === currentCase.workflow.length - 1
-                          ? "text-[#E58145]"
-                          : "text-white"
+                          ? "text-[var(--accent-green)]"
+                          : "text-[var(--toggle-active)]"
                       }`}
                     >
                       {step}
@@ -161,26 +161,26 @@ export function RealWorldUseCases() {
                   </div>
 
                   {idx < currentCase.workflow.length - 1 && (
-                    <ChevronRight className="w-4 h-4 text-[#E58145] shrink-0" />
+                    <ChevronRight className="w-4 h-4 text-[var(--accent-green)] shrink-0" />
                   )}
                 </React.Fragment>
               ))}
             </div>
 
             {/* Mobile Vertical Pipeline */}
-            <div className="md:hidden p-4 rounded-2xl bg-[#020C2B] text-white space-y-2 font-mono text-xs">
+            <div className="md:hidden p-4 rounded-2xl bg-[var(--accent-green)] text-[var(--toggle-active)] space-y-2 font-mono text-xs">
               {currentCase.workflow.map((step, idx) => (
-                <div key={step} className="flex items-center justify-between p-2 rounded-xl bg-white/5 border border-white/10">
+                <div key={step} className="flex items-center justify-between p-2 rounded-xl bg-[var(--toggle-active)]/5 border border-[var(--track-beige)]/10">
                   <div className="flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-full bg-[#E58145] text-white flex items-center justify-center text-[10px] font-bold">
+                    <span className="w-5 h-5 rounded-full bg-[var(--accent-green)] text-[var(--toggle-active)] flex items-center justify-center text-[10px] font-bold">
                       {idx + 1}
                     </span>
-                    <span className="font-bold text-white">{step}</span>
+                    <span className="font-bold text-[var(--toggle-active)]">{step}</span>
                   </div>
                   {idx < currentCase.workflow.length - 1 ? (
-                    <ArrowRight className="w-3.5 h-3.5 text-[#E58145]" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[var(--accent-green)]" />
                   ) : (
-                    <span className="text-[10px] text-[#E58145] font-bold uppercase">Target Output</span>
+                    <span className="text-[10px] text-[var(--accent-green)] font-bold">Target Output</span>
                   )}
                 </div>
               ))}
@@ -189,7 +189,7 @@ export function RealWorldUseCases() {
 
           {/* FEATURE CAPABILITY GRID */}
           <div className="space-y-4 pt-2">
-            <span className="text-xs font-mono text-[#020C2B] uppercase tracking-wider font-bold block">
+            <span className="text-xs font-mono text-[var(--ink)] font-bold block">
               Key Capabilities Implemented for {currentCase.label}
             </span>
 
@@ -197,13 +197,13 @@ export function RealWorldUseCases() {
               {currentCase.features.map(feat => (
                 <div
                   key={feat.title}
-                  className="p-4 rounded-2xl bg-[#F8F3EB] border border-[#020C2B]/10 space-y-1.5 hover:border-[#E58145]/40 transition-all"
+                  className="p-4 rounded-2xl bg-[var(--bg-cream)] border border-[var(--ink)]/10 space-y-1.5 hover:border-[var(--accent-green)]/40 transition-colors"
                 >
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#E58145] shrink-0" />
-                    <h4 className="font-bold text-[#020C2B] text-xs">{feat.title}</h4>
+                    <CheckCircle2 className="w-4 h-4 text-[var(--accent-green)] shrink-0" />
+                    <h4 className="font-bold text-[var(--ink)] text-xs">{feat.title}</h4>
                   </div>
-                  <p className="text-[11px] text-[#525866] leading-relaxed pl-6">
+                  <p className="text-[11px] text-[var(--text-muted)] leading-relaxed pl-6">
                     {feat.desc}
                   </p>
                 </div>

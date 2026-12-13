@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { InvoiceHero } from "@/components/invoice/InvoiceHero";
+import { InvoiceLatestUpdatesSection } from "@/components/invoice/InvoiceLatestUpdatesSection";
 import { RetailerProblemsSection } from "@/components/invoice/RetailerProblemsSection";
 import { KeyFeaturesSection } from "@/components/invoice/KeyFeaturesSection";
 import { LocalFirstSection } from "@/components/invoice/LocalFirstSection";
@@ -15,34 +16,38 @@ import { InvoiceFaqSection } from "@/components/invoice/InvoiceFaqSection";
 import { InvoiceFinalCta } from "@/components/invoice/InvoiceFinalCta";
 
 export const metadata: Metadata = {
-  title: "WebRajya Invoice — Smart Billing Software for Indian Retailers",
-  description: "Create bills faster, manage your inventory, track customer payments and stay in control of your business—all from one simple platform. Designed for retailers, stationery shops, and wholesalers.",
+  title: "WebRajya Invoice POS — Offline Billing, Inventory, Khata & CA Reports",
+  description: "Fast counter billing with MRP savings on thermal receipts, AI purchase bill scanner, shop expenses ledger, staff attendance calendar, and offline-first cloud sync.",
   alternates: {
     canonical: "https://webrajya.com/invoice",
   },
   keywords: [
     "WebRajya Invoice",
+    "WebRajya Invoice POS",
     "Retail Billing Software",
-    "Stationery Shop Billing",
+    "AI Purchase Bill Scanner",
     "Barcode Billing Software",
     "GST Retail Billing",
     "Offline Retail POS",
     "Shop Inventory Management",
     "Customer Khata Software",
-    "Indian Retail Billing"
+    "Thermal Receipt Savings"
   ],
   openGraph: {
-    title: "WebRajya Invoice — Billing That Keeps Your Business Moving",
-    description: "Create bills faster, manage inventory, track customer payments and stay in control with WebRajya Invoice.",
+    title: "WebRajya Invoice POS — Billing That Keeps Your Business Moving",
+    description: "Create bills faster, scan supplier bills with AI, track shop expenses & staff attendance, and sync offline-first with WebRajya Invoice.",
     url: "https://webrajya.com/invoice",
   },
 };
 
 export default function InvoicePage() {
   return (
-    <div className="w-full overflow-hidden bg-white text-[#0F172A] font-sans">
+    <div className="w-full overflow-hidden bg-[var(--toggle-active)] text-[var(--ink)] font-sans">
       {/* 1. HERO SECTION & LIVE RETAIL COUNTER MOCKUP */}
       <InvoiceHero />
+
+      {/* 1.5. LATEST UPDATES (WHAT'S NEW) */}
+      <InvoiceLatestUpdatesSection />
 
       {/* 2. RETAILER PROBLEM–SOLUTION MATRIX */}
       <RetailerProblemsSection />

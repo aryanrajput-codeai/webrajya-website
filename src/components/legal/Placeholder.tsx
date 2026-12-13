@@ -13,7 +13,7 @@ export function Placeholder({ children, hint }: PlaceholderProps) {
 
   return (
     <mark
-      className="bg-yellow-200 text-yellow-950 font-mono text-[0.95em] px-1.5 py-0.5 rounded border border-yellow-400 font-semibold inline-block my-0.5"
+      className="bg-[var(--accent-lavender)] text-[var(--accent-green)] font-mono text-[0.95em] px-1.5 py-0.5 rounded border border-[var(--ink)] font-semibold inline-block my-0.5"
       title={hint || "Placeholder pending final legal confirmation"}
     >
       {children}

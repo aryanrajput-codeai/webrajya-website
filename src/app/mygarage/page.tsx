@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 
 export default function MyGaragePage() {
   return (
-    <div className="w-full overflow-hidden bg-[#F8F3EB] text-[#020C2B] font-sans">
+    <div className="w-full overflow-hidden bg-[var(--bg-cream)] text-[var(--ink)] font-sans">
       {/* 1. HERO SECTION */}
       <MyGarageHero />
 

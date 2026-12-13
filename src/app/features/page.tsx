@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     "Offline Retail POS Software",
     "Customer Khata Software India",
     "GST Retail Invoicing",
-    "Inventory Management Software Nagpur"
+    "Inventory Management Software"
   ],
   openGraph: {
     title: "Verified Features — WebRajya Invoice",
@@ -142,14 +142,14 @@ export default function FeaturesPage() {
   ];
 
   return (
-    <div className="w-full bg-[#F8F3EB] text-[#020C2B] min-h-screen pt-32 pb-24 px-4 sm:px-6 lg:px-8">
+    <div className="w-full bg-[var(--bg-cream)] text-[var(--ink)] min-h-screen pt-32 pb-24 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto space-y-20">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#020C2B] tracking-tight">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-medium text-[var(--ink)] tracking-tight">
             Complete Feature Guide
           </h1>
-          <p className="text-slate-700 text-base sm:text-xl leading-relaxed">
+          <p className="text-[var(--text-muted)] text-base sm:text-xl leading-relaxed">
             Every feature listed here is real, tested, and operational in WebRajya Invoice. Built
             to keep your retail counter fast, compliant, and in control.
           </p>
@@ -172,32 +172,32 @@ export default function FeaturesPage() {
             return (
               <div
                 key={module.id}
-                className={`grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center bg-white p-6 sm:p-12 rounded-3xl border border-slate-200 shadow-sm ${
+                className={`grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center bg-[var(--toggle-active)] p-6 sm:p-12 rounded-3xl border border-[var(--track-beige)] shadow-sm ${
                   isReversed ? "lg:flex-row-reverse" : ""
                 }`}
               >
                 {/* Left Text Col */}
                 <div className={`space-y-6 lg:col-span-7 ${isReversed ? "lg:order-2" : ""}`}>
                   <div className="flex items-center gap-2">
-                    <span className="w-10 h-10 rounded-xl bg-blue-50 text-[#2563EB] flex items-center justify-center border border-blue-100">
+                    <span className="w-10 h-10 rounded-xl bg-[var(--accent-lavender)] text-[var(--accent-green)] flex items-center justify-center border border-[var(--track-beige)]">
                       <Icon className="w-5 h-5" />
                     </span>
-                    <span className="text-xs font-mono font-bold text-slate-500 uppercase">{module.badge}</span>
+                    <span className="text-xs font-mono font-bold text-[var(--text-muted)]">{module.badge}</span>
                   </div>
 
                   <div className="space-y-2">
-                    <h2 className="text-2xl sm:text-3xl font-black text-[#020C2B]">
+                    <h2 className="text-2xl sm:text-3xl font-medium text-[var(--ink)]">
                       {module.title}
                     </h2>
-                    <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    <p className="text-[var(--text-muted)] text-sm sm:text-base leading-relaxed">
                       {module.description}
                     </p>
                   </div>
 
                   <ul className="space-y-2.5 pt-2">
                     {module.capabilities.map((cap, i) => (
-                      <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--text-muted)]">
+                        <CheckCircle2 className="w-4 h-4 text-[var(--accent-green)] shrink-0 mt-0.5" />
                         <span>{cap}</span>
                       </li>
                     ))}
@@ -206,15 +206,15 @@ export default function FeaturesPage() {
 
                 {/* Right Mockup Preview Col */}
                 <div className={`lg:col-span-5 ${isReversed ? "lg:order-1" : ""}`}>
-                  <div className="bg-[#F8F3EB] rounded-2xl p-6 sm:p-8 border border-slate-200 text-center space-y-4">
-                    <div className="w-12 h-12 rounded-xl bg-white text-[#2563EB] flex items-center justify-center mx-auto shadow-xs border border-slate-200">
+                  <div className="bg-[var(--bg-cream)] rounded-2xl p-6 sm:p-8 border border-[var(--track-beige)] text-center space-y-4">
+                    <div className="w-12 h-12 rounded-xl bg-[var(--toggle-active)] text-[var(--accent-green)] flex items-center justify-center mx-auto shadow-xs border border-[var(--track-beige)]">
                       <Sparkles className="w-6 h-6" />
                     </div>
                     <div className="space-y-1.5">
-                      <span className="text-[10px] font-mono uppercase text-slate-500 font-bold tracking-wider">
+                      <span className="text-[10px] font-mono text-[var(--text-muted)] font-bold">
                         Live Module Verification
                       </span>
-                      <p className="text-xs font-bold text-slate-800 leading-snug">
+                      <p className="text-xs font-bold text-[var(--ink)] leading-snug">
                         {module.placeholderNote}
                       </p>
                     </div>
@@ -229,11 +229,11 @@ export default function FeaturesPage() {
         </div>
 
         {/* Bottom CTA */}
-        <div className="text-center space-y-4 bg-[#020C2B] text-white p-10 sm:p-14 rounded-3xl">
-          <h3 className="text-2xl sm:text-4xl font-black text-white">
+        <div className="text-center space-y-4 bg-[var(--accent-green)] text-[var(--toggle-active)] p-10 sm:p-14 rounded-3xl">
+          <h3 className="text-2xl sm:text-4xl font-medium text-[var(--toggle-active)]">
             Ready to Test WebRajya on Your Counter?
           </h3>
-          <p className="text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
+          <p className="text-[var(--toggle-active)] text-sm sm:text-base max-w-xl mx-auto">
             Book a 20-minute demo. We will show you all verified features live and set up your 3-day
             free trial.
           </p>
@@ -241,11 +241,11 @@ export default function FeaturesPage() {
             <Button href="/demo" variant="cta" size="xl">
               Book Free In-Shop Demo
             </Button>
-            <Button href="/pricing" variant="outline" size="xl" className="border-white/30 text-white hover:bg-white/10">
+            <Button href="/pricing" variant="outline" size="xl" className="border-[var(--track-beige)]/30 text-[var(--toggle-active)] hover:bg-[var(--toggle-active)]/10">
               Check Transparent Plans
             </Button>
           </div>
-          <GstNote className="text-slate-400" />
+          <GstNote className="text-[var(--text-label)]" />
         </div>
       </div>
     </div>

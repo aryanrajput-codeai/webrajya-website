@@ -149,12 +149,12 @@ export const INVOICE_PLANS: PlanPricingItem[] = [
     badgeText: `Limited: first ${LAUNCH_CONFIG.EARLY_LIFETIME_SLOTS_TOTAL} customers (${LAUNCH_CONFIG.EARLY_LIFETIME_SLOTS_REMAINING} slots remaining)`,
     isPopular: false,
     isEarlyBird: true,
-    tagline: "Special launch price for our first 50 Nagpur customers.",
+    tagline: "Special launch price for our first 50 early adopters.",
     features: [
       "Perpetual software licence (never pay monthly renewal fees)",
       "Zero monthly or yearly subscription charges",
       "Basic support, bug fixes and maintenance included",
-      "Free in-shop or remote setup by Nagpur team",
+      "Free remote or in-person onboarding support",
       "Regular price ₹25,999 after first 50 customers"
     ],
     lifetimeNote: LIFETIME_INCLUSION_STATEMENT,

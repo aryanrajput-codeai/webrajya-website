@@ -153,20 +153,18 @@ export function CustomerReviewsSection() {
       : 100;
 
   return (
-    <section id="reviews" className="py-24 bg-[#F8F3EB] text-[#020C2B] relative overflow-hidden border-t border-[#020C2B]/10">
+    <section id="reviews" className="py-24 bg-[var(--bg-cream)] text-[var(--ink)] relative overflow-hidden border-t border-[var(--ink)]/10">
       {/* Background Glow Accents */}
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#E58145]/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-[#020C2B]/5 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-14">
         {/* SECTION HEADER */}
         <FadeIn direction="up">
           <div className="text-center max-w-3xl mx-auto space-y-4">
-            <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-[#020C2B] leading-tight">
+            <h2 className="text-3xl sm:text-5xl font-medium tracking-tight text-[var(--ink)] leading-tight">
               Verified Feedback from Everyday Store Owners
             </h2>
 
-            <p className="text-[#525866] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+            <p className="text-[var(--text-muted)] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
               Real store owners, restaurateurs, and fleet managers sharing their daily billing speed, inventory control, and operational impact.
             </p>
           </div>
@@ -174,26 +172,26 @@ export function CustomerReviewsSection() {
 
         {/* OVERALL RATING SCORECARD & WRITE REVIEW CTA */}
         <FadeIn direction="up" delay={0.1}>
-          <BentoCard glow className="bg-white rounded-3xl border border-[#020C2B]/10 p-6 sm:p-10 shadow-lg shadow-[#020C2B]/5 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <BentoCard glow className="bg-[var(--toggle-active)] rounded-3xl border border-[var(--ink)]/10 p-6 sm:p-10 shadow-lg shadow-[var(--ink)]/5 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Big Score Summary */}
-            <div className="lg:col-span-4 text-center lg:text-left space-y-3 lg:border-r border-[#020C2B]/10 lg:pr-8">
+            <div className="lg:col-span-4 text-center lg:text-left space-y-3 lg:border-r border-[var(--ink)]/10 lg:pr-8">
               <div className="flex items-baseline justify-center lg:justify-start gap-2">
-                <span className="text-5xl sm:text-6xl font-black text-[#020C2B]">{avgRating}</span>
-                <span className="text-xl sm:text-2xl font-bold text-[#525866]">/ 5.0</span>
+                <span className="text-5xl sm:text-6xl font-medium text-[var(--ink)]">{avgRating}</span>
+                <span className="text-xl sm:text-2xl font-bold text-[var(--text-muted)]">/ 5.0</span>
               </div>
 
-            <div className="flex items-center justify-center lg:justify-start gap-1 text-amber-500">
+            <div className="flex items-center justify-center lg:justify-start gap-1 text-[var(--accent-green)]">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="w-5 h-5 fill-current" />
               ))}
             </div>
 
-            <p className="text-xs sm:text-sm text-[#525866]">
-              Based on <span className="font-bold text-[#020C2B]">{totalReviewsCount} verified reviews</span> across retail, dining &amp; automotive sectors.
+            <p className="text-xs sm:text-sm text-[var(--text-muted)]">
+              Based on <span className="font-bold text-[var(--ink)]">{totalReviewsCount} verified reviews</span> across retail, dining &amp; automotive sectors.
             </p>
 
             <div className="pt-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--accent-lavender)] text-[var(--accent-green)] border border-[var(--track-beige)] text-xs font-semibold">
                 <CheckCircle2 className="w-3.5 h-3.5" /> {positiveRecommendationRate}% Positive Recommendation
               </span>
             </div>
@@ -202,77 +200,77 @@ export function CustomerReviewsSection() {
           {/* Rating Breakdown Bars */}
           <div className="lg:col-span-5 space-y-2.5">
             <div className="flex items-center gap-3 text-xs">
-              <span className="w-12 font-mono font-semibold text-[#020C2B]">5 Star</span>
-              <div className="flex-1 h-2.5 bg-[#F8F3EB] rounded-full overflow-hidden border border-[#020C2B]/5">
+              <span className="w-12 font-mono font-semibold text-[var(--ink)]">5 Star</span>
+              <div className="flex-1 h-2.5 bg-[var(--bg-cream)] rounded-full overflow-hidden border border-[var(--ink)]/5">
                 <div
-                  className="h-full bg-[#E58145] rounded-full"
+                  className="h-full bg-[var(--accent-green)] rounded-full"
                   style={{ width: `${starPercentages[5]}%` }}
                 />
               </div>
-              <span className="w-10 text-right font-mono text-[#525866]">{starPercentages[5]}%</span>
+              <span className="w-10 text-right font-mono text-[var(--text-muted)]">{starPercentages[5]}%</span>
             </div>
 
             <div className="flex items-center gap-3 text-xs">
-              <span className="w-12 font-mono font-semibold text-[#020C2B]">4 Star</span>
-              <div className="flex-1 h-2.5 bg-[#F8F3EB] rounded-full overflow-hidden border border-[#020C2B]/5">
+              <span className="w-12 font-mono font-semibold text-[var(--ink)]">4 Star</span>
+              <div className="flex-1 h-2.5 bg-[var(--bg-cream)] rounded-full overflow-hidden border border-[var(--ink)]/5">
                 <div
-                  className="h-full bg-amber-400 rounded-full"
+                  className="h-full bg-[var(--accent-green)] rounded-full"
                   style={{ width: `${starPercentages[4]}%` }}
                 />
               </div>
-              <span className="w-10 text-right font-mono text-[#525866]">{starPercentages[4]}%</span>
+              <span className="w-10 text-right font-mono text-[var(--text-muted)]">{starPercentages[4]}%</span>
             </div>
 
             <div className="flex items-center gap-3 text-xs">
-              <span className="w-12 font-mono font-semibold text-[#020C2B]">3 Star</span>
-              <div className="flex-1 h-2.5 bg-[#F8F3EB] rounded-full overflow-hidden border border-[#020C2B]/5">
-                <div className="h-full bg-amber-200 rounded-full" style={{ width: `${starPercentages[3]}%` }} />
+              <span className="w-12 font-mono font-semibold text-[var(--ink)]">3 Star</span>
+              <div className="flex-1 h-2.5 bg-[var(--bg-cream)] rounded-full overflow-hidden border border-[var(--ink)]/5">
+                <div className="h-full bg-[var(--accent-lavender)] rounded-full" style={{ width: `${starPercentages[3]}%` }} />
               </div>
-              <span className="w-10 text-right font-mono text-[#525866]">{starPercentages[3]}%</span>
+              <span className="w-10 text-right font-mono text-[var(--text-muted)]">{starPercentages[3]}%</span>
             </div>
 
             <div className="flex items-center gap-3 text-xs">
-              <span className="w-12 font-mono font-semibold text-[#020C2B]">2 Star</span>
-              <div className="flex-1 h-2.5 bg-[#F8F3EB] rounded-full overflow-hidden border border-[#020C2B]/5">
-                <div className="h-full bg-gray-200 rounded-full" style={{ width: `${starPercentages[2]}%` }} />
+              <span className="w-12 font-mono font-semibold text-[var(--ink)]">2 Star</span>
+              <div className="flex-1 h-2.5 bg-[var(--bg-cream)] rounded-full overflow-hidden border border-[var(--ink)]/5">
+                <div className="h-full bg-[var(--track-beige)] rounded-full" style={{ width: `${starPercentages[2]}%` }} />
               </div>
-              <span className="w-10 text-right font-mono text-[#525866]">{starPercentages[2]}%</span>
+              <span className="w-10 text-right font-mono text-[var(--text-muted)]">{starPercentages[2]}%</span>
             </div>
 
             <div className="flex items-center gap-3 text-xs">
-              <span className="w-12 font-mono font-semibold text-[#020C2B]">1 Star</span>
-              <div className="flex-1 h-2.5 bg-[#F8F3EB] rounded-full overflow-hidden border border-[#020C2B]/5">
-                <div className="h-full bg-gray-200 rounded-full" style={{ width: `${starPercentages[1]}%` }} />
+              <span className="w-12 font-mono font-semibold text-[var(--ink)]">1 Star</span>
+              <div className="flex-1 h-2.5 bg-[var(--bg-cream)] rounded-full overflow-hidden border border-[var(--ink)]/5">
+                <div className="h-full bg-[var(--track-beige)] rounded-full" style={{ width: `${starPercentages[1]}%` }} />
               </div>
-              <span className="w-10 text-right font-mono text-[#525866]">{starPercentages[1]}%</span>
+              <span className="w-10 text-right font-mono text-[var(--text-muted)]">{starPercentages[1]}%</span>
             </div>
           </div>
 
           {/* Write A Review & Show QR Triggers */}
-          <div className="lg:col-span-3 flex flex-col items-center justify-center text-center space-y-3 lg:border-l border-[#020C2B]/10 lg:pl-8 pt-4 lg:pt-0">
-            <p className="text-xs text-[#525866]">
+          <div className="lg:col-span-3 flex flex-col items-center justify-center text-center space-y-3 lg:border-l border-[var(--ink)]/10 lg:pl-8 pt-4 lg:pt-0">
+            <p className="text-xs text-[var(--text-muted)]">
               Are you using WebRajya in your daily business?
             </p>
             <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 w-full">
               <button
                 type="button"
                 onClick={() => setIsModalOpen(true)}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#020C2B] hover:bg-[#E58145] text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[var(--accent-green)] hover:bg-[var(--accent-green)] text-[var(--toggle-active)] text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-colors duration-200 cursor-pointer"
               >
-                <MessageSquarePlus className="w-4 h-4 text-[#E58145]" />
+                <MessageSquarePlus className="w-4 h-4 text-[var(--accent-green)]" />
                 <span>Write a Review</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setIsQrModalOpen(true)}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#F8F3EB] hover:bg-white text-[#020C2B] border border-[#020C2B]/15 hover:border-[#E58145] text-xs sm:text-sm font-bold shadow-sm transition-all duration-200 cursor-pointer group"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[var(--bg-cream)] hover:bg-[var(--toggle-active)] text-[var(--ink)] border border-[var(--ink)]/15 hover:border-[var(--accent-green)] text-xs sm:text-sm font-bold shadow-sm transition-colors duration-200 cursor-pointer group"
               >
-                <QrCode className="w-4 h-4 text-[#E58145] transition-transform group-hover:scale-110" />
+                <QrCode className="w-4 h-4 text-[var(--accent-green)] transition-transform" />
                 <span>Show Customer QR</span>
               </button>
             </div>
-            <span className="text-[11px] text-[#525866]/80 font-mono">
+            <span className="text-[11px] text-[var(--text-muted)]/80 font-mono">
               Scan from phone or print standee
             </span>
           </div>
@@ -281,9 +279,9 @@ export function CustomerReviewsSection() {
 
         {/* JUST SUBMITTED NOTIFICATION BANNER */}
         {justSubmittedId && (
-          <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 flex items-center justify-between gap-4 animate-in fade-in duration-300">
+          <div className="p-4 rounded-2xl bg-[var(--accent-green)]/10 border border-[var(--ink)]/30 text-[var(--accent-green)] flex items-center justify-between gap-4 animate-in fade-in duration-300">
             <div className="flex items-center gap-3">
-              <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-[var(--accent-green)] shrink-0" />
               <p className="text-xs sm:text-sm font-medium">
                 <strong>Thank you!</strong> Your review has been added and is displayed at the top of the list below.
               </p>
@@ -291,7 +289,7 @@ export function CustomerReviewsSection() {
             <button
               type="button"
               onClick={() => setJustSubmittedId(null)}
-              className="text-xs font-semibold text-emerald-700 hover:text-emerald-900 underline shrink-0"
+              className="text-xs font-semibold text-[var(--accent-green)] hover:text-[var(--accent-green)] underline shrink-0"
             >
               Dismiss
             </button>
@@ -302,7 +300,7 @@ export function CustomerReviewsSection() {
         <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
           {/* Product Filter Pills */}
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-mono font-bold text-[#525866] uppercase flex items-center gap-1.5 mr-1">
+            <span className="text-xs font-mono font-bold text-[var(--text-muted)] flex items-center gap-1.5 mr-1">
               <Filter className="w-3.5 h-3.5" /> Filter:
             </span>
 
@@ -320,19 +318,19 @@ export function CustomerReviewsSection() {
                   onClick={() => setSelectedProduct(p)}
                   className={`relative text-xs font-semibold px-3.5 py-1.5 rounded-xl transition-colors cursor-pointer z-10 ${
                     isSelected
-                      ? "text-white"
-                      : "text-[#525866] hover:text-[#020C2B]"
+                      ? "text-[var(--toggle-active)]"
+                      : "text-[var(--text-muted)] hover:text-[var(--ink)]"
                   }`}
                 >
                   {isSelected && (
                     <motion.div
                       layoutId="activeReviewProductPill"
-                      className="absolute inset-0 bg-[#020C2B] rounded-xl shadow-xs -z-10"
+                      className="absolute inset-0 bg-[var(--accent-green)] rounded-xl shadow-xs -z-10"
                       transition={{ type: "spring", stiffness: 450, damping: 30 }}
                     />
                   )}
                   {!isSelected && (
-                    <span className="absolute inset-0 bg-white border border-[#020C2B]/10 rounded-xl -z-20 hover:border-[#020C2B]/30" />
+                    <span className="absolute inset-0 bg-[var(--toggle-active)] border border-[var(--ink)]/10 rounded-xl -z-20 hover:border-[var(--ink)]/30" />
                   )}
                   {p} ({count})
                 </button>
@@ -344,27 +342,27 @@ export function CustomerReviewsSection() {
           <button
             type="button"
             onClick={() => setOnlyFiveStars(!onlyFiveStars)}
-            className={`text-xs font-semibold px-3.5 py-1.5 rounded-xl border transition-all flex items-center gap-1.5 cursor-pointer ${
+            className={`text-xs font-semibold px-3.5 py-1.5 rounded-xl border transition-colors flex items-center gap-1.5 cursor-pointer ${
               onlyFiveStars
-                ? "bg-amber-500 text-white border-amber-500"
-                : "bg-white text-[#525866] border-[#020C2B]/10 hover:border-amber-400"
+                ? "bg-[var(--accent-green)] text-[var(--toggle-active)] border-[var(--ink)]"
+                : "bg-[var(--toggle-active)] text-[var(--text-muted)] border-[var(--ink)]/10 hover:border-[var(--ink)]"
             }`}
           >
-            <Star className={`w-3.5 h-3.5 ${onlyFiveStars ? "fill-white" : "fill-amber-400 text-amber-500"}`} />
+            <Star className={`w-3.5 h-3.5 ${onlyFiveStars ? "fill-[var(--toggle-active)]" : "fill-[var(--accent-green)] text-[var(--accent-green)]"}`} />
             <span>5 Stars Only</span>
           </button>
         </div>
 
         {/* REVIEWS GRID */}
         {filteredReviews.length === 0 ? (
-          <div className="text-center py-16 bg-white rounded-3xl border border-[#020C2B]/10 space-y-3">
-            <p className="text-base text-[#525866]">No reviews match this filter.</p>
+          <div className="text-center py-16 bg-[var(--toggle-active)] rounded-3xl border border-[var(--ink)]/10 space-y-3">
+            <p className="text-base text-[var(--text-muted)]">No reviews match this filter.</p>
             <button
               onClick={() => {
                 setSelectedProduct("All");
                 setOnlyFiveStars(false);
               }}
-              className="text-xs font-bold text-[#E58145] underline"
+              className="text-xs font-bold text-[var(--accent-green)] underline"
             >
               Reset Filters
             </button>
@@ -384,10 +382,10 @@ export function CustomerReviewsSection() {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ type: "spring", stiffness: 350, damping: 25 }}
-                    className={`bg-white rounded-3xl p-6 border transition-shadow duration-300 flex flex-col justify-between space-y-5 hover:-translate-y-1 hover:shadow-xl ${
+                    className={`bg-[var(--toggle-active)] rounded-3xl p-6 border transition-shadow duration-300 flex flex-col justify-between space-y-5 hover:-translate-y-1 hover:shadow-xl ${
                       isJustAdded
-                        ? "border-emerald-500 shadow-emerald-500/10 ring-2 ring-emerald-500/20"
-                        : "border-[#020C2B]/10 hover:border-[#E58145]/40 shadow-sm"
+                        ? "border-[var(--ink)] shadow-emerald-500/10 ring-2 ring-[var(--ink)]/20"
+                        : "border-[var(--ink)]/10 hover:border-[var(--accent-green)]/40 shadow-sm"
                     }`}
                   >
                   {/* Top Row: User & Verification */}
@@ -395,7 +393,7 @@ export function CustomerReviewsSection() {
                     <div className="flex items-center gap-3">
                       {/* Avatar initials with gradient */}
                       <div
-                        className={`w-11 h-11 rounded-2xl bg-gradient-to-br ${review.avatarColor || "from-blue-600 to-indigo-700"} text-white font-bold text-sm flex items-center justify-center shadow-sm shrink-0`}
+                        className={`w-11 h-11 rounded-2xl bg-gradient-to-br ${review.avatarColor || "from-[var(--accent-green)] to-[var(--accent-green)]"} text-[var(--toggle-active)] font-bold text-sm flex items-center justify-center shadow-sm shrink-0`}
                       >
                         {review.name
                           .split(" ")
@@ -407,25 +405,25 @@ export function CustomerReviewsSection() {
 
                       <div>
                         <div className="flex items-center gap-1.5">
-                          <h4 className="font-bold text-sm text-[#020C2B] leading-tight">
+                          <h4 className="font-bold text-sm text-[var(--ink)] leading-tight">
                             {review.name}
                           </h4>
                           {review.verified && (
                             <span
                               title="Verified Business User"
-                              className="inline-flex text-emerald-600"
+                              className="inline-flex text-[var(--accent-green)]"
                             >
-                              <CheckCircle2 className="w-3.5 h-3.5 fill-emerald-100" />
+                              <CheckCircle2 className="w-3.5 h-3.5 fill-[var(--accent-green)]" />
                             </span>
                           )}
                         </div>
-                        <div className="flex items-center gap-1 text-[11px] text-[#525866] pt-0.5">
-                          <Building2 className="w-3 h-3 text-[#525866]/70 shrink-0" />
+                        <div className="flex items-center gap-1 text-[11px] text-[var(--text-muted)] pt-0.5">
+                          <Building2 className="w-3 h-3 text-[var(--text-muted)]/70 shrink-0" />
                           <span className="truncate max-w-[220px]" title={review.business}>
                             {review.business}
                           </span>
                         </div>
-                        <div className="flex items-center gap-1 text-[10px] text-[#525866]/80 font-mono">
+                        <div className="flex items-center gap-1 text-[10px] text-[var(--text-muted)]/80 font-mono">
                           <MapPin className="w-2.5 h-2.5 shrink-0" />
                           <span className="truncate max-w-[220px]">{review.city}</span>
                         </div>
@@ -434,48 +432,48 @@ export function CustomerReviewsSection() {
 
                     {/* Star Rating & Date */}
                     <div className="flex items-center justify-between text-xs pt-1">
-                      <div className="flex items-center gap-0.5 text-amber-400">
+                      <div className="flex items-center gap-0.5 text-[var(--accent-lavender)]">
                         {[...Array(5)].map((_, i) => (
                           <Star
                             key={i}
                             className={`w-4 h-4 ${
-                              i < review.rating ? "fill-current" : "text-gray-200"
+                              i < review.rating ? "fill-current" : "text-[var(--toggle-active)]"
                             }`}
                           />
                         ))}
                       </div>
-                      <span className="text-[11px] font-mono text-[#525866]">
+                      <span className="text-[11px] font-mono text-[var(--text-muted)]">
                         {review.date}
                       </span>
                     </div>
 
                     {/* Headline Title */}
-                    <h5 className="font-bold text-sm sm:text-base text-[#020C2B] leading-snug">
+                    <h5 className="font-bold text-sm sm:text-base text-[var(--ink)] leading-snug">
                       &ldquo;{review.title}&rdquo;
                     </h5>
 
                     {/* Review Comment */}
-                    <p className="text-xs sm:text-sm text-[#525866] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
                       {review.comment}
                     </p>
                   </div>
 
                   {/* Bottom Helpful Bar */}
-                  <div className="pt-3 border-t border-[#020C2B]/10 flex items-center justify-between text-xs">
-                    <span className="text-[11px] text-[#525866] font-mono">
-                      {review.role} · <span className="font-semibold text-[#020C2B]">{review.product}</span>
+                  <div className="pt-3 border-t border-[var(--ink)]/10 flex items-center justify-between text-xs">
+                    <span className="text-[11px] text-[var(--text-muted)] font-mono">
+                      {review.role} · <span className="font-semibold text-[var(--ink)]">{review.product}</span>
                     </span>
 
                       <button
                         type="button"
                         onClick={() => handleHelpfulClick(review.id)}
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors ${
                           hasLiked
-                            ? "bg-emerald-50 text-emerald-700 font-bold"
-                            : "text-[#525866] hover:text-[#020C2B] hover:bg-[#F8F3EB]"
+                            ? "bg-[var(--accent-lavender)] text-[var(--accent-green)] font-bold"
+                            : "text-[var(--text-muted)] hover:text-[var(--ink)] hover:bg-[var(--bg-cream)]"
                         }`}
                       >
-                        <ThumbsUp className={`w-3.5 h-3.5 ${hasLiked ? "fill-emerald-600 text-emerald-600" : ""}`} />
+                        <ThumbsUp className={`w-3.5 h-3.5 ${hasLiked ? "fill-[var(--accent-green)] text-[var(--accent-green)]" : ""}`} />
                         <span>{hasLiked ? "Helpful" : "Helpful"} ({review.helpfulCount})</span>
                       </button>
                     </div>
@@ -492,7 +490,7 @@ export function CustomerReviewsSection() {
             <button
               type="button"
               onClick={() => setVisibleCount((prev) => prev + 6)}
-              className="px-6 py-2.5 rounded-xl border border-[#020C2B]/20 bg-white hover:bg-[#020C2B] hover:text-white text-xs sm:text-sm font-semibold transition-all shadow-sm"
+              className="px-6 py-2.5 rounded-xl border border-[var(--ink)]/20 bg-[var(--toggle-active)] hover:bg-[var(--accent-green)] hover:text-[var(--toggle-active)] text-xs sm:text-sm font-semibold transition-colors shadow-sm"
             >
               Show More Reviews ({filteredReviews.length - visibleCount} more)
             </button>

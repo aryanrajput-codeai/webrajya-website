@@ -34,21 +34,6 @@ const SHOP_TYPES = [
   "General Retail Shop"
 ];
 
-const NAGPUR_AREAS = [
-  "Sitabuldi",
-  "Dharampeth",
-  "Sadar",
-  "Itwari / Gandhibagh",
-  "Wardhaman Nagar",
-  "Mahal",
-  "Pratap Nagar",
-  "Manish Nagar",
-  "Ramdaspeth",
-  "MIDC Hingna / Wadi",
-  "Nandanvan",
-  "Other Area in Nagpur"
-];
-
 export function NagpurRetailDemoForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -63,9 +48,9 @@ export function NagpurRetailDemoForm() {
     shopName: "",
     shopType: initialShopType,
     phone: "",
-    areaInNagpur: "Sitabuldi",
+    areaInNagpur: "India",
     preferredTime: "Evening (5:00 PM – 8:00 PM)",
-    demoType: "In-Shop Visit (Nagpur)",
+    demoType: "Google Meet Screen Share",
     languagePreference: "Hindi",
     agreedToTerms: false,
     marketingConsent: false,
@@ -149,28 +134,28 @@ export function NagpurRetailDemoForm() {
   };
 
   const whatsappMessage = encodeURIComponent(
-    `Hi, I want a demo of WebRajya Invoice for my ${formData.shopType} shop in Nagpur.`
+    `Hi, I want a demo of WebRajya for my ${formData.shopType} business.`
   );
   const whatsappUrl = `https://wa.me/${LAUNCH_CONFIG.WHATSAPP}?text=${whatsappMessage}`;
 
   return (
-    <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xl p-6 sm:p-10 space-y-8">
+    <div className="bg-[var(--toggle-active)] rounded-3xl border border-[var(--track-beige)]/90 shadow-xl p-6 sm:p-10 space-y-8">
       {/* Form Header */}
-      <div className="space-y-2 border-b border-slate-100 pb-5">
+      <div className="space-y-2 border-b border-[var(--track-beige)] pb-5">
         <div className="flex items-center justify-end">
-          <span className="text-xs font-mono text-emerald-700 font-bold flex items-center gap-1">
-            <ShieldCheck className="w-4 h-4 text-emerald-600" /> 3-Day Free Trial
+          <span className="text-xs font-mono text-[var(--accent-green)] font-bold flex items-center gap-1">
+            <ShieldCheck className="w-4 h-4 text-[var(--accent-green)]" /> 3-Day Free Trial
           </span>
         </div>
-        <h2 className="text-2xl font-black text-[#020C2B]">Book Your Nagpur Demonstration</h2>
-        <p className="text-xs sm:text-sm text-slate-600">
-          We will visit your shop in Nagpur or connect over video call to show live billing on your own counter.
+        <h2 className="text-2xl font-medium text-[var(--ink)]">Book Your Live Demonstration</h2>
+        <p className="text-xs sm:text-sm text-[var(--text-muted)]">
+          We will connect over video call or arrange onboarding for your business anywhere in India or worldwide.
         </p>
       </div>
 
       {error && (
-        <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm flex items-start gap-2.5">
-          <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+        <div className="p-4 rounded-xl bg-[var(--accent-lavender)] border border-[var(--track-beige)] text-[var(--accent-green)] text-xs sm:text-sm flex items-start gap-2.5">
+          <AlertCircle className="w-4 h-4 text-[var(--accent-green)] shrink-0 mt-0.5" />
           <span>{error}</span>
         </div>
       )}
@@ -191,7 +176,7 @@ export function NagpurRetailDemoForm() {
         {/* 1. Full Name & Shop Name */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <Label htmlFor="fullName" className="text-xs font-bold text-slate-800">
+            <Label htmlFor="fullName" className="text-xs font-bold text-[var(--ink)]">
               Your Name *
             </Label>
             <Input
@@ -205,7 +190,7 @@ export function NagpurRetailDemoForm() {
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="shopName" className="text-xs font-bold text-slate-800">
+            <Label htmlFor="shopName" className="text-xs font-bold text-[var(--ink)]">
               Shop / Business Name
             </Label>
             <Input
@@ -221,14 +206,14 @@ export function NagpurRetailDemoForm() {
         {/* 2. Shop Type & Phone */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <Label htmlFor="shopType" className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-              <Store className="w-3.5 h-3.5 text-[#2563EB]" /> Shop Type *
+            <Label htmlFor="shopType" className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
+              <Store className="w-3.5 h-3.5 text-[var(--accent-green)]" /> Shop Type *
             </Label>
             <select
               id="shopType"
               value={formData.shopType}
               onChange={(e) => setFormData({ ...formData, shopType: e.target.value })}
-              className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+              className="w-full px-3 py-2 text-sm rounded-xl border border-[var(--track-beige)] bg-[var(--toggle-active)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-green)]"
             >
               {SHOP_TYPES.map((type) => (
                 <option key={type} value={type}>
@@ -239,11 +224,11 @@ export function NagpurRetailDemoForm() {
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="phone" className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-              <Phone className="w-3.5 h-3.5 text-[#2563EB]" /> WhatsApp / Mobile Number *
+            <Label htmlFor="phone" className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
+              <Phone className="w-3.5 h-3.5 text-[var(--accent-green)]" /> WhatsApp / Mobile Number *
             </Label>
-            <div className="flex rounded-xl border border-slate-300 overflow-hidden focus-within:ring-2 focus-within:ring-[#2563EB]">
-              <span className="bg-slate-100 px-3 py-2 text-xs font-mono font-bold text-slate-600 flex items-center border-r border-slate-200">
+            <div className="flex rounded-xl border border-[var(--track-beige)] overflow-hidden focus-within:ring-2 focus-within:ring-[var(--accent-green)]">
+              <span className="bg-[var(--bg-cream)] px-3 py-2 text-xs font-mono font-bold text-[var(--text-muted)] flex items-center border-r border-[var(--track-beige)]">
                 +91
               </span>
               <input
@@ -260,35 +245,32 @@ export function NagpurRetailDemoForm() {
           </div>
         </div>
 
-        {/* 3. Area in Nagpur & Preferred Time */}
+        {/* 3. City / Country & Preferred Time */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <Label htmlFor="areaInNagpur" className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#2563EB]" /> Locality / Area in Nagpur *
+            <Label htmlFor="areaInNagpur" className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-[var(--accent-green)]" /> City / Country *
             </Label>
-            <select
+            <Input
               id="areaInNagpur"
+              type="text"
+              required
+              placeholder="e.g. Mumbai, Bengaluru, Dubai, London"
               value={formData.areaInNagpur}
               onChange={(e) => setFormData({ ...formData, areaInNagpur: e.target.value })}
-              className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
-            >
-              {NAGPUR_AREAS.map((area) => (
-                <option key={area} value={area}>
-                  {area}
-                </option>
-              ))}
-            </select>
+              className="border-[var(--track-beige)] focus:border-[var(--accent-green)] text-sm rounded-xl bg-[var(--toggle-active)]"
+            />
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="preferredTime" className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-[#2563EB]" /> Preferred Demo Time
+            <Label htmlFor="preferredTime" className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
+              <Clock className="w-3.5 h-3.5 text-[var(--accent-green)]" /> Preferred Demo Time
             </Label>
             <select
               id="preferredTime"
               value={formData.preferredTime}
               onChange={(e) => setFormData({ ...formData, preferredTime: e.target.value })}
-              className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+              className="w-full px-3 py-2 text-sm rounded-xl border border-[var(--track-beige)] bg-[var(--toggle-active)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-green)]"
             >
               <option value="Morning (10:00 AM – 1:00 PM)">Morning (10:00 AM – 1:00 PM)</option>
               <option value="Afternoon (1:00 PM – 5:00 PM)">Afternoon (1:00 PM – 5:00 PM)</option>
@@ -300,30 +282,30 @@ export function NagpurRetailDemoForm() {
         {/* 4. Demo Type & Language */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <Label htmlFor="demoType" className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-              <Video className="w-3.5 h-3.5 text-[#2563EB]" /> How Would You Like the Demo?
+            <Label htmlFor="demoType" className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
+              <Video className="w-3.5 h-3.5 text-[var(--accent-green)]" /> How Would You Like the Demo?
             </Label>
             <select
               id="demoType"
               value={formData.demoType}
               onChange={(e) => setFormData({ ...formData, demoType: e.target.value })}
-              className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+              className="w-full px-3 py-2 text-sm rounded-xl border border-[var(--track-beige)] bg-[var(--toggle-active)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-green)]"
             >
-              <option value="In-Shop Visit (Nagpur)">In-Shop Visit by Nagpur Team</option>
-              <option value="WhatsApp Video Call">WhatsApp Video Walkthrough</option>
               <option value="Google Meet Screen Share">Google Meet Screen Share</option>
+              <option value="WhatsApp Video Call">WhatsApp Video Walkthrough</option>
+              <option value="In-Person / Local Visit">In-Person / Local Visit</option>
             </select>
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="languagePreference" className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-              <Languages className="w-3.5 h-3.5 text-[#2563EB]" /> Preferred Language
+            <Label htmlFor="languagePreference" className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
+              <Languages className="w-3.5 h-3.5 text-[var(--accent-green)]" /> Preferred Language
             </Label>
             <select
               id="languagePreference"
               value={formData.languagePreference}
               onChange={(e) => setFormData({ ...formData, languagePreference: e.target.value })}
-              className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+              className="w-full px-3 py-2 text-sm rounded-xl border border-[var(--track-beige)] bg-[var(--toggle-active)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-green)]"
             >
               <option value="Hindi">Hindi (हिंदी)</option>
               <option value="English">English</option>
@@ -333,7 +315,7 @@ export function NagpurRetailDemoForm() {
         </div>
 
         {/* 5. Legal & Marketing Consent Checkboxes */}
-        <div className="space-y-3 pt-2 border-t border-slate-100">
+        <div className="space-y-3 pt-2 border-t border-[var(--track-beige)]">
           {/* Required Legal Consent */}
           <div className="flex items-start gap-2.5">
             <input
@@ -342,18 +324,18 @@ export function NagpurRetailDemoForm() {
               required
               checked={formData.agreedToTerms}
               onChange={(e) => setFormData({ ...formData, agreedToTerms: e.target.checked })}
-              className="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+              className="mt-1 h-4 w-4 rounded border-[var(--track-beige)] text-[var(--accent-green)] focus:ring-[var(--ink)] cursor-pointer"
             />
-            <label htmlFor="legalConsent" className="text-xs text-slate-700 leading-snug cursor-pointer select-none">
+            <label htmlFor="legalConsent" className="text-xs text-[var(--text-muted)] leading-snug cursor-pointer select-none">
               I agree to the{" "}
-              <Link href="/privacy-policy" target="_blank" className="text-emerald-700 underline font-semibold hover:text-emerald-800">
+              <Link href="/privacy-policy" target="_blank" className="text-[var(--accent-green)] underline font-semibold hover:text-[var(--accent-green)]">
                 Privacy Policy
               </Link>{" "}
               and{" "}
-              <Link href="/terms" target="_blank" className="text-emerald-700 underline font-semibold hover:text-emerald-800">
+              <Link href="/terms" target="_blank" className="text-[var(--accent-green)] underline font-semibold hover:text-[var(--accent-green)]">
                 Terms and Conditions
               </Link>
-              . <span className="text-rose-600 font-bold">*</span>
+              . <span className="text-[var(--accent-green)] font-bold">*</span>
             </label>
           </div>
 
@@ -364,9 +346,9 @@ export function NagpurRetailDemoForm() {
               type="checkbox"
               checked={formData.marketingConsent}
               onChange={(e) => setFormData({ ...formData, marketingConsent: e.target.checked })}
-              className="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+              className="mt-1 h-4 w-4 rounded border-[var(--track-beige)] text-[var(--accent-green)] focus:ring-[var(--ink)] cursor-pointer"
             />
-            <label htmlFor="marketingConsent" className="text-xs text-slate-600 leading-snug cursor-pointer select-none">
+            <label htmlFor="marketingConsent" className="text-xs text-[var(--text-muted)] leading-snug cursor-pointer select-none">
               (Optional) Send me product updates, retail tips, and offers via WhatsApp, SMS, or email.
             </label>
           </div>
@@ -384,24 +366,24 @@ export function NagpurRetailDemoForm() {
           >
             {loading ? "Scheduling Demo..." : "Confirm & Book Free In-Shop Demo"}
           </Button>
-          <p className="text-[11px] text-center text-slate-500 mt-2 font-mono">
-            3-Day Free Trial • Free Personal Setup Help in Nagpur • Zero Commitment
+          <p className="text-[11px] text-center text-[var(--text-muted)] mt-2 font-mono">
+            3-Day Free Trial • Personal Onboarding Support • Zero Commitment
           </p>
         </div>
       </form>
 
       {/* WhatsApp Click-to-Chat Fallback */}
-      <div className="pt-4 border-t border-slate-100 text-center space-y-3">
-        <span className="text-xs text-slate-500 font-mono">Prefer instant chat?</span>
+      <div className="pt-4 border-t border-[var(--track-beige)] text-center space-y-3">
+        <span className="text-xs text-[var(--text-muted)] font-mono">Prefer instant chat?</span>
         <div>
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent("whatsapp_click", { location: "demo_form_fallback" })}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold hover:bg-emerald-100 transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--accent-lavender)] text-[var(--accent-green)] border border-[var(--track-beige)] text-xs font-bold hover:bg-[var(--accent-lavender)] transition-colors"
           >
-            <MessageCircle className="w-4 h-4 text-emerald-600" />
+            <MessageCircle className="w-4 h-4 text-[var(--accent-green)]" />
             <span>Chat Directly on WhatsApp: &ldquo;Hi, I want a demo...&rdquo;</span>
           </a>
         </div>

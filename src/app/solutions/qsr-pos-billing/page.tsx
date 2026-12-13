@@ -61,7 +61,7 @@ export default function QsrPosBillingPage() {
   };
 
   return (
-    <div className="w-full bg-[#F8F3EB] text-[#020C2B] min-h-screen pt-28 pb-20 relative overflow-hidden font-sans">
+    <div className="w-full bg-[var(--bg-cream)] text-[var(--ink)] min-h-screen pt-28 pb-20 relative overflow-hidden font-sans">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -69,11 +69,11 @@ export default function QsrPosBillingPage() {
 
       <section className="relative pt-8 pb-16 md:pt-16 md:pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 text-center">
-          <h1 className="text-4xl sm:text-6xl font-black text-[#020C2B] tracking-tight leading-tight max-w-4xl mx-auto">
-            <span className="text-[#E58145]">QSR &amp; Fast Food</span> Billing Software
+          <h1 className="text-4xl sm:text-6xl font-medium text-[var(--ink)] tracking-tight leading-tight max-w-4xl mx-auto">
+            <span className="text-[var(--accent-green)]">QSR &amp; Fast Food</span> Billing Software
           </h1>
 
-          <p className="text-base sm:text-xl text-[#525866] max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-xl text-[var(--text-muted)] max-w-2xl mx-auto leading-relaxed">
             Eliminate counter rush lines with 2-click order entry, instant UPI QR code display, and high-speed thermal receipt printing.
           </p>
 
@@ -89,35 +89,35 @@ export default function QsrPosBillingPage() {
       </section>
 
       {/* Feature Highlights Grid */}
-      <section className="py-16 bg-white border-y border-[#020C2B]/10">
+      <section className="py-16 bg-[var(--toggle-active)] border-y border-[var(--ink)]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="p-6 rounded-3xl bg-[#F8F3EB] border border-[#020C2B]/10 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-[#E58145] text-white flex items-center justify-center font-bold">
+            <div className="p-6 rounded-3xl bg-[var(--bg-cream)] border border-[var(--ink)]/10 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-[var(--accent-green)] text-[var(--toggle-active)] flex items-center justify-center font-bold">
                 <ShoppingBag className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-bold text-[#020C2B]">2-Click Checkout</h3>
-              <p className="text-xs sm:text-sm text-[#525866]">
+              <h3 className="text-lg font-bold text-[var(--ink)]">2-Click Checkout</h3>
+              <p className="text-xs sm:text-sm text-[var(--text-muted)]">
                 Designed for high-speed touchscreens and barcode scanners to keep counter queues moving fast.
               </p>
             </div>
 
-            <div className="p-6 rounded-3xl bg-[#F8F3EB] border border-[#020C2B]/10 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-[#020C2B] text-white flex items-center justify-center font-bold">
-                <QrCode className="w-5 h-5 text-[#E58145]" />
+            <div className="p-6 rounded-3xl bg-[var(--bg-cream)] border border-[var(--ink)]/10 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-[var(--accent-green)] text-[var(--toggle-active)] flex items-center justify-center font-bold">
+                <QrCode className="w-5 h-5 text-[var(--accent-green)]" />
               </div>
-              <h3 className="text-lg font-bold text-[#020C2B]">Instant Dynamic UPI QR</h3>
-              <p className="text-xs sm:text-sm text-[#525866]">
+              <h3 className="text-lg font-bold text-[var(--ink)]">Instant Dynamic UPI QR</h3>
+              <p className="text-xs sm:text-sm text-[var(--text-muted)]">
                 Displays exact bill amount QR code on customer screen for instant scan-and-pay settlement.
               </p>
             </div>
 
-            <div className="p-6 rounded-3xl bg-[#F8F3EB] border border-[#020C2B]/10 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-[#E58145] text-white flex items-center justify-center font-bold">
+            <div className="p-6 rounded-3xl bg-[var(--bg-cream)] border border-[var(--ink)]/10 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-[var(--accent-green)] text-[var(--toggle-active)] flex items-center justify-center font-bold">
                 <Printer className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-bold text-[#020C2B]">Auto Token &amp; Receipt</h3>
-              <p className="text-xs sm:text-sm text-[#525866]">
+              <h3 className="text-lg font-bold text-[var(--ink)]">Auto Token &amp; Receipt</h3>
+              <p className="text-xs sm:text-sm text-[var(--text-muted)]">
                 Prints customer receipt and token number simultaneously on thermal receipt printers.
               </p>
             </div>

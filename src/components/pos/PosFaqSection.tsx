@@ -29,33 +29,33 @@ export function PosFaqSection() {
   const allFaqs = [...posFaqs, ...ADDITIONAL_FAQS];
 
   return (
-    <section className="py-24 bg-[#F8F3EB] border-t border-[#020C2B]/10 relative">
+    <section className="py-24 bg-[var(--bg-cream)] border-t border-[var(--ink)]/10 relative">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
         
         <div className="text-center space-y-3">
-          <h2 className="text-3xl sm:text-4xl font-black text-[#020C2B] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-medium text-[var(--ink)] tracking-tight">
             WebRajya POS Frequently Asked Questions
           </h2>
-          <p className="text-slate-600 text-sm sm:text-base">
+          <p className="text-[var(--text-muted)] text-sm sm:text-base">
             Everything you need to know about restaurant and QSR billing workflows.
           </p>
         </div>
 
-        <div className="bg-white rounded-3xl border border-[#020C2B]/10 p-6 sm:p-8 shadow-xs">
+        <div className="bg-[var(--toggle-active)] rounded-3xl border border-[var(--ink)]/10 p-6 sm:p-8 shadow-xs">
           <Accordion className="space-y-4">
             {allFaqs.map((faq, index) => (
               <AccordionItem
                 key={faq.question}
                 value={`pos-faq-${index}`}
-                className="rounded-2xl border border-[#020C2B]/10 p-2 sm:p-3 overflow-hidden"
+                className="rounded-2xl border border-[var(--ink)]/10 p-2 sm:p-3 overflow-hidden"
               >
-                <AccordionTrigger className="font-bold text-sm sm:text-base text-[#020C2B] px-3 hover:no-underline cursor-pointer">
+                <AccordionTrigger className="font-bold text-sm sm:text-base text-[var(--ink)] px-3 hover:no-underline cursor-pointer">
                   <span className="flex items-center gap-3 text-left">
-                    <HelpCircle className="w-5 h-5 text-[#D97706] shrink-0" />
+                    <HelpCircle className="w-5 h-5 text-[var(--accent-green)] shrink-0" />
                     <span>{faq.question}</span>
                   </span>
                 </AccordionTrigger>
-                <AccordionContent className="px-3 pt-2 text-[#020C2B]/80 text-xs sm:text-sm leading-relaxed pl-11">
+                <AccordionContent className="px-3 pt-2 text-[var(--ink)]/80 text-xs sm:text-sm leading-relaxed pl-11">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>

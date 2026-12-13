@@ -16,7 +16,7 @@ export default function SubscriptionTermsPage() {
     >
       <section className="space-y-6">
         <div>
-          <h2 className="!mt-0 !pt-0 !border-0 text-lg font-bold text-slate-900 mb-2">
+          <h2 className="!mt-0 !pt-0 !border-0 text-lg font-bold text-[var(--ink)] mb-2">
             1. Plans
           </h2>
           <p>
@@ -25,7 +25,7 @@ export default function SubscriptionTermsPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">
+          <h2 className="text-lg font-bold text-[var(--ink)] mb-2">
             2. Renewal
           </h2>
           <ul className="list-disc pl-5 space-y-1.5">
@@ -42,7 +42,7 @@ export default function SubscriptionTermsPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">
+          <h2 className="text-lg font-bold text-[var(--ink)] mb-2">
             3. Reminders
           </h2>
           <p>
@@ -51,7 +51,7 @@ export default function SubscriptionTermsPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">
+          <h2 className="text-lg font-bold text-[var(--ink)] mb-2">
             4. Cancelling
           </h2>
           <p>
@@ -60,7 +60,7 @@ export default function SubscriptionTermsPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">
+          <h2 className="text-lg font-bold text-[var(--ink)] mb-2">
             5. Failed or missed payment
           </h2>
           <p>
@@ -69,7 +69,7 @@ export default function SubscriptionTermsPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">
+          <h2 className="text-lg font-bold text-[var(--ink)] mb-2">
             6. Expiry and grace period
           </h2>
           <ul className="list-disc pl-5 space-y-1.5">
@@ -89,7 +89,7 @@ export default function SubscriptionTermsPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">
+          <h2 className="text-lg font-bold text-[var(--ink)] mb-2">
             7. Price changes
           </h2>
           <p>
@@ -98,7 +98,7 @@ export default function SubscriptionTermsPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">
+          <h2 className="text-lg font-bold text-[var(--ink)] mb-2">
             8. GST
           </h2>
           <p>
@@ -107,7 +107,7 @@ export default function SubscriptionTermsPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">
+          <h2 className="text-lg font-bold text-[var(--ink)] mb-2">
             9. Receipts
           </h2>
           <p>

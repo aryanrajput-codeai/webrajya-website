@@ -10,15 +10,15 @@ export default function NotFound() {
   )}`;
 
   return (
-    <div className="w-full bg-[#F8F3EB] text-[#020C2B] min-h-screen pt-36 pb-24 px-4 sm:px-6 lg:px-8 flex items-center justify-center font-sans">
-      <div className="max-w-md w-full bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-xl text-center space-y-6">
-        <span className="text-4xl sm:text-5xl font-black font-mono text-[#E58145] block">
+    <div className="w-full bg-[var(--bg-cream)] text-[var(--ink)] min-h-screen pt-36 pb-24 px-4 sm:px-6 lg:px-8 flex items-center justify-center font-sans">
+      <div className="max-w-md w-full bg-[var(--toggle-active)] rounded-3xl border border-[var(--track-beige)] p-8 sm:p-10 shadow-xl text-center space-y-6">
+        <span className="text-4xl sm:text-5xl font-medium font-mono text-[var(--accent-green)] block">
           404
         </span>
 
         <div className="space-y-2">
-          <h1 className="text-2xl font-black text-[#020C2B]">Page Not Found</h1>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <h1 className="text-2xl font-medium text-[var(--ink)]">Page Not Found</h1>
+          <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
             The link you followed may be broken or the page may have been moved. Let&apos;s get you
             back to the right place.
           </p>
@@ -34,12 +34,12 @@ export default function NotFound() {
           </Button>
         </div>
 
-        <div className="pt-4 border-t border-slate-100">
+        <div className="pt-4 border-t border-[var(--track-beige)]">
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs text-emerald-700 hover:underline flex items-center justify-center gap-1.5 font-semibold"
+            className="text-xs text-[var(--accent-green)] hover:underline flex items-center justify-center gap-1.5 font-semibold"
           >
             <MessageCircle className="w-3.5 h-3.5" />
             <span>Need help? Message our Nagpur desk</span>

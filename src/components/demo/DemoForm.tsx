@@ -127,10 +127,10 @@ export function DemoForm({ initialProduct, initialPlan }: DemoFormProps) {
   ];
 
   return (
-    <div className="p-6 sm:p-10 rounded-3xl bg-white border border-[#020C2B]/10 shadow-xl space-y-8 font-sans relative">
+    <div className="p-6 sm:p-10 rounded-3xl bg-[var(--toggle-active)] border border-[var(--ink)]/10 shadow-xl space-y-8 font-sans relative">
       
       {/* Step Progress Bar */}
-      <div className="space-y-3 pb-4 border-b border-[#020C2B]/10">
+      <div className="space-y-3 pb-4 border-b border-[var(--ink)]/10">
         <div className="flex items-center justify-between text-xs font-mono">
           {stepsHeader.map(s => {
             const isActive = currentStep === s.num;
@@ -138,19 +138,19 @@ export function DemoForm({ initialProduct, initialPlan }: DemoFormProps) {
             return (
               <div key={s.num} className="flex items-center gap-1.5">
                 <span
-                  className={`w-6 h-6 rounded-full text-[11px] flex items-center justify-center font-bold transition-all ${
+                  className={`w-6 h-6 rounded-full text-[11px] flex items-center justify-center font-bold transition-colors ${
                     isActive
-                      ? "bg-[#E58145] text-white shadow-sm"
+                      ? "bg-[var(--accent-green)] text-[var(--toggle-active)] shadow-sm"
                       : isCompleted
-                      ? "bg-[#020C2B] text-white"
-                      : "bg-[#020C2B]/10 text-[#525866]"
+                      ? "bg-[var(--accent-green)] text-[var(--toggle-active)]"
+                      : "bg-[var(--accent-green)]/10 text-[var(--text-muted)]"
                   }`}
                 >
                   {s.num}
                 </span>
                 <span
                   className={`hidden sm:inline font-semibold ${
-                    isActive ? "text-[#020C2B]" : "text-[#525866]"
+                    isActive ? "text-[var(--ink)]" : "text-[var(--text-muted)]"
                   }`}
                 >
                   {s.label}
@@ -161,9 +161,9 @@ export function DemoForm({ initialProduct, initialPlan }: DemoFormProps) {
         </div>
 
         {/* Visual Progress Bar */}
-        <div className="w-full h-1.5 bg-[#F8F3EB] rounded-full overflow-hidden">
+        <div className="w-full h-1.5 bg-[var(--bg-cream)] rounded-full overflow-hidden">
           <div
-            className="h-full bg-[#E58145] transition-all duration-300 rounded-full"
+            className="h-full bg-[var(--accent-green)] transition-colors duration-300 rounded-full"
             style={{ width: `${(currentStep / 4) * 100}%` }}
           />
         </div>
@@ -213,9 +213,9 @@ export function DemoForm({ initialProduct, initialPlan }: DemoFormProps) {
         )}
 
         {/* Privacy Notice */}
-        <div className="pt-2 text-[11px] text-[#525866] font-mono leading-relaxed border-t border-[#020C2B]/10">
+        <div className="pt-2 text-[11px] text-[var(--text-muted)] font-mono leading-relaxed border-t border-[var(--ink)]/10">
           By continuing to WhatsApp, you agree that WebRajya may use the information you provide to respond to your demo request. View our{" "}
-          <Link href="/privacy-policy" className="text-[#020C2B] underline font-semibold hover:text-[#E58145]">
+          <Link href="/privacy-policy" className="text-[var(--ink)] underline font-semibold hover:text-[var(--accent-green)]">
             Privacy Policy
           </Link>.
         </div>
@@ -226,7 +226,7 @@ export function DemoForm({ initialProduct, initialPlan }: DemoFormProps) {
             <button
               type="button"
               onClick={handlePrevStep}
-              className="px-5 py-3 rounded-2xl bg-[#F8F3EB] border border-[#020C2B]/10 text-[#020C2B] text-xs font-mono font-bold hover:bg-white transition-all flex items-center justify-center gap-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#E58145]"
+              className="px-5 py-3 rounded-2xl bg-[var(--bg-cream)] border border-[var(--ink)]/10 text-[var(--ink)] text-xs font-mono font-bold hover:bg-[var(--toggle-active)] transition-colors flex items-center justify-center gap-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--accent-green)]"
             >
               <ArrowLeft className="w-4 h-4" /> Back
             </button>
@@ -238,7 +238,7 @@ export function DemoForm({ initialProduct, initialPlan }: DemoFormProps) {
             <button
               type="button"
               onClick={handleNextStep}
-              className="px-6 py-3 rounded-2xl bg-[#020C2B] hover:bg-[#E58145] text-white text-xs font-mono font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-md focus:outline-none focus:ring-2 focus:ring-[#E58145]"
+              className="px-6 py-3 rounded-2xl bg-[var(--accent-green)] hover:bg-[var(--accent-green)] text-[var(--toggle-active)] text-xs font-mono font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-md focus:outline-none focus:ring-2 focus:ring-[var(--accent-green)]"
             >
               <span>Continue</span>
               <ArrowRight className="w-4 h-4" />
@@ -247,12 +247,12 @@ export function DemoForm({ initialProduct, initialPlan }: DemoFormProps) {
             <div className="space-y-2 text-right">
               <button
                 type="submit"
-                className="w-full sm:w-auto px-7 py-3.5 rounded-2xl font-mono font-bold text-xs bg-[#E58145] hover:bg-[#020C2B] text-white flex items-center justify-center gap-2 shadow-lg transition-all focus:outline-none focus:ring-2 focus:ring-[#E58145] cursor-pointer"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-2xl font-mono font-bold text-xs bg-[var(--accent-green)] hover:bg-[var(--accent-green)] text-[var(--toggle-active)] flex items-center justify-center gap-2 shadow-lg transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--accent-green)] cursor-pointer"
               >
                 <MessageSquare className="w-4 h-4" />
                 <span>Continue on WhatsApp</span>
               </button>
-              <p className="text-[11px] text-[#525866] font-mono text-center sm:text-right">
+              <p className="text-[11px] text-[var(--text-muted)] font-mono text-center sm:text-right">
                 Your request will open in WhatsApp with the details filled in. Review the message and tap Send.
               </p>
             </div>

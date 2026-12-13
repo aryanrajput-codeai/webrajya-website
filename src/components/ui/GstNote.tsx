@@ -19,7 +19,7 @@ export function GstNote({ className = "" }: GstNoteProps) {
   }
 
   return (
-    <p className={`text-xs text-slate-500 font-mono tracking-tight ${className}`}>
+    <p className={`text-xs text-[var(--text-muted)] font-mono tracking-tight ${className}`}>
       {LAUNCH_CONFIG.GST_NOTE}
     </p>
   );

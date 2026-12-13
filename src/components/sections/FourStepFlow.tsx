@@ -36,14 +36,14 @@ export function FourStepFlow() {
   ];
 
   return (
-    <section className="py-24 bg-[#F8F3EB] px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+    <section className="py-24 bg-[var(--bg-cream)] px-4 sm:px-6 lg:px-8 relative overflow-hidden">
       <div className="max-w-6xl mx-auto space-y-16">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <h2 className="text-3xl sm:text-5xl font-black text-[#020C2B] tracking-tight">
+          <h2 className="text-3xl sm:text-5xl font-medium text-[var(--ink)] tracking-tight">
             From Demo to Live Billing in 4 Simple Steps
           </h2>
-          <p className="text-slate-700 text-base sm:text-lg">
+          <p className="text-[var(--text-muted)] text-base sm:text-lg">
             No technical hurdles. Our local Nagpur onboarding team ensures a completely smooth transition.
           </p>
         </div>
@@ -55,27 +55,27 @@ export function FourStepFlow() {
             return (
               <div
                 key={item.step}
-                className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm relative flex flex-col justify-between space-y-6"
+                className="bg-[var(--toggle-active)] rounded-3xl p-6 sm:p-8 border border-[var(--track-beige)]/90 shadow-sm relative flex flex-col justify-between space-y-6"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#2563EB] flex items-center justify-center border border-blue-100">
+                    <div className="w-12 h-12 rounded-2xl bg-[var(--accent-lavender)] text-[var(--accent-green)] flex items-center justify-center border border-[var(--track-beige)]">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <span className="text-2xl font-black font-mono text-slate-300">
+                    <span className="text-2xl font-medium font-mono text-[var(--toggle-active)]">
                       {item.step}
                     </span>
                   </div>
 
                   <div className="space-y-2">
-                    <h3 className="text-lg font-bold text-[#020C2B]">{item.title}</h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                    <h3 className="text-lg font-bold text-[var(--ink)]">{item.title}</h3>
+                    <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed font-normal">
                       {item.description}
                     </p>
                   </div>
                 </div>
 
-                <div className="pt-2 text-xs font-mono font-medium text-slate-500">
+                <div className="pt-2 text-xs font-mono font-medium text-[var(--text-muted)]">
                   {index === 0 && "Step 1 of 4 • Online or In-Shop"}
                   {index === 1 && "Step 2 of 4 • Zero Risk"}
                   {index === 2 && "Step 3 of 4 • Local Nagpur Support"}
@@ -91,7 +91,7 @@ export function FourStepFlow() {
           <Button href="/demo" variant="cta" size="xl">
             Book Your Free Demo Today &rarr;
           </Button>
-          <p className="text-xs text-slate-500 font-mono mt-3">
+          <p className="text-xs text-[var(--text-muted)] font-mono mt-3">
             3-day free trial after live demo • Free personal setup help in Nagpur
           </p>
         </div>

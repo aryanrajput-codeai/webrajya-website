@@ -20,31 +20,31 @@ export function DemoBusinessStep({
   onChangeName
 }: DemoBusinessStepProps) {
   const options: { label: BusinessTypeOption; icon: React.ReactNode }[] = [
-    { label: "Restaurant / Café", icon: <Utensils className="w-4 h-4 text-[#E58145]" /> },
-    { label: "Retail / Local Business", icon: <Store className="w-4 h-4 text-[#E58145]" /> },
-    { label: "Agency / Service Business", icon: <Briefcase className="w-4 h-4 text-[#E58145]" /> },
-    { label: "Distributor / B2B Business", icon: <Truck className="w-4 h-4 text-[#E58145]" /> },
-    { label: "Freelancer / Professional", icon: <UserCheck className="w-4 h-4 text-[#E58145]" /> },
-    { label: "Other", icon: <HelpCircle className="w-4 h-4 text-[#020C2B]" /> }
+    { label: "Restaurant / Café", icon: <Utensils className="w-4 h-4 text-[var(--accent-green)]" /> },
+    { label: "Retail / Local Business", icon: <Store className="w-4 h-4 text-[var(--accent-green)]" /> },
+    { label: "Agency / Service Business", icon: <Briefcase className="w-4 h-4 text-[var(--accent-green)]" /> },
+    { label: "Distributor / B2B Business", icon: <Truck className="w-4 h-4 text-[var(--accent-green)]" /> },
+    { label: "Freelancer / Professional", icon: <UserCheck className="w-4 h-4 text-[var(--accent-green)]" /> },
+    { label: "Other", icon: <HelpCircle className="w-4 h-4 text-[var(--ink)]" /> }
   ];
 
   return (
     <div className="space-y-6 font-sans">
       <div className="space-y-1">
-        <span className="text-xs font-mono uppercase text-[#E58145] tracking-wider font-bold block">
+        <span className="text-xs font-mono text-[var(--accent-green)] font-bold block">
           STEP 01 OF 04
         </span>
-        <h2 className="text-2xl font-extrabold text-[#020C2B]">
+        <h2 className="text-2xl font-medium text-[var(--ink)]">
           Tell Us About Your Business
         </h2>
-        <p className="text-xs text-[#525866]">
+        <p className="text-xs text-[var(--text-muted)]">
           Select your operational business type so we can customize your demo walkthrough.
         </p>
       </div>
 
       {/* Business Type Selector Grid */}
       <div className="space-y-2">
-        <Label className="text-xs font-mono text-[#020C2B] font-bold block">
+        <Label className="text-xs font-mono text-[var(--ink)] font-bold block">
           Select Business Type *
         </Label>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -55,23 +55,23 @@ export function DemoBusinessStep({
                 key={opt.label}
                 type="button"
                 onClick={() => onSelectType(opt.label)}
-                className={`p-3.5 rounded-2xl border text-xs font-mono font-bold flex items-center justify-between transition-all cursor-pointer text-left focus:outline-none focus:ring-2 focus:ring-[#E58145] ${
+                className={`p-3.5 rounded-2xl border text-xs font-mono font-bold flex items-center justify-between transition-colors cursor-pointer text-left focus:outline-none focus:ring-2 focus:ring-[var(--accent-green)] ${
                   isSelected
-                    ? "bg-[#020C2B] text-white border-[#E58145] shadow-md"
-                    : "bg-[#F8F3EB] border-[#020C2B]/10 text-[#020C2B] hover:border-[#E58145]/40 hover:bg-white"
+                    ? "bg-[var(--accent-green)] text-[var(--toggle-active)] border-[var(--accent-green)] shadow-md"
+                    : "bg-[var(--bg-cream)] border-[var(--ink)]/10 text-[var(--ink)] hover:border-[var(--accent-green)]/40 hover:bg-[var(--toggle-active)]"
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="p-1.5 rounded-lg bg-white/10 shrink-0">{opt.icon}</span>
+                  <span className="p-1.5 rounded-lg bg-[var(--toggle-active)]/10 shrink-0">{opt.icon}</span>
                   <span>{opt.label}</span>
                 </div>
-                {isSelected && <CheckCircle2 className="w-4 h-4 text-[#E58145] shrink-0" />}
+                {isSelected && <CheckCircle2 className="w-4 h-4 text-[var(--accent-green)] shrink-0" />}
               </button>
             );
           })}
         </div>
         {errors.businessType && (
-          <p id="businessType-error" className="text-xs font-mono text-rose-600 pt-1">
+          <p id="businessType-error" className="text-xs font-mono text-[var(--accent-green)] pt-1">
             {errors.businessType}
           </p>
         )}
@@ -79,7 +79,7 @@ export function DemoBusinessStep({
 
       {/* Business Name Input */}
       <div className="space-y-2">
-        <Label htmlFor="businessName-input" className="text-xs font-mono text-[#020C2B] font-bold block">
+        <Label htmlFor="businessName-input" className="text-xs font-mono text-[var(--ink)] font-bold block">
           Business / Venue Name *
         </Label>
         <Input
@@ -90,12 +90,12 @@ export function DemoBusinessStep({
           placeholder="e.g. Royal Feast Cafe or Acme Digital"
           aria-invalid={!!errors.businessName}
           aria-describedby={errors.businessName ? "businessName-error" : undefined}
-          className={`h-11 rounded-xl bg-[#F8F3EB] border ${
-            errors.businessName ? "border-rose-500 bg-rose-50/50" : "border-[#020C2B]/15"
+          className={`h-11 rounded-xl bg-[var(--bg-cream)] border ${
+            errors.businessName ? "border-[var(--ink)] bg-[var(--accent-lavender)]/60" : "border-[var(--ink)]/15"
           }`}
         />
         {errors.businessName && (
-          <p id="businessName-error" className="text-xs font-mono text-rose-600">
+          <p id="businessName-error" className="text-xs font-mono text-[var(--accent-green)]">
             {errors.businessName}
           </p>
         )}

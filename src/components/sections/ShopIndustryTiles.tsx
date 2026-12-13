@@ -65,14 +65,14 @@ export function ShopIndustryTiles() {
   ];
 
   return (
-    <section className="py-24 bg-[#F8F3EB] px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+    <section className="py-24 bg-[var(--bg-cream)] px-4 sm:px-6 lg:px-8 relative overflow-hidden">
       <div className="max-w-6xl mx-auto space-y-14">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <h2 className="text-3xl sm:text-5xl font-black text-[#020C2B] tracking-tight">
+          <h2 className="text-3xl sm:text-5xl font-medium text-[var(--ink)] tracking-tight">
             Built for Your Shop in Nagpur
           </h2>
-          <p className="text-slate-700 text-base sm:text-lg leading-relaxed">
+          <p className="text-[var(--text-muted)] text-base sm:text-lg leading-relaxed">
             Every retail business is different. WebRajya Invoice provides verified workflows tailored
             to your specific daily counter and inventory demands.
           </p>
@@ -86,31 +86,31 @@ export function ShopIndustryTiles() {
               <Link
                 key={tile.href}
                 href={tile.href}
-                className="group relative bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-[#2563EB]/40 transition-all flex flex-col justify-between"
+                className="group relative bg-[var(--toggle-active)] rounded-3xl p-6 sm:p-8 border border-[var(--track-beige)]/90 shadow-sm hover:shadow-xl hover:border-[var(--accent-green)]/40 transition-colors flex flex-col justify-between"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#2563EB] group-hover:bg-[#020C2B] group-hover:text-white transition-colors flex items-center justify-center border border-blue-100">
+                    <div className="w-12 h-12 rounded-2xl bg-[var(--accent-lavender)] text-[var(--accent-green)] group-hover:bg-[var(--accent-green)] group-hover:text-[var(--toggle-active)] transition-colors flex items-center justify-center border border-[var(--track-beige)]">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <span className="text-[11px] font-mono uppercase font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
+                    <span className="text-[11px] font-mono font-bold text-[var(--text-muted)] bg-[var(--bg-cream)] px-2.5 py-1 rounded-full">
                       {tile.badge}
                     </span>
                   </div>
 
                   <div className="space-y-2">
-                    <h3 className="text-xl font-bold text-[#020C2B] group-hover:text-[#2563EB] transition-colors">
+                    <h3 className="text-xl font-bold text-[var(--ink)] group-hover:text-[var(--accent-green)] transition-colors">
                       {tile.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                    <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed font-normal">
                       {tile.tagline}
                     </p>
                   </div>
                 </div>
 
-                <div className="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#020C2B] group-hover:text-[#2563EB]">
-                  <span className="flex items-center gap-1.5 text-slate-700 font-mono text-[11px]">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                <div className="pt-6 mt-6 border-t border-[var(--track-beige)] flex items-center justify-between text-xs font-semibold text-[var(--ink)] group-hover:text-[var(--accent-green)]">
+                  <span className="flex items-center gap-1.5 text-[var(--text-muted)] font-mono text-[11px]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[var(--accent-green)]" />
                     {tile.keyFeature}
                   </span>
                   <span className="flex items-center gap-1 font-bold group-hover:translate-x-1 transition-transform">

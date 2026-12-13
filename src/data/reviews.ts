@@ -31,7 +31,7 @@ export const INITIAL_REVIEWS: ReviewItem[] = [
     date: "14 October 2026",
     verified: true,
     helpfulCount: 28,
-    avatarColor: "from-blue-600 to-indigo-700",
+    avatarColor: "from-[var(--accent-green)] to-[var(--accent-green)]",
   },
   {
     id: "rev-2",
@@ -48,7 +48,7 @@ export const INITIAL_REVIEWS: ReviewItem[] = [
     date: "28 September 2026",
     verified: true,
     helpfulCount: 19,
-    avatarColor: "from-amber-600 to-orange-700",
+    avatarColor: "from-[var(--accent-green)] to-[var(--accent-green)]",
   },
   {
     id: "rev-3",
@@ -65,7 +65,7 @@ export const INITIAL_REVIEWS: ReviewItem[] = [
     date: "12 September 2026",
     verified: true,
     helpfulCount: 14,
-    avatarColor: "from-emerald-600 to-teal-700",
+    avatarColor: "from-[var(--accent-green)] to-[var(--accent-green)]",
   },
   {
     id: "rev-4",
@@ -82,7 +82,7 @@ export const INITIAL_REVIEWS: ReviewItem[] = [
     date: "24 August 2026",
     verified: true,
     helpfulCount: 32,
-    avatarColor: "from-purple-600 to-pink-700",
+    avatarColor: "from-[var(--accent-green)] to-[var(--ink)]",
   },
   {
     id: "rev-5",
@@ -99,7 +99,7 @@ export const INITIAL_REVIEWS: ReviewItem[] = [
     date: "10 August 2026",
     verified: true,
     helpfulCount: 22,
-    avatarColor: "from-rose-600 to-red-700",
+    avatarColor: "from-[var(--accent-green)] to-[var(--accent-green)]",
   },
   {
     id: "rev-6",
@@ -116,6 +116,6 @@ export const INITIAL_REVIEWS: ReviewItem[] = [
     date: "22 July 2026",
     verified: true,
     helpfulCount: 17,
-    avatarColor: "from-cyan-600 to-blue-700",
+    avatarColor: "from-[var(--accent-green)] to-[var(--accent-green)]",
   },
 ];

@@ -74,37 +74,37 @@ export function PosDashboardMockup() {
   };
 
   return (
-    <div className="w-full rounded-3xl overflow-hidden border border-[#020C2B]/15 bg-[#FAF5EF] text-[#020C2B] shadow-2xl font-sans text-xs sm:text-sm">
+    <div className="w-full rounded-3xl overflow-hidden border border-[var(--ink)]/15 bg-[var(--bg-cream)] text-[var(--ink)] shadow-2xl font-sans text-xs sm:text-sm">
       {/* Top Header Bar */}
-      <div className="bg-[#F2ECE1] border-b border-[#020C2B]/10 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
+      <div className="bg-[var(--bg-cream)] border-b border-[var(--ink)]/10 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-3">
           <motion.div 
             whileHover={{ scale: 1.08, rotate: 5 }}
-            className="w-8 h-8 rounded-xl bg-[#E58145] text-white flex items-center justify-center font-bold shadow-sm"
+            className="w-8 h-8 rounded-xl bg-[var(--accent-green)] text-[var(--toggle-active)] flex items-center justify-center font-bold shadow-sm"
           >
             <Utensils className="w-4.5 h-4.5" />
           </motion.div>
           <div>
-            <span className="font-bold text-[#020C2B] text-xs sm:text-sm block">WebRajya POS Terminal</span>
-            <span className="text-[10px] text-[#E58145] font-mono font-semibold">Register #01 • Main Dining Hall</span>
+            <span className="font-bold text-[var(--ink)] text-xs sm:text-sm block">WebRajya POS Terminal</span>
+            <span className="text-[10px] text-[var(--accent-green)] font-mono font-semibold">Register #01 • Main Dining Hall</span>
           </div>
         </div>
 
         <div className="flex items-center gap-2 text-[11px]">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-800 border border-emerald-500/30 font-mono font-bold">
-            <Wifi className="w-3 h-3 text-emerald-600 animate-pulse" /> Offline-Ready
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--accent-green)]/15 text-[var(--accent-green)] border border-[var(--ink)]/30 font-mono font-bold">
+            <Wifi className="w-3 h-3 text-[var(--accent-green)]" /> Offline-Ready
           </span>
-          <span className="hidden sm:inline-block px-3 py-1 rounded-full bg-white text-[#020C2B] border border-[#020C2B]/10 font-mono font-semibold shadow-xs">
+          <span className="hidden sm:inline-block px-3 py-1 rounded-full bg-[var(--toggle-active)] text-[var(--ink)] border border-[var(--ink)]/10 font-mono font-semibold shadow-xs">
             Table: {tableNumber}
           </span>
         </div>
       </div>
 
       {/* Main Terminal View */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 divide-y lg:divide-y-0 lg:divide-x divide-[#020C2B]/10">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 divide-y lg:divide-y-0 lg:divide-x divide-[var(--ink)]/10">
         
         {/* Left / Center - Menu & Categories */}
-        <div className="lg:col-span-7 xl:col-span-8 p-4 sm:p-5 flex flex-col justify-between bg-[#F8F3EB]">
+        <div className="lg:col-span-7 xl:col-span-8 p-4 sm:p-5 flex flex-col justify-between bg-[var(--bg-cream)]">
           <div>
             {/* Category Pills with Sliding Layout Indicator */}
             <div className="flex items-center gap-1.5 overflow-x-auto pb-3 mb-3 no-scrollbar relative">
@@ -115,18 +115,18 @@ export function PosDashboardMockup() {
                     key={cat}
                     onClick={() => setActiveCategory(cat)}
                     className={`relative px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer z-10 ${
-                      isSelected ? "text-white" : "text-[#020C2B] hover:text-[#E58145]"
+                      isSelected ? "text-[var(--toggle-active)]" : "text-[var(--ink)] hover:text-[var(--accent-green)]"
                     }`}
                   >
                     {isSelected && (
                       <motion.div
                         layoutId="posCategoryPill"
-                        className="absolute inset-0 bg-[#E58145] rounded-xl shadow-sm -z-10"
+                        className="absolute inset-0 bg-[var(--accent-green)] rounded-xl shadow-sm -z-10"
                         transition={{ type: "spring", stiffness: 450, damping: 30 }}
                       />
                     )}
                     {!isSelected && (
-                      <span className="absolute inset-0 bg-white border border-[#020C2B]/10 rounded-xl -z-20" />
+                      <span className="absolute inset-0 bg-[var(--toggle-active)] border border-[var(--ink)]/10 rounded-xl -z-20" />
                     )}
                     {cat}
                   </button>
@@ -142,24 +142,24 @@ export function PosDashboardMockup() {
                   whileHover={{ y: -3, scale: 1.02 }}
                   whileTap={{ scale: 0.96 }}
                   onClick={() => addItemToCart(item)}
-                  className={`group relative p-3.5 rounded-2xl bg-white border transition-all cursor-pointer flex flex-col justify-between shadow-xs hover:shadow-md ${
-                    lastAddedId === item.id ? "border-[#E58145] ring-2 ring-[#E58145]/30" : "border-[#020C2B]/10 hover:border-[#E58145]"
+                  className={`group relative p-3.5 rounded-2xl bg-[var(--toggle-active)] border transition-colors cursor-pointer flex flex-col justify-between shadow-xs hover:shadow-md ${
+                    lastAddedId === item.id ? "border-[var(--accent-green)] ring-2 ring-[var(--accent-green)]/30" : "border-[var(--ink)]/10 hover:border-[var(--accent-green)]"
                   }`}
                 >
                   {item.badge && (
-                    <span className="absolute top-2.5 right-2.5 text-[9px] px-2 py-0.5 rounded-full bg-[#E58145]/15 text-[#E58145] font-bold font-mono">
+                    <span className="absolute top-2.5 right-2.5 text-[9px] px-2 py-0.5 rounded-full bg-[var(--accent-green)]/15 text-[var(--accent-green)] font-bold font-mono">
                       {item.badge}
                     </span>
                   )}
                   <div>
-                    <span className="text-[10px] text-[#525866] block uppercase font-mono tracking-wider">{item.category}</span>
-                    <h4 className="font-bold text-[#020C2B] group-hover:text-[#E58145] transition-colors text-xs sm:text-sm mt-0.5">
+                    <span className="text-[10px] text-[var(--text-muted)] block font-mono">{item.category}</span>
+                    <h4 className="font-bold text-[var(--ink)] group-hover:text-[var(--accent-green)] transition-colors text-xs sm:text-sm mt-0.5">
                       {item.name}
                     </h4>
                   </div>
-                  <div className="mt-3 flex items-center justify-between pt-2 border-t border-[#020C2B]/10">
-                    <span className="font-extrabold text-[#020C2B] font-mono text-xs sm:text-sm">₹{item.price}</span>
-                    <span className="w-6 h-6 rounded-lg bg-[#E58145]/15 text-[#E58145] group-hover:bg-[#E58145] group-hover:text-white flex items-center justify-center transition-colors">
+                  <div className="mt-3 flex items-center justify-between pt-2 border-t border-[var(--ink)]/10">
+                    <span className="font-medium text-[var(--ink)] font-mono text-xs sm:text-sm">₹{item.price}</span>
+                    <span className="w-6 h-6 rounded-lg bg-[var(--accent-green)]/15 text-[var(--accent-green)] group-hover:bg-[var(--accent-green)] group-hover:text-[var(--toggle-active)] flex items-center justify-center transition-colors">
                       <Plus className="w-3.5 h-3.5" />
                     </span>
                   </div>
@@ -169,9 +169,9 @@ export function PosDashboardMockup() {
           </div>
 
           {/* Quick Table Switcher */}
-          <div className="mt-5 pt-3.5 border-t border-[#020C2B]/10 flex items-center justify-between text-xs flex-wrap gap-2">
-            <span className="text-[#525866] flex items-center gap-1.5 font-medium">
-              <Layers className="w-3.5 h-3.5 text-[#E58145]" /> Active Dining Tables:
+          <div className="mt-5 pt-3.5 border-t border-[var(--ink)]/10 flex items-center justify-between text-xs flex-wrap gap-2">
+            <span className="text-[var(--text-muted)] flex items-center gap-1.5 font-medium">
+              <Layers className="w-3.5 h-3.5 text-[var(--accent-green)]" /> Active Dining Tables:
             </span>
             <div className="flex gap-1.5 relative">
               {["T-01", "T-04", "T-08", "Takeaway"].map(tbl => {
@@ -181,18 +181,18 @@ export function PosDashboardMockup() {
                     key={tbl}
                     onClick={() => setTableNumber(tbl)}
                     className={`relative px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold transition-colors cursor-pointer z-10 ${
-                      isSelected ? "text-white" : "text-[#020C2B]"
+                      isSelected ? "text-[var(--toggle-active)]" : "text-[var(--ink)]"
                     }`}
                   >
                     {isSelected && (
                       <motion.div
                         layoutId="posTablePill"
-                        className="absolute inset-0 bg-[#020C2B] rounded-lg shadow-xs -z-10"
+                        className="absolute inset-0 bg-[var(--accent-green)] rounded-lg shadow-xs -z-10"
                         transition={{ type: "spring", stiffness: 450, damping: 30 }}
                       />
                     )}
                     {!isSelected && (
-                      <span className="absolute inset-0 bg-white border border-[#020C2B]/10 rounded-lg -z-20 hover:bg-[#020C2B]/5" />
+                      <span className="absolute inset-0 bg-[var(--toggle-active)] border border-[var(--ink)]/10 rounded-lg -z-20 hover:bg-[var(--accent-green)]/5" />
                     )}
                     {tbl}
                   </button>
@@ -203,14 +203,14 @@ export function PosDashboardMockup() {
         </div>
 
         {/* Right - Order Cart & Thermal KOT Preview */}
-        <div className="lg:col-span-5 xl:col-span-4 p-4 sm:p-5 bg-[#FAF5EF] flex flex-col justify-between relative overflow-hidden">
+        <div className="lg:col-span-5 xl:col-span-4 p-4 sm:p-5 bg-[var(--bg-cream)] flex flex-col justify-between relative overflow-hidden">
           <div>
-            <div className="flex items-center justify-between pb-3 border-b border-[#020C2B]/10">
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--ink)]/10">
               <div className="flex items-center gap-2">
-                <ShoppingBag className="w-4 h-4 text-[#E58145]" />
-                <span className="font-bold text-[#020C2B] text-xs sm:text-sm">Current Order</span>
+                <ShoppingBag className="w-4 h-4 text-[var(--accent-green)]" />
+                <span className="font-bold text-[var(--ink)] text-xs sm:text-sm">Current Order</span>
               </div>
-              <span className="px-2.5 py-0.5 rounded-lg bg-white text-[#020C2B] border border-[#020C2B]/10 text-[10px] font-mono font-bold shadow-xs">
+              <span className="px-2.5 py-0.5 rounded-lg bg-[var(--toggle-active)] text-[var(--ink)] border border-[var(--ink)]/10 text-[10px] font-mono font-bold shadow-xs">
                 {tableNumber}
               </span>
             </div>
@@ -223,7 +223,7 @@ export function PosDashboardMockup() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    className="py-8 text-center text-[#525866] text-xs"
+                    className="py-8 text-center text-[var(--text-muted)] text-xs"
                   >
                     Tap dishes on the left to add to bill
                   </motion.div>
@@ -236,26 +236,26 @@ export function PosDashboardMockup() {
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0, x: -20, height: 0 }}
                       transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                      className="flex items-center justify-between p-2.5 rounded-xl bg-white border border-[#020C2B]/10 shadow-xs"
+                      className="flex items-center justify-between p-2.5 rounded-xl bg-[var(--toggle-active)] border border-[var(--ink)]/10 shadow-xs"
                     >
                       <div className="pr-2">
-                        <span className="font-bold text-[#020C2B] text-xs block">{c.item.name}</span>
-                        <span className="text-[10px] text-[#525866] font-mono font-medium">₹{c.item.price} each</span>
+                        <span className="font-bold text-[var(--ink)] text-xs block">{c.item.name}</span>
+                        <span className="text-[10px] text-[var(--text-muted)] font-mono font-medium">₹{c.item.price} each</span>
                       </div>
 
                       <div className="flex items-center gap-1.5">
                         <motion.button
                           whileTap={{ scale: 0.85 }}
                           onClick={() => updateQty(c.item.id, -1)}
-                          className="w-5 h-5 rounded-md bg-[#F8F3EB] border border-[#020C2B]/10 hover:bg-[#020C2B]/10 text-[#020C2B] flex items-center justify-center cursor-pointer font-bold"
+                          className="w-5 h-5 rounded-md bg-[var(--bg-cream)] border border-[var(--ink)]/10 hover:bg-[var(--accent-green)]/10 text-[var(--ink)] flex items-center justify-center cursor-pointer font-bold"
                         >
                           <Minus className="w-3 h-3" />
                         </motion.button>
-                        <span className="w-5 text-center font-mono font-bold text-[#020C2B] text-xs">{c.qty}</span>
+                        <span className="w-5 text-center font-mono font-bold text-[var(--ink)] text-xs">{c.qty}</span>
                         <motion.button
                           whileTap={{ scale: 0.85 }}
                           onClick={() => updateQty(c.item.id, 1)}
-                          className="w-5 h-5 rounded-md bg-[#F8F3EB] border border-[#020C2B]/10 hover:bg-[#020C2B]/10 text-[#020C2B] flex items-center justify-center cursor-pointer font-bold"
+                          className="w-5 h-5 rounded-md bg-[var(--bg-cream)] border border-[var(--ink)]/10 hover:bg-[var(--accent-green)]/10 text-[var(--ink)] flex items-center justify-center cursor-pointer font-bold"
                         >
                           <Plus className="w-3 h-3" />
                         </motion.button>
@@ -268,17 +268,17 @@ export function PosDashboardMockup() {
           </div>
 
           {/* Pricing & Checkout CTAs */}
-          <div className="pt-3 border-t border-[#020C2B]/10 space-y-2">
-            <div className="space-y-1 text-xs text-[#525866] font-mono font-medium">
+          <div className="pt-3 border-t border-[var(--ink)]/10 space-y-2">
+            <div className="space-y-1 text-xs text-[var(--text-muted)] font-mono font-medium">
               <div className="flex justify-between">
                 <span>Subtotal</span>
-                <span className="text-[#020C2B] font-semibold">₹{subtotal}</span>
+                <span className="text-[var(--ink)] font-semibold">₹{subtotal}</span>
               </div>
               <div className="flex justify-between">
                 <span>GST (5%)</span>
-                <span className="text-[#020C2B] font-semibold">₹{tax}</span>
+                <span className="text-[var(--ink)] font-semibold">₹{tax}</span>
               </div>
-              <div className="flex justify-between text-sm font-black text-[#E58145] pt-1.5 border-t border-[#020C2B]/10">
+              <div className="flex justify-between text-sm font-medium text-[var(--accent-green)] pt-1.5 border-t border-[var(--ink)]/10">
                 <span>Total Amount</span>
                 <span>₹{total}</span>
               </div>
@@ -292,13 +292,13 @@ export function PosDashboardMockup() {
                 onClick={handlePrintKOT}
                 className={`w-full py-3 px-4 rounded-xl font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-md ${
                   orderStatus === "printed"
-                    ? "bg-emerald-600 text-white border border-emerald-500"
-                    : "bg-[#E58145] hover:bg-[#d67236] text-white border border-[#E58145]"
+                    ? "bg-[var(--accent-green)] text-[var(--toggle-active)] border border-[var(--ink)]"
+                    : "bg-[var(--accent-green)] hover:bg-[var(--accent-green)] text-[var(--toggle-active)] border border-[var(--accent-green)]"
                 }`}
               >
                 {orderStatus === "printed" ? (
                   <>
-                    <CheckCircle2 className="w-4 h-4 text-white animate-bounce" /> KOT Dispatched to Chef!
+                    <CheckCircle2 className="w-4 h-4 text-[var(--toggle-active)]" /> KOT Dispatched to Chef!
                   </>
                 ) : (
                   <>
@@ -316,16 +316,16 @@ export function PosDashboardMockup() {
                   animate={{ opacity: 1, y: 0, height: "auto" }}
                   exit={{ opacity: 0, y: -20, height: 0 }}
                   transition={{ type: "spring", stiffness: 350, damping: 25 }}
-                  className="mt-2 p-3 bg-white border-2 border-dashed border-[#020C2B]/20 rounded-xl font-mono text-[10px] space-y-1 text-[#020C2B] shadow-inner"
+                  className="mt-2 p-3 bg-[var(--toggle-active)] border-2 border-dashed border-[var(--ink)]/20 rounded-xl font-mono text-[10px] space-y-1 text-[var(--ink)] shadow-inner"
                 >
-                  <div className="text-center font-bold pb-1 border-b border-dashed border-[#020C2B]/20 flex items-center justify-center gap-1.5">
-                    <Check className="w-3 h-3 text-emerald-600" /> KITCHEN ORDER TICKET • {tableNumber}
+                  <div className="text-center font-bold pb-1 border-b border-dashed border-[var(--ink)]/20 flex items-center justify-center gap-1.5">
+                    <Check className="w-3 h-3 text-[var(--accent-green)]" /> KITCHEN ORDER TICKET • {tableNumber}
                   </div>
-                  <div className="flex justify-between text-[#525866]">
+                  <div className="flex justify-between text-[var(--text-muted)]">
                     <span>Items: {cart.reduce((a, b) => a + b.qty, 0)}</span>
                     <span>{new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                   </div>
-                  <div className="pt-1 text-[#020C2B] font-semibold">
+                  <div className="pt-1 text-[var(--ink)] font-semibold">
                     {cart.map(c => (
                       <div key={c.item.id} className="flex justify-between">
                         <span>{c.qty}x {c.item.name}</span>
@@ -333,7 +333,7 @@ export function PosDashboardMockup() {
                       </div>
                     ))}
                   </div>
-                  <div className="pt-1 border-t border-dashed border-[#020C2B]/20 text-center text-[9px] text-[#525866]">
+                  <div className="pt-1 border-t border-dashed border-[var(--ink)]/20 text-center text-[9px] text-[var(--text-muted)]">
                     Thermal printer ready • High speed zero-lag
                   </div>
                 </motion.div>

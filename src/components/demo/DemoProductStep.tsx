@@ -27,19 +27,19 @@ export function DemoProductStep({
       id: "pos",
       title: "WebRajya POS",
       description: "Billing, orders, kitchen KOT, tables, and restaurant operations.",
-      icon: <Utensils className="w-5 h-5 text-[#E58145]" />
+      icon: <Utensils className="w-5 h-5 text-[var(--accent-green)]" />
     },
     {
       id: "invoice",
       title: "WebRajya Invoice",
       description: "Retail billing, barcodes, inventory, customers, and khata ledger.",
-      icon: <FileText className="w-5 h-5 text-[#E58145]" />
+      icon: <FileText className="w-5 h-5 text-[var(--accent-green)]" />
     },
     {
       id: "not_sure",
       title: "Need Both / Not Sure Yet",
       description: "Tell us about your setup and we will guide you to the right solution.",
-      icon: <HelpCircle className="w-5 h-5 text-[#020C2B]" />
+      icon: <HelpCircle className="w-5 h-5 text-[var(--ink)]" />
     }
   ];
 
@@ -83,13 +83,13 @@ export function DemoProductStep({
       {/* Product Selection */}
       <div className="space-y-4">
         <div className="space-y-1">
-          <span className="text-xs font-mono uppercase text-[#E58145] tracking-wider font-bold block">
+          <span className="text-xs font-mono text-[var(--accent-green)] font-bold block">
             STEP 02 OF 04
           </span>
-          <h2 className="text-2xl font-extrabold text-[#020C2B]">
+          <h2 className="text-2xl font-medium text-[var(--ink)]">
             Product &amp; Plan Interest
           </h2>
-          <p className="text-xs text-[#525866]">
+          <p className="text-xs text-[var(--text-muted)]">
             1. Select the WebRajya software module you would like to explore:
           </p>
         </div>
@@ -102,28 +102,28 @@ export function DemoProductStep({
                 key={prod.id}
                 type="button"
                 onClick={() => onSelectProduct(prod.id)}
-                className={`w-full p-4 rounded-2xl border text-left flex items-start justify-between transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#E58145] ${
+                className={`w-full p-4 rounded-2xl border text-left flex items-start justify-between transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--accent-green)] ${
                   isSelected
-                    ? "bg-[#020C2B] text-white border-[#E58145] shadow-md"
-                    : "bg-[#F8F3EB] border-[#020C2B]/10 text-[#020C2B] hover:border-[#E58145]/40 hover:bg-white"
+                    ? "bg-[var(--accent-green)] text-[var(--toggle-active)] border-[var(--accent-green)] shadow-md"
+                    : "bg-[var(--bg-cream)] border-[var(--ink)]/10 text-[var(--ink)] hover:border-[var(--accent-green)]/40 hover:bg-[var(--toggle-active)]"
                 }`}
               >
                 <div className="flex items-start gap-3 pr-4">
-                  <div className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-9 h-9 rounded-xl bg-[var(--toggle-active)]/10 flex items-center justify-center shrink-0 mt-0.5">
                     {prod.icon}
                   </div>
                   <div>
-                    <h3 className={`font-bold text-sm font-sans ${isSelected ? "text-white" : "text-[#020C2B]"}`}>
+                    <h3 className={`font-bold text-sm font-sans ${isSelected ? "text-[var(--toggle-active)]" : "text-[var(--ink)]"}`}>
                       {prod.title}
                     </h3>
-                    <p className={`text-xs mt-0.5 leading-relaxed ${isSelected ? "text-slate-300" : "text-[#525866]"}`}>
+                    <p className={`text-xs mt-0.5 leading-relaxed ${isSelected ? "text-[var(--toggle-active)]" : "text-[var(--text-muted)]"}`}>
                       {prod.description}
                     </p>
                   </div>
                 </div>
 
                 {isSelected && (
-                  <CheckCircle2 className="w-5 h-5 text-[#E58145] shrink-0 mt-1" />
+                  <CheckCircle2 className="w-5 h-5 text-[var(--accent-green)] shrink-0 mt-1" />
                 )}
               </button>
             );
@@ -131,19 +131,19 @@ export function DemoProductStep({
         </div>
 
         {errors.productInterest && (
-          <p className="text-xs font-mono text-rose-600">
+          <p className="text-xs font-mono text-[var(--accent-green)]">
             {errors.productInterest}
           </p>
         )}
       </div>
 
       {/* Plan Interest Selection */}
-      <div className="space-y-3 pt-2 border-t border-[#020C2B]/10">
+      <div className="space-y-3 pt-2 border-t border-[var(--ink)]/10">
         <div className="space-y-0.5">
-          <label className="text-xs font-bold text-[#020C2B] block">
+          <label className="text-xs font-bold text-[var(--ink)] block">
             2. Which plan cadence are you interested in?
           </label>
-          <p className="text-[11px] text-[#525866]">
+          <p className="text-[11px] text-[var(--text-muted)]">
             All core features are included in every plan. No commitment required.
           </p>
         </div>
@@ -156,18 +156,18 @@ export function DemoProductStep({
                 key={plan.id}
                 type="button"
                 onClick={() => onSelectPlan(plan.id)}
-                className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer relative flex flex-col justify-between ${
+                className={`p-3.5 rounded-xl border text-left transition-colors cursor-pointer relative flex flex-col justify-between ${
                   isSelected
-                    ? "bg-[#020C2B] text-white border-[#E58145] shadow-sm"
-                    : "bg-[#F8F3EB] border-[#020C2B]/10 text-[#020C2B] hover:bg-white hover:border-[#E58145]/30"
+                    ? "bg-[var(--accent-green)] text-[var(--toggle-active)] border-[var(--accent-green)] shadow-sm"
+                    : "bg-[var(--bg-cream)] border-[var(--ink)]/10 text-[var(--ink)] hover:bg-[var(--toggle-active)] hover:border-[var(--accent-green)]/30"
                 }`}
               >
                 {plan.badge && (
                   <span
-                    className={`absolute -top-2 right-2 px-2 py-0.5 rounded-full text-[9px] font-mono font-bold uppercase tracking-wider ${
+                    className={`absolute -top-2 right-2 px-2 py-0.5 rounded-full text-[9px] font-mono font-bold ${
                       isSelected
-                        ? "bg-[#E58145] text-white"
-                        : "bg-[#020C2B] text-white"
+                        ? "bg-[var(--accent-green)] text-[var(--toggle-active)]"
+                        : "bg-[var(--accent-green)] text-[var(--toggle-active)]"
                     }`}
                   >
                     {plan.badge}
@@ -175,22 +175,22 @@ export function DemoProductStep({
                 )}
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className={`text-xs font-bold font-sans ${isSelected ? "text-white" : "text-[#020C2B]"}`}>
+                    <span className={`text-xs font-bold font-sans ${isSelected ? "text-[var(--toggle-active)]" : "text-[var(--ink)]"}`}>
                       {plan.name}
                     </span>
                     {isSelected && (
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#E58145]" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[var(--accent-green)]" />
                     )}
                   </div>
                   <span
-                    className={`text-[11px] font-mono font-extrabold block mt-0.5 ${
-                      isSelected ? "text-[#E58145]" : "text-[#020C2B]"
+                    className={`text-[11px] font-mono font-medium block mt-0.5 ${
+                      isSelected ? "text-[var(--accent-green)]" : "text-[var(--ink)]"
                     }`}
                   >
                     {plan.priceLabel}
                   </span>
                 </div>
-                <p className={`text-[10px] mt-1.5 leading-snug ${isSelected ? "text-slate-300" : "text-[#64748B]"}`}>
+                <p className={`text-[10px] mt-1.5 leading-snug ${isSelected ? "text-[var(--toggle-active)]" : "text-[var(--text-muted)]"}`}>
                   {plan.description}
                 </p>
               </button>

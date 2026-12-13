@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Noto_Sans_Devanagari, JetBrains_Mono } from "next/font/google";
+import { Figtree, EB_Garamond, Noto_Sans_Devanagari, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/navbar/Navbar";
 import { Footer } from "@/components/footer/Footer";
@@ -13,9 +13,17 @@ import { LaunchOfferModal } from "@/components/ui/LaunchOfferModal";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { cn } from "@/lib/utils";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const figtree = Figtree({
   variable: "--font-sans",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const ebGaramond = EB_Garamond({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -36,22 +44,22 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
-  title: "WebRajya Invoice — Retail Billing & Inventory Software in Nagpur",
-  description: "Affordable, easy-to-use billing and inventory software with personal customer support for retail shops in Nagpur. 3-day free trial after live demo.",
+  title: "WebRajya — Retail Billing, Restaurant POS & Fleet Software",
+  description: "Offline-first business software for retail, hospitality, and vehicle fleets across India and worldwide. Explore WebRajya Invoice, WebRajya POS, and MyGarage.",
   keywords: [
-    "Billing Software Nagpur",
-    "Retail Billing Software Nagpur",
-    "GST Billing Software Maharashtra",
-    "Shop Inventory Management Nagpur",
-    "Mobile Shop Billing Software Nagpur",
-    "Cloth Shop Billing Nagpur",
+    "Business Billing Software",
+    "Retail Billing Software India",
+    "Restaurant POS Software",
+    "Fleet Management SaaS",
     "WebRajya Invoice",
-    "Offline Thermal Billing India"
+    "WebRajya POS",
+    "MyGarage SaaS",
+    "Offline Thermal Billing"
   ],
   authors: [{ name: "WebRajya Platform" }],
   openGraph: {
-    title: "WebRajya Invoice — Retail Billing & Inventory Software in Nagpur",
-    description: "Affordable, complete billing and inventory software for small and medium retail businesses in Nagpur with in-person setup help.",
+    title: "WebRajya — Retail Billing, Restaurant POS & Fleet Software",
+    description: "Offline-first software built in India for businesses worldwide. Start your 3-day free trial with live onboarding support.",
     url: "https://webrajya.com",
     siteName: "WebRajya",
     locale: "en_IN",
@@ -59,8 +67,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "WebRajya Invoice — Retail Billing & Inventory Software in Nagpur",
-    description: "Start your 3-day free trial with personal setup support in Nagpur, Maharashtra.",
+    title: "WebRajya — Retail Billing, Restaurant POS & Fleet Software",
+    description: "Offline-first billing, POS, and fleet software for India and worldwide.",
   },
   robots: {
     index: true,
@@ -78,7 +86,8 @@ export default function RootLayout({
       lang="en"
       className={cn(
         "scroll-smooth",
-        plusJakartaSans.variable,
+        figtree.variable,
+        ebGaramond.variable,
         notoSansDevanagari.variable,
         jetbrainsMono.variable
       )}
@@ -87,7 +96,7 @@ export default function RootLayout({
         <JsonLd />
         <NagpurLocalBusinessSchema />
       </head>
-      <body className="bg-[#F8F3EB] text-[#020C2B] min-h-screen flex flex-col font-sans antialiased selection:bg-[#E58145] selection:text-white pb-16 md:pb-0">
+      <body className="bg-[var(--bg-cream)] text-[var(--ink)] min-h-screen flex flex-col font-sans antialiased selection:bg-[var(--accent-lavender)] selection:text-[var(--ink-on-lavender)] pb-16 md:pb-0">
         <LanguageProvider>
           <TooltipProvider delay={150}>
             <Navbar />

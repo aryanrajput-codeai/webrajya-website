@@ -19,17 +19,17 @@ export function JabalpurLocationMap({ className = "" }: JabalpurLocationMapProps
 
   return (
     <div
-      className={`relative w-full rounded-3xl overflow-hidden border border-[#020C2B]/10 bg-white shadow-sm transition-all ${className}`}
+      className={`relative w-full rounded-3xl overflow-hidden border border-[var(--ink)]/10 bg-[var(--toggle-active)] shadow-sm transition-colors ${className}`}
     >
       {/* Map Header Pill */}
-      <div className="p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-[#FAF6F0] border-b border-[#020C2B]/10">
+      <div className="p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-[var(--bg-cream)] border-b border-[var(--ink)]/10">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-[#020C2B] text-white flex items-center justify-center shrink-0 shadow-xs">
-            <MapPin className="w-5 h-5 text-[#E58145]" />
+          <div className="w-10 h-10 rounded-2xl bg-[var(--accent-green)] text-[var(--toggle-active)] flex items-center justify-center shrink-0 shadow-xs">
+            <MapPin className="w-5 h-5 text-[var(--accent-green)]" />
           </div>
           <div>
-            <h4 className="text-sm font-bold text-[#020C2B]">WebRajya Technology Hub</h4>
-            <p className="text-xs text-[#525866]">
+            <h4 className="text-sm font-bold text-[var(--ink)]">WebRajya Technology Hub</h4>
+            <p className="text-xs text-[var(--text-muted)]">
               Jabalpur, Madhya Pradesh, India • Central Engineering HQ
             </p>
           </div>
@@ -39,7 +39,7 @@ export function JabalpurLocationMap({ className = "" }: JabalpurLocationMapProps
           href={directionsUrl}
           variant="outline"
           size="sm"
-          className="text-xs rounded-xl border-[#020C2B]/20 hover:bg-[#020C2B]/5 text-[#020C2B]"
+          className="text-xs rounded-xl border-[var(--ink)]/20 hover:bg-[var(--accent-green)]/5 text-[var(--ink)]"
           icon={<ExternalLink className="w-3.5 h-3.5" />}
         >
           View Full Map
@@ -47,10 +47,10 @@ export function JabalpurLocationMap({ className = "" }: JabalpurLocationMapProps
       </div>
 
       {/* Lazy-Loaded Responsive OpenStreetMap Embed */}
-      <div className="relative w-full h-64 sm:h-80 bg-[#F1EFEA]">
+      <div className="relative w-full h-64 sm:h-80 bg-[var(--bg-cream)]">
         {!mapLoaded && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs font-mono text-[#525866]">
-            <Navigation className="w-5 h-5 text-[#E58145] animate-bounce" />
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs font-mono text-[var(--text-muted)]">
+            <Navigation className="w-5 h-5 text-[var(--accent-green)]" />
             <span>Loading interactive map...</span>
           </div>
         )}
@@ -66,13 +66,13 @@ export function JabalpurLocationMap({ className = "" }: JabalpurLocationMapProps
       </div>
 
       {/* Map Attribution Footer */}
-      <div className="px-4 py-2 bg-white text-[11px] text-[#525866] flex items-center justify-between font-mono border-t border-[#020C2B]/5">
+      <div className="px-4 py-2 bg-[var(--toggle-active)] text-[11px] text-[var(--text-muted)] flex items-center justify-between font-mono border-t border-[var(--ink)]/5">
         <span>WebRajya Engineering &amp; Operations Center</span>
         <a
           href="https://www.openstreetmap.org/copyright"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[#E58145] hover:underline"
+          className="text-[var(--accent-green)] hover:underline"
         >
           © OpenStreetMap contributors
         </a>

@@ -19,20 +19,20 @@ export function MobileBottomDock() {
   };
 
   const whatsappMessage = encodeURIComponent(
-    "Hi WebRajya, I want to book a free demo of WebRajya Invoice for my shop in Nagpur."
+    "Hi WebRajya, I want to book a free live demo for my business."
   );
   const whatsappUrl = `https://wa.me/${LAUNCH_CONFIG.WHATSAPP}?text=${whatsappMessage}`;
 
   return (
-    <div className="md:hidden fixed bottom-3 left-3 right-3 z-50 pointer-events-none flex justify-center pb-[env(safe-area-inset-bottom,0px)]">
+    <div className="md:hidden fixed bottom-2.5 left-3 right-3 z-50 pointer-events-none flex justify-center pb-[env(safe-area-inset-bottom,0px)]">
       <nav
         aria-label="Mobile quick action navigation"
-        className="pointer-events-auto w-full max-w-md bg-white/95 backdrop-blur-xl border border-slate-200/90 rounded-full px-2 py-1.5 flex items-center justify-between shadow-2xl"
+        className="pointer-events-auto w-full max-w-md bg-[var(--toggle-active)]/95 backdrop-blur-md border border-[var(--track-beige)] rounded-2xl px-2 py-1.5 flex items-center justify-between shadow-md"
       >
         {/* 1. Home Link */}
         <Link
           href="/"
-          className="flex flex-col items-center justify-center py-1 px-2.5 rounded-full text-slate-600 hover:text-[#020C2B] transition-colors"
+          className="flex flex-col items-center justify-center py-1 px-2.5 rounded-full text-[var(--text-muted)] hover:text-[var(--ink)] transition-colors"
           aria-label="Home"
         >
           <Home className="w-4 h-4" />
@@ -43,10 +43,10 @@ export function MobileBottomDock() {
         <a
           href={`tel:${LAUNCH_CONFIG.PHONE}`}
           onClick={handleCallClick}
-          className="flex flex-col items-center justify-center py-1 px-2.5 rounded-full text-slate-700 hover:text-[#020C2B] transition-colors"
+          className="flex flex-col items-center justify-center py-1 px-2.5 rounded-full text-[var(--text-muted)] hover:text-[var(--ink)] transition-colors"
           aria-label={`Call WebRajya at ${LAUNCH_CONFIG.PHONE_DISPLAY}`}
         >
-          <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-800">
+          <div className="w-8 h-8 rounded-full bg-[var(--bg-cream)] flex items-center justify-center text-[var(--ink)]">
             <Phone className="w-4 h-4" />
           </div>
           <span className="text-[10px] font-bold tracking-tight mt-0.5">Call</span>
@@ -55,13 +55,11 @@ export function MobileBottomDock() {
         {/* 3. Center CTA: Book Demo */}
         <Link
           href="/demo"
-          className="flex flex-col items-center -mt-5 px-3 group focus:outline-none"
+          className="flex flex-col items-center justify-center px-3 py-1.5 rounded-xl bg-[var(--accent-lavender)] text-[var(--ink-on-lavender)] border-[1.5px] border-[var(--ink)] active:scale-95 transition-transform"
         >
-          <div className="w-13 h-13 rounded-full bg-[#E58145] text-white flex items-center justify-center shadow-lg shadow-[#E58145]/30 border-2 border-white transform active:scale-95 transition-all">
-            <CalendarCheck className="w-6 h-6" />
-          </div>
-          <span className="text-[10px] font-black text-[#020C2B] tracking-tight mt-1">
-            {t("book_demo", "Book Demo", "Demo Book")}
+          <CalendarCheck className="w-4 h-4" />
+          <span className="text-[10px] font-semibold mt-0.5">
+            {t("book_demo", "Demo", "Demo")}
           </span>
         </Link>
 
@@ -71,10 +69,10 @@ export function MobileBottomDock() {
           target="_blank"
           rel="noopener noreferrer"
           onClick={handleWhatsAppClick}
-          className="flex flex-col items-center justify-center py-1 px-2.5 rounded-full text-emerald-700 hover:text-emerald-800 transition-colors"
+          className="flex flex-col items-center justify-center py-1 px-2.5 rounded-full text-[var(--accent-green)] hover:text-[var(--accent-green)] transition-colors"
           aria-label="Enquire via WhatsApp"
         >
-          <div className="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600">
+          <div className="w-8 h-8 rounded-full bg-[var(--accent-lavender)] flex items-center justify-center text-[var(--accent-green)]">
             <MessageCircle className="w-4 h-4" />
           </div>
           <span className="text-[10px] font-bold tracking-tight mt-0.5">WhatsApp</span>
@@ -83,7 +81,7 @@ export function MobileBottomDock() {
         {/* 5. Pricing Link */}
         <Link
           href="/pricing"
-          className="flex flex-col items-center justify-center py-1 px-2.5 rounded-full text-slate-600 hover:text-[#020C2B] transition-colors"
+          className="flex flex-col items-center justify-center py-1 px-2.5 rounded-full text-[var(--text-muted)] hover:text-[var(--ink)] transition-colors"
           aria-label="Pricing"
         >
           <Tag className="w-4 h-4" />

@@ -22,37 +22,37 @@ export function DailyCashManagementSection() {
 
   const PILLARS = [
     {
-      title: "Record Daily Expenses",
-      desc: "Log shop out-of-pocket expenses such as local delivery, packaging, cleaning, or staff tea directly from the cash drawer.",
-      icon: <ReceiptText className="w-5 h-5 text-[#2563EB]" />
+      title: "Shop Expenses & Petty Cash Ledger",
+      desc: "Log daily store outflows (Tea, Transport, Packing, Utilities, Staff Welfare) in Cash Register or Logout—auto-deducted from expected cash and exported to CA Excel.",
+      icon: <ReceiptText className="w-5 h-5 text-[var(--accent-green)]" />
     },
     {
       title: "Count Cash by Denomination",
-      desc: "Enter the quantity of notes for standard Indian currency denominations (₹500, ₹200, ₹100, ₹50, ₹20, ₹10).",
-      icon: <Banknote className="w-5 h-5 text-[#2563EB]" />
+      desc: "Enter note quantities at shift open and close with real-time payment distribution across Cash, UPI, and Credit.",
+      icon: <Banknote className="w-5 h-5 text-[var(--accent-green)]" />
     },
     {
-      title: "Compare Expected and Actual Cash",
-      desc: "Automatically calculate discrepancies between recorded cash sales, logged expenses, and physical cash in the drawer.",
-      icon: <Calculator className="w-5 h-5 text-[#2563EB]" />
+      title: "Partial-Credit & Split-Tender Reconciliation",
+      desc: "Cleanly splits partial-credit bills—counting the paid portion under Cash/UPI and only the unpaid balance under Credit Sales (Khata).",
+      icon: <Calculator className="w-5 h-5 text-[var(--accent-green)]" />
     },
     {
-      title: "Generate a Closing Summary",
-      desc: "Prepare a neat daily closing report for business accounting records and share summaries via supported channels.",
-      icon: <CheckCircle2 className="w-5 h-5 text-[#16A34A]" />
+      title: "Atomic Shift Close & CA Exports",
+      desc: "Immutable server-side shift close with automatic JSON backup and 1-click CA Excel/PDF exports (GSTR-1 Table 13, Tax Matrix & Shop Expenses).",
+      icon: <CheckCircle2 className="w-5 h-5 text-[var(--accent-green)]" />
     }
   ];
 
   return (
-    <section className="py-24 bg-white border-t border-[#E2E8F0] relative">
+    <section id="daily-cash" className="py-24 bg-[var(--toggle-active)] border-t border-[var(--track-beige)] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <h2 className="text-3xl sm:text-5xl font-black text-[#0F172A] tracking-tight">
+          <h2 className="text-3xl sm:text-5xl font-medium text-[var(--ink)] tracking-tight">
             End the Day Knowing Where Your Money Went.
           </h2>
-          <p className="text-[#64748B] text-base sm:text-lg leading-relaxed">
+          <p className="text-[var(--text-muted)] text-base sm:text-lg leading-relaxed">
             Daily closing shouldn&apos;t require manually matching every bill against a pile of cash. WebRajya Invoice&apos;s cash-management workflow brings sales, payment records and cash counting together.
           </p>
         </div>
@@ -62,33 +62,33 @@ export function DailyCashManagementSection() {
           {PILLARS.map(p => (
             <div
               key={p.title}
-              className="p-6 rounded-3xl bg-[#F8FAFC] border border-[#E2E8F0] shadow-xs hover:border-[#2563EB]/40 hover:shadow-md transition-all space-y-3"
+              className="p-6 rounded-3xl bg-[var(--bg-cream)] border border-[var(--track-beige)] shadow-xs hover:border-[var(--accent-green)]/40 hover:shadow-md transition-colors space-y-3"
             >
-              <div className="w-10 h-10 rounded-2xl bg-white border border-[#CBD5E1] flex items-center justify-center shadow-xs">
+              <div className="w-10 h-10 rounded-2xl bg-[var(--toggle-active)] border border-[var(--track-beige)] flex items-center justify-center shadow-xs">
                 {p.icon}
               </div>
-              <h3 className="text-base font-bold text-[#0F172A]">{p.title}</h3>
-              <p className="text-xs text-[#64748B] leading-relaxed">{p.desc}</p>
+              <h3 className="text-base font-bold text-[var(--ink)]">{p.title}</h3>
+              <p className="text-xs text-[var(--text-muted)] leading-relaxed">{p.desc}</p>
             </div>
           ))}
         </div>
 
         {/* Interactive Denomination Counter Preview */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-[#F8FAFC] border border-[#E2E8F0] max-w-3xl mx-auto space-y-6">
-          <div className="flex items-center justify-between pb-4 border-b border-[#E2E8F0] flex-wrap gap-2">
+        <div className="p-8 sm:p-10 rounded-3xl bg-[var(--bg-cream)] border border-[var(--track-beige)] max-w-3xl mx-auto space-y-6">
+          <div className="flex items-center justify-between pb-4 border-b border-[var(--track-beige)] flex-wrap gap-2">
             <div>
-              <h3 className="text-lg font-bold text-[#0F172A]">Denomination Cash Counter Tool</h3>
-              <p className="text-xs text-[#64748B]">Simulate end-of-day cash drawer reconciliation</p>
+              <h3 className="text-lg font-bold text-[var(--ink)]">Denomination Cash Counter Tool</h3>
+              <p className="text-xs text-[var(--text-muted)]">Simulate end-of-day cash drawer reconciliation</p>
             </div>
-            <span className="text-xs font-mono font-bold text-[#2563EB] bg-[#2563EB]/10 px-3 py-1 rounded-full">
+            <span className="text-xs font-mono font-bold text-[var(--accent-green)] bg-[var(--accent-green)]/10 px-3 py-1 rounded-full">
               Cash Drawer Mode
             </span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-xs">
             {([500, 200, 100, 50] as const).map(denom => (
-              <div key={denom} className="p-3.5 rounded-2xl bg-white border border-[#E2E8F0] space-y-1">
-                <span className="text-[#64748B] text-[10px] block">₹{denom} Notes</span>
+              <div key={denom} className="p-3.5 rounded-2xl bg-[var(--toggle-active)] border border-[var(--track-beige)] space-y-1">
+                <span className="text-[var(--text-muted)] text-[10px] block">₹{denom} Notes</span>
                 <input
                   type="number"
                   min="0"
@@ -97,9 +97,9 @@ export function DailyCashManagementSection() {
                     const val = Math.max(0, parseInt(e.target.value) || 0);
                     setDenominations({ ...denominations, [denom]: val });
                   }}
-                  className="w-full text-base font-bold text-[#0F172A] bg-transparent border-b border-[#CBD5E1] focus:outline-none focus:border-[#2563EB]"
+                  className="w-full text-base font-bold text-[var(--ink)] bg-transparent border-b border-[var(--track-beige)] focus:outline-none focus:border-[var(--accent-green)]"
                 />
-                <span className="text-[10px] text-[#64748B] block pt-1">
+                <span className="text-[10px] text-[var(--text-muted)] block pt-1">
                   = ₹{(denom * (denominations[denom] || 0)).toLocaleString("en-IN")}
                 </span>
               </div>
@@ -107,24 +107,24 @@ export function DailyCashManagementSection() {
           </div>
 
           {/* Reconciliation Box */}
-          <div className="p-4 rounded-2xl bg-white border border-[#E2E8F0] font-mono text-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="p-4 rounded-2xl bg-[var(--toggle-active)] border border-[var(--track-beige)] font-mono text-xs flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
-              <span className="text-[#64748B] text-[11px] block">Calculated Counter Cash:</span>
-              <span className="text-xl font-black text-[#0F172A]">
+              <span className="text-[var(--text-muted)] text-[11px] block">Calculated Counter Cash:</span>
+              <span className="text-xl font-medium text-[var(--ink)]">
                 ₹{countedTotal.toLocaleString("en-IN")}
               </span>
             </div>
 
             <div>
-              <span className="text-[#64748B] text-[11px] block">Expected System Sales:</span>
-              <span className="text-base font-bold text-[#64748B]">
+              <span className="text-[var(--text-muted)] text-[11px] block">Expected System Sales:</span>
+              <span className="text-base font-bold text-[var(--text-muted)]">
                 ₹{expectedCash.toLocaleString("en-IN")}
               </span>
             </div>
 
             <div>
-              <span className="text-[#64748B] text-[11px] block">Reconciliation Diff:</span>
-              <span className={`text-base font-bold ${difference >= 0 ? "text-[#16A34A]" : "text-[#DC2626]"}`}>
+              <span className="text-[var(--text-muted)] text-[11px] block">Reconciliation Diff:</span>
+              <span className={`text-base font-bold ${difference >= 0 ? "text-[var(--accent-green)]" : "text-[var(--ink)]"}`}>
                 {difference >= 0 ? `+₹${difference}` : `-₹${Math.abs(difference)}`} {difference === 0 ? "(Exact Match)" : ""}
               </span>
             </div>
@@ -133,14 +133,14 @@ export function DailyCashManagementSection() {
           <div className="text-center pt-2">
             <Link
               href="/demo?product=invoice&feature=cash-management"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2563EB] hover:text-[#1D4ED8]"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent-green)] hover:text-[var(--accent-green)]"
             >
               <span>Explore Cash Management</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          <p className="text-[11px] font-mono text-center text-[#94A3B8] italic">
+          <p className="text-[11px] font-mono text-center text-[var(--text-label)] italic">
             *Cash management workflows integrate directly with daily sales closing records.
           </p>
         </div>

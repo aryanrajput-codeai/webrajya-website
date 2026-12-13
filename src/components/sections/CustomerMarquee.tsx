@@ -9,12 +9,12 @@ export function CustomerMarquee() {
   const verifiedReviews = INITIAL_REVIEWS.filter((r) => r.verified);
 
   return (
-    <section className="py-12 bg-white/60 border-y border-[#020C2B]/10 overflow-hidden relative">
+    <section className="py-12 bg-[var(--toggle-active)]/60 border-y border-[var(--ink)]/10 overflow-hidden relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-6 text-center space-y-1">
-        <span className="text-xs font-mono uppercase text-[#E58145] tracking-wider font-bold">
+        <span className="text-xs font-mono text-[var(--accent-green)] font-bold">
           Trusted Across India
         </span>
-        <h3 className="text-base sm:text-lg font-bold text-[#020C2B]">
+        <h3 className="text-base sm:text-lg font-bold text-[var(--ink)]">
           Powering Retail Counters &amp; Restaurant Floors Nationwide
         </h3>
       </div>
@@ -24,7 +24,7 @@ export function CustomerMarquee() {
           {verifiedReviews.map((review) => (
             <div
               key={review.id}
-              className="mx-3 p-4 rounded-2xl bg-white border border-[#020C2B]/10 shadow-xs hover:border-[#E58145]/40 hover:shadow-md transition-all flex flex-col justify-between w-72 sm:w-80 shrink-0"
+              className="mx-3 p-4 rounded-2xl bg-[var(--toggle-active)] border border-[var(--ink)]/10 shadow-xs hover:border-[var(--accent-green)]/40 hover:shadow-md transition-colors flex flex-col justify-between w-72 sm:w-80 shrink-0"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
@@ -33,27 +33,27 @@ export function CustomerMarquee() {
                       <Star
                         key={i}
                         className={`w-3.5 h-3.5 ${
-                          i < review.rating ? "text-amber-400 fill-amber-400" : "text-slate-300"
+                          i < review.rating ? "text-[var(--accent-lavender)] fill-[var(--accent-green)]" : "text-[var(--toggle-active)]"
                         }`}
                       />
                     ))}
                   </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#020C2B]/5 text-[#020C2B] font-semibold">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[var(--accent-green)]/5 text-[var(--ink)] font-semibold">
                     {review.product}
                   </span>
                 </div>
 
-                <p className="text-xs text-[#020C2B]/85 font-medium line-clamp-2 italic">
+                <p className="text-xs text-[var(--ink)]/85 font-medium line-clamp-2 italic">
                   &ldquo;{review.title}&rdquo;
                 </p>
               </div>
 
-              <div className="pt-3 mt-2 border-t border-[#020C2B]/5 flex items-center justify-between text-[11px]">
+              <div className="pt-3 mt-2 border-t border-[var(--ink)]/5 flex items-center justify-between text-[11px]">
                 <div className="truncate pr-2">
-                  <span className="font-bold text-[#020C2B] block truncate">{review.business}</span>
-                  <span className="text-slate-500 text-[10px] truncate block">{review.city}</span>
+                  <span className="font-bold text-[var(--ink)] block truncate">{review.business}</span>
+                  <span className="text-[var(--text-muted)] text-[10px] truncate block">{review.city}</span>
                 </div>
-                <div className="flex items-center gap-1 text-emerald-600 font-medium shrink-0 text-[10px]">
+                <div className="flex items-center gap-1 text-[var(--accent-green)] font-medium shrink-0 text-[10px]">
                   <CheckCircle2 className="w-3 h-3" />
                   <span>Verified</span>
                 </div>
@@ -63,8 +63,8 @@ export function CustomerMarquee() {
         </Marquee>
 
         {/* Gradient fade on edges for smooth visual cutoff */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-[#F8F3EB] to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-[#F8F3EB] to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-[var(--bg-cream)] to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-[var(--bg-cream)] to-transparent" />
       </div>
     </section>
   );

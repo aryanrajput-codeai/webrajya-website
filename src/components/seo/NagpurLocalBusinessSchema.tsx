@@ -8,14 +8,14 @@ export function NagpurLocalBusinessSchema() {
       {
         "@type": "LocalBusiness",
         "@id": "https://webrajya.com/#localbusiness",
-        name: "WebRajya Invoice - Nagpur",
+        name: "WebRajya Technologies",
         url: "https://webrajya.com",
         telephone: LAUNCH_CONFIG.PHONE,
         email: LAUNCH_CONFIG.EMAIL,
         priceRange: "₹₹",
         image: "https://webrajya.com/icon.svg",
         description:
-          "Billing, inventory, and Khata business management software for retail shops in Nagpur, Maharashtra. Free 3-day in-shop trial and personal setup assistance.",
+          "Offline-first business operating software for retail, restaurants, and fleet operators in India and worldwide — WebRajya Invoice, WebRajya POS, and MyGarage.",
         address: {
           "@type": "PostalAddress",
           streetAddress: LAUNCH_CONFIG.NAGPUR_ADDRESS,
@@ -39,12 +39,12 @@ export function NagpurLocalBusinessSchema() {
         ],
         areaServed: [
           {
-            "@type": "City",
-            name: "Nagpur"
+            "@type": "Country",
+            name: "India"
           },
           {
-            "@type": "State",
-            name: "Maharashtra"
+            "@type": "Place",
+            name: "Worldwide"
           }
         ]
       },

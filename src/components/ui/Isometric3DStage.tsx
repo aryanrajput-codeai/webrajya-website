@@ -28,21 +28,21 @@ export function Isometric3DStage({
 
   const accentStyles = {
     pos: {
-      border: "hover:border-[#E58145]/40",
-      badge: "bg-[#E58145]/15 text-[#E58145] border-[#E58145]/30",
-      glow: "from-[#E58145]/10 via-transparent to-transparent",
+      border: "hover:border-[var(--accent-green)]/40",
+      badge: "bg-[var(--accent-green)]/15 text-[var(--accent-green)] border-[var(--accent-green)]/30",
+      glow: "from-[var(--accent-green)]/10 via-transparent to-transparent",
       shadow: "shadow-3d-pos",
     },
     invoice: {
-      border: "hover:border-[#020C2B]/40",
-      badge: "bg-[#020C2B]/10 text-[#020C2B] border-[#020C2B]/20",
-      glow: "from-[#020C2B]/10 via-transparent to-transparent",
+      border: "hover:border-[var(--ink)]/40",
+      badge: "bg-[var(--accent-green)]/10 text-[var(--ink)] border-[var(--ink)]/20",
+      glow: "from-[var(--accent-green)]/10 via-transparent to-transparent",
       shadow: "shadow-3d-invoice",
     },
     garage: {
-      border: "hover:border-[#0EA5E9]/40",
-      badge: "bg-[#0EA5E9]/15 text-[#0EA5E9] border-[#0EA5E9]/30",
-      glow: "from-[#0EA5E9]/10 via-transparent to-transparent",
+      border: "hover:border-[var(--accent-green)]/40",
+      badge: "bg-[var(--accent-green)]/15 text-[var(--accent-green)] border-[var(--accent-green)]/30",
+      glow: "from-[var(--accent-green)]/10 via-transparent to-transparent",
       shadow: "shadow-3d-garage",
     },
   }[accentColor];
@@ -57,21 +57,21 @@ export function Isometric3DStage({
             <Sparkles className="w-3.5 h-3.5" />
             {badge}
           </span>
-          <span className="text-xs font-semibold text-[#020C2B] hidden sm:inline">
+          <span className="text-xs font-semibold text-[var(--ink)] hidden sm:inline">
             {title}
           </span>
         </div>
 
         {/* 3D vs Flat Toggle */}
-        <div className="flex items-center gap-1 p-1 rounded-xl bg-white/80 backdrop-blur-sm border border-[#020C2B]/10 shadow-xs text-xs font-mono font-semibold">
+        <div className="flex items-center gap-1 p-1 rounded-xl bg-[var(--toggle-active)]/80 backdrop-blur-sm border border-[var(--ink)]/10 shadow-xs text-xs font-mono font-semibold">
           <button
             type="button"
             onClick={() => setIs3DMode(true)}
             className={cn(
-              "flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all",
+              "flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-colors",
               is3DMode
-                ? "bg-[#020C2B] text-white shadow-sm"
-                : "text-[#525866] hover:text-[#020C2B]"
+                ? "bg-[var(--accent-green)] text-[var(--toggle-active)] shadow-sm"
+                : "text-[var(--text-muted)] hover:text-[var(--ink)]"
             )}
           >
             <Box className="w-3.5 h-3.5" />
@@ -82,10 +82,10 @@ export function Isometric3DStage({
             type="button"
             onClick={() => setIs3DMode(false)}
             className={cn(
-              "flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all",
+              "flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-colors",
               !is3DMode
-                ? "bg-[#020C2B] text-white shadow-sm"
-                : "text-[#525866] hover:text-[#020C2B]"
+                ? "bg-[var(--accent-green)] text-[var(--toggle-active)] shadow-sm"
+                : "text-[var(--text-muted)] hover:text-[var(--ink)]"
             )}
           >
             <Maximize2 className="w-3.5 h-3.5" />
@@ -158,7 +158,7 @@ export function Isometric3DStage({
                 opacity: isHovered ? 0.85 : 0.65,
                 scale: isHovered ? 1.02 : 1,
               }}
-              className="absolute -bottom-6 inset-x-8 h-8 rounded-full bg-[#020C2B]/15 blur-xl -z-10 pointer-events-none transform -translate-y-2"
+              className="absolute -bottom-6 inset-x-8 h-8 rounded-full bg-[var(--accent-green)]/15 blur-xl -z-10 pointer-events-none transform -translate-y-2"
             />
           )}
         </motion.div>
