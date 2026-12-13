@@ -154,10 +154,10 @@ export function HotkeyCheatSheetSection() {
                   <button
                     key={item.key}
                     onClick={() => setActiveHotkey(item)}
-                    className={`text-left p-4 rounded-2xl border transition-colors duration-200 group ${
+                    className={`text-left p-4 rounded-2xl border transition-colors duration-200 group cursor-pointer ${
                       isActive
-                        ? "bg-[var(--accent-green)] border-[var(--accent-green)] text-[var(--toggle-active)] shadow-lg scale-[1.02]"
-                        : "bg-[var(--toggle-active)]/5 border-[var(--track-beige)]/10 text-[var(--toggle-active)] hover:bg-[var(--toggle-active)]/10 hover:border-[var(--track-beige)]/20"
+                        ? "bg-[var(--accent-green)] border-[var(--ink)] text-[var(--toggle-active)] shadow-sm"
+                        : "bg-[var(--bg-cream)] border-[var(--track-beige)] text-[var(--ink)] hover:border-[var(--ink)]"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -165,17 +165,17 @@ export function HotkeyCheatSheetSection() {
                         <span
                           className={`px-2.5 py-1 rounded-lg text-sm border font-mono ${
                             isActive
-                              ? "bg-[var(--toggle-active)] text-[var(--ink)] border-[var(--track-beige)] shadow-sm"
-                              : "bg-[var(--toggle-active)]/10 text-[var(--bg-cream)] border-[var(--track-beige)]/20 group-hover:border-[var(--track-beige)]/40"
+                              ? "bg-[var(--toggle-active)] text-[var(--ink)] border-[var(--track-beige)] shadow-xs"
+                              : "bg-[var(--toggle-active)] text-[var(--ink)] border-[var(--track-beige)]"
                           }`}
                         >
                           {item.key}
                         </span>
-                        <span className="text-[10px] opacity-60 font-sans">({item.macKey})</span>
+                        <span className={`text-[10px] font-sans ${isActive ? "text-[var(--toggle-active)]/80" : "text-[var(--text-muted)]"}`}>({item.macKey})</span>
                       </div>
                       <span
                         className={`text-[10px] font-mono px-2 py-0.5 rounded ${
-                          isActive ? "bg-[var(--ink)]/20 text-[var(--toggle-active)]" : "bg-[var(--toggle-active)]/5 text-[var(--bg-cream)]/60"
+                          isActive ? "bg-[var(--toggle-active)]/15 text-[var(--toggle-active)]" : "bg-[var(--track-beige)] text-[var(--text-muted)]"
                         }`}
                       >
                         {item.scope}
@@ -183,8 +183,8 @@ export function HotkeyCheatSheetSection() {
                     </div>
 
                     <div className="mt-3">
-                      <div className="font-bold text-sm leading-tight">{item.action}</div>
-                      <div className={`text-xs mt-1 ${isActive ? "text-[var(--toggle-active)]/90" : "text-[var(--bg-cream)]/60"}`}>
+                      <div className="font-semibold text-sm leading-tight">{item.action}</div>
+                      <div className={`text-xs mt-1 ${isActive ? "text-[var(--toggle-active)]/85" : "text-[var(--text-muted)]"}`}>
                         {item.description}
                       </div>
                     </div>
@@ -194,15 +194,14 @@ export function HotkeyCheatSheetSection() {
             </div>
 
             {/* Printable Action CTA */}
-            <div className="pt-4 border-t border-[var(--track-beige)]/10 flex flex-wrap items-center justify-between gap-4">
-              <div className="text-xs text-[var(--bg-cream)]/70">
+            <div className="pt-4 border-t border-[var(--track-beige)] flex flex-wrap items-center justify-between gap-4">
+              <div className="text-xs text-[var(--text-muted)]">
                 Want to place a hotkey reference sheet next to your cashier counter?
               </div>
               <Button
                 variant="outline"
                 size="sm"
                 onClick={handlePrintSheet}
-                className="bg-[var(--toggle-active)]/10 hover:bg-[var(--toggle-active)]/20 text-[var(--toggle-active)] border-[var(--track-beige)]/20"
                 icon={<Printer className="w-3.5 h-3.5" />}
               >
                 Print Cashier Cheatsheet
@@ -211,52 +210,52 @@ export function HotkeyCheatSheetSection() {
           </div>
 
           {/* Right Col: Live Cashier Execution Terminal Simulator */}
-          <div className="lg:col-span-5 bg-[var(--accent-green)] border border-[var(--track-beige)]/10 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl relative">
-            <div className="flex items-center justify-between pb-4 border-b border-[var(--track-beige)]/10">
-              <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-[var(--accent-green)] inline-block" />
-                <span className="w-3 h-3 rounded-full bg-[var(--accent-green)] inline-block" />
-                <span className="w-3 h-3 rounded-full bg-[var(--accent-green)] inline-block" />
-                <span className="text-xs font-mono text-[var(--toggle-active)]/60 ml-2">cashier_terminal_simulator.sh</span>
+          <div className="lg:col-span-5 bg-[var(--accent-green)] border border-[var(--track-beige)]/20 rounded-3xl p-5 sm:p-8 space-y-6 shadow-md relative overflow-hidden">
+            <div className="flex items-center justify-between gap-2 pb-4 border-b border-[var(--toggle-active)]/15 flex-wrap">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent-lavender)] inline-block shrink-0" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[var(--toggle-active)]/40 inline-block shrink-0" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[var(--toggle-active)]/20 inline-block shrink-0" />
+                <span className="text-xs font-mono text-[var(--toggle-active)]/80 ml-1.5 truncate">cashier_terminal_simulator.sh</span>
               </div>
-              <span className="text-xs font-mono text-[var(--accent-green)] flex items-center gap-1">
+              <span className="text-xs font-mono text-[var(--accent-lavender)] flex items-center gap-1 shrink-0">
                 <Sparkles className="w-3.5 h-3.5" /> 0-Lag Engine
               </span>
             </div>
 
             {/* Terminal Active State Card */}
             <div className="space-y-4 font-mono">
-              <div className="text-xs text-[var(--bg-cream)]/60">CURRENTLY TRIGGERED HOTKEY:</div>
-              <div className="p-4 rounded-2xl bg-[var(--toggle-active)]/5 border border-[var(--track-beige)]/10 flex items-center justify-between">
-                <div>
-                  <div className="text-2xl font-medium text-[var(--accent-green)]">{activeHotkey.key}</div>
+              <div className="text-xs text-[var(--toggle-active)]/75">CURRENTLY TRIGGERED HOTKEY:</div>
+              <div className="p-4 rounded-2xl bg-[var(--toggle-active)]/10 border border-[var(--toggle-active)]/15 flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="text-2xl font-medium text-[var(--accent-lavender)]">{activeHotkey.key}</div>
                   <div className="text-sm font-semibold text-[var(--toggle-active)] mt-0.5">{activeHotkey.action}</div>
                 </div>
-                <div className="text-right text-xs text-[var(--bg-cream)]/60">
+                <div className="text-right text-xs text-[var(--toggle-active)]/80 shrink-0">
                   <div>Scope: <span className="text-[var(--toggle-active)] font-semibold">{activeHotkey.scope}</span></div>
-                  <div>Latency: <span className="text-[var(--accent-lavender)] font-bold">&lt; 1ms</span></div>
+                  <div>Latency: <span className="text-[var(--accent-lavender)] font-bold tabular-nums">&lt; 1ms</span></div>
                 </div>
               </div>
 
               {/* Console log output */}
-              <div className="bg-[var(--ink)]/60 rounded-2xl p-4 border border-[var(--track-beige)]/5 space-y-2 text-xs font-mono">
+              <div className="bg-[var(--ink)]/50 rounded-2xl p-4 border border-[var(--toggle-active)]/10 space-y-2 text-xs font-mono">
                 <div className="text-[var(--accent-lavender)] flex items-center gap-1.5">
-                  <Check className="w-3.5 h-3.5" /> physical_key_event: {activeHotkey.key} (event.code)
+                  <Check className="w-3.5 h-3.5 shrink-0" /> <span>physical_key_event: {activeHotkey.key} (event.code)</span>
                 </div>
-                <div className="text-[var(--toggle-active)]/90 pl-5 border-l border-[var(--track-beige)]/20 py-1">
+                <div className="text-[var(--toggle-active)]/90 pl-4 border-l border-[var(--toggle-active)]/25 py-1">
                   {activeHotkey.simulatedMessage}
                 </div>
-                <div className="text-[var(--bg-cream)]/50 pt-2 flex items-center justify-between text-[11px]">
+                <div className="text-[var(--toggle-active)]/70 pt-2 flex items-center justify-between gap-2 text-[11px]">
                   <span>Status: Executed in 0.002s</span>
-                  <span className="text-[var(--accent-green)]">No Mouse Required</span>
+                  <span className="text-[var(--accent-lavender)] font-semibold">No Mouse Required</span>
                 </div>
               </div>
             </div>
 
             {/* Quick Benefits Bullet List */}
-            <div className="space-y-3 pt-2 text-xs text-[var(--bg-cream)]/80 font-sans">
+            <div className="space-y-3 pt-2 text-xs text-[var(--toggle-active)]/85 font-sans">
               <div className="flex items-start gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent-green)] mt-1.5 shrink-0" />
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent-lavender)] mt-1.5 shrink-0" />
                 <span><strong className="text-[var(--toggle-active)]">Sub-3s Order Settlement:</strong> Cashiers complete 300+ orders during peak rush without touching the mouse.</span>
               </div>
               <div className="flex items-start gap-2">

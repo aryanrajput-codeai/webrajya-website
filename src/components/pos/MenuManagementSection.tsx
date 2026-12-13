@@ -85,10 +85,10 @@ export function MenuManagementSection() {
 
                   <button
                     onClick={() => toggleStock(item.id)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 ${
                       item.inStock
                         ? "bg-[var(--accent-green)] text-[var(--toggle-active)] border border-[var(--ink)] shadow-xs"
-                        : "bg-[var(--accent-green)] text-[var(--toggle-active)] border border-[var(--ink)] shadow-xs"
+                        : "bg-[var(--accent-lavender)] text-[var(--ink-on-lavender)] border border-[var(--ink)] shadow-xs"
                     }`}
                   >
                     {item.inStock ? (
@@ -97,7 +97,7 @@ export function MenuManagementSection() {
                       </>
                     ) : (
                       <>
-                        <AlertCircle className="w-3.5 h-3.5 text-[var(--toggle-active)]" /> Out of Stock
+                        <AlertCircle className="w-3.5 h-3.5 text-[var(--ink-on-lavender)]" /> Out of Stock
                       </>
                     )}
                   </button>

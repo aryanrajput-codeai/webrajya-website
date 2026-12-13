@@ -107,7 +107,7 @@ export function InvoiceCounterMockup() {
                 Register #01 Active
               </span>
             </div>
-            <span className="text-[10px] text-[var(--text-label)] font-mono">Invoice #WR-IN-2026-0418 • Fast Billing</span>
+            <span className="text-[10px] text-[var(--toggle-active)]/80 font-mono">Invoice #WR-IN-2026-0418 • Fast Billing</span>
           </div>
         </div>
 
@@ -180,21 +180,22 @@ export function InvoiceCounterMockup() {
 
           {/* Cart Table */}
           <div className="bg-[var(--toggle-active)] rounded-2xl border border-[var(--track-beige)] shadow-xs overflow-hidden">
-            <div className="p-3 bg-[var(--track-beige)] border-b border-[var(--track-beige)] grid grid-cols-12 text-[11px] font-mono text-[var(--text-muted)] font-semibold">
+            <div className="p-3 bg-[var(--track-beige)] border-b border-[var(--track-beige)] grid grid-cols-12 gap-1 text-[11px] font-mono text-[var(--text-muted)] font-semibold">
               <span className="col-span-5">Item & Code</span>
-              <span className="col-span-3 text-center">Qty</span>
-              <span className="col-span-2 text-right">Rate</span>
-              <span className="col-span-2 text-right">Total</span>
+              <span className="col-span-4 sm:col-span-3 text-center">Qty</span>
+              <span className="hidden sm:block sm:col-span-2 text-right">Rate</span>
+              <span className="col-span-3 sm:col-span-2 text-right">Total</span>
             </div>
 
             <div className="divide-y divide-[var(--track-beige)] max-h-[220px] overflow-y-auto">
               {items.map(item => (
-                <div key={item.id} className="p-3 grid grid-cols-12 items-center text-xs hover:bg-[var(--bg-cream)] transition-colors">
-                  <div className="col-span-5">
+                <div key={item.id} className="p-3 grid grid-cols-12 gap-1 items-center text-xs hover:bg-[var(--bg-cream)] transition-colors">
+                  <div className="col-span-5 min-w-0 pr-1">
                     <span className="font-bold text-[var(--ink)] block truncate">{item.name}</span>
-                    <div className="flex items-center gap-2 text-[10px] font-mono text-[var(--text-muted)]">
+                    <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] font-mono text-[var(--text-muted)]">
                       <span>{item.code}</span>
-                      <span>•</span>
+                      <span className="hidden sm:inline">•</span>
+                      <span className="sm:hidden">· ₹{item.price}</span>
                       <span>GST {item.gstPct}%</span>
                       {item.discountPct > 0 && (
                         <span className="text-[var(--accent-green)] font-bold">-{item.discountPct}%</span>
@@ -202,33 +203,33 @@ export function InvoiceCounterMockup() {
                     </div>
                   </div>
 
-                  <div className="col-span-3 flex items-center justify-center gap-1.5">
+                  <div className="col-span-4 sm:col-span-3 flex items-center justify-center gap-1 sm:gap-1.5">
                     <button
                       onClick={() => updateQty(item.id, -1)}
-                      className="w-6 h-6 rounded-lg bg-[var(--track-beige)] border border-[var(--track-beige)] flex items-center justify-center text-[var(--ink)] hover:bg-[var(--track-beige)] cursor-pointer"
+                      className="w-6 h-6 rounded-lg bg-[var(--track-beige)] border border-[var(--track-beige)] flex items-center justify-center text-[var(--ink)] cursor-pointer shrink-0"
                     >
                       <Minus className="w-3 h-3" />
                     </button>
-                    <span className="font-mono font-bold w-6 text-center">{item.qty}</span>
+                    <span className="font-mono font-bold w-5 text-center tabular-nums">{item.qty}</span>
                     <button
                       onClick={() => updateQty(item.id, 1)}
-                      className="w-6 h-6 rounded-lg bg-[var(--track-beige)] border border-[var(--track-beige)] flex items-center justify-center text-[var(--ink)] hover:bg-[var(--track-beige)] cursor-pointer"
+                      className="w-6 h-6 rounded-lg bg-[var(--track-beige)] border border-[var(--track-beige)] flex items-center justify-center text-[var(--ink)] cursor-pointer shrink-0"
                     >
                       <Plus className="w-3 h-3" />
                     </button>
                   </div>
 
-                  <div className="col-span-2 text-right font-mono text-[var(--text-muted)]">
+                  <div className="hidden sm:block sm:col-span-2 text-right font-mono text-[var(--text-muted)] tabular-nums">
                     ₹{item.price}
                   </div>
 
-                  <div className="col-span-2 text-right flex items-center justify-end gap-2 font-mono">
+                  <div className="col-span-3 sm:col-span-2 text-right flex items-center justify-end gap-1.5 font-mono tabular-nums">
                     <span className="font-bold text-[var(--ink)]">
                       ₹{Math.round(item.qty * item.price * (1 - item.discountPct / 100))}
                     </span>
                     <button
                       onClick={() => removeItem(item.id)}
-                      className="text-[var(--text-label)] hover:text-[var(--ink)] transition-colors cursor-pointer"
+                      className="text-[var(--text-label)] hover:text-[var(--ink)] transition-colors cursor-pointer shrink-0"
                       title="Remove line item"
                     >
                       <Trash2 className="w-3.5 h-3.5" />

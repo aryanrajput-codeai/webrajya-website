@@ -22,7 +22,7 @@ export function PaymentsAndQrSection() {
           <div className="p-8 rounded-3xl bg-[var(--toggle-active)] border border-[var(--ink)]/10 shadow-sm space-y-6 flex flex-col justify-between">
             <div className="space-y-4">
               <div className="w-12 h-12 rounded-2xl bg-[var(--accent-green)] text-[var(--toggle-active)] flex items-center justify-center font-bold">
-                <CreditCard className="w-6 h-6 text-[var(--accent-green)]" />
+                <CreditCard className="w-6 h-6 text-[var(--toggle-active)]" />
               </div>
 
               <h3 className="text-2xl font-bold text-[var(--ink)]">Multi-Mode Payment Terminal</h3>
@@ -46,9 +46,9 @@ export function PaymentsAndQrSection() {
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-[var(--accent-green)] text-[var(--toggle-active)] border border-[var(--track-beige)]/10 text-xs font-mono flex items-center justify-between">
+            <div className="p-4 rounded-xl bg-[var(--accent-green)] text-[var(--toggle-active)] border border-[var(--track-beige)]/10 text-xs font-mono flex items-center justify-between gap-2">
               <span className="text-[var(--toggle-active)]">Payment Settlement Speed:</span>
-              <span className="text-[var(--accent-green)] font-bold">Fast Settlement</span>
+              <span className="text-[var(--accent-lavender)] font-bold">Fast Settlement</span>
             </div>
           </div>
 
@@ -56,7 +56,7 @@ export function PaymentsAndQrSection() {
           <div className="p-8 rounded-3xl bg-[var(--toggle-active)] border border-[var(--ink)]/10 shadow-sm space-y-6 flex flex-col justify-between">
             <div className="space-y-4">
               <div className="w-12 h-12 rounded-2xl bg-[var(--accent-green)] text-[var(--toggle-active)] flex items-center justify-center font-bold">
-                <QrCode className="w-6 h-6 text-[var(--accent-green)]" />
+                <QrCode className="w-6 h-6 text-[var(--toggle-active)]" />
               </div>
 
               <h3 className="text-2xl font-bold text-[var(--ink)]">Contactless Table QR Ordering</h3>
@@ -80,9 +80,9 @@ export function PaymentsAndQrSection() {
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-[var(--accent-green)] text-[var(--toggle-active)] border border-[var(--track-beige)]/10 text-xs font-mono flex items-center justify-between">
+            <div className="p-4 rounded-xl bg-[var(--accent-green)] text-[var(--toggle-active)] border border-[var(--track-beige)]/10 text-xs font-mono flex items-center justify-between gap-2">
               <span className="text-[var(--toggle-active)]">Average Order Value Impact:</span>
-              <span className="text-[var(--accent-green)] font-bold">Enhanced Upselling</span>
+              <span className="text-[var(--accent-lavender)] font-bold">Enhanced Upselling</span>
             </div>
           </div>
 
