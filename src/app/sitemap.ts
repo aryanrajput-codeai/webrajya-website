@@ -3,6 +3,7 @@ import { SITE_CONFIG } from '@/data/config';
 import { LAUNCH_CONFIG } from '@/config/launch';
 import { LEGAL_CONFIG } from '@/config/legal';
 import { INDUSTRIES_DATA } from '@/data/industries';
+import { SUPPORT_CATEGORIES, SUPPORT_ARTICLES } from '@/data/supportArticles';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_CONFIG.siteUrl;
@@ -66,23 +67,60 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/pos`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
-      priority: 0.8,
+      priority: 0.95,
     },
     {
       url: `${baseUrl}/mygarage`,
       lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/features/kot-kitchen-display-system`,
+      lastModified: new Date(),
       changeFrequency: 'monthly',
-      priority: 0.6,
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/solutions/qsr-pos-billing`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/solutions/restaurant-pos-system`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.8,
     },
   ];
 
-  // Add the 6 Nagpur Industry Shop Pages
+  // Add Industry Pages
   Object.keys(INDUSTRIES_DATA).forEach((slug) => {
     routes.push({
       url: `${baseUrl}/industry/${slug}`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.85,
+    });
+  });
+
+  // Add Support Categories & Articles
+  SUPPORT_CATEGORIES.forEach((cat) => {
+    routes.push({
+      url: `${baseUrl}/support/${cat.slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    });
+  });
+
+  SUPPORT_ARTICLES.forEach((article) => {
+    routes.push({
+      url: `${baseUrl}/support/${article.categorySlug}/${article.slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.65,
     });
   });
 

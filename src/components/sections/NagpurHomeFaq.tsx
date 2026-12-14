@@ -9,6 +9,7 @@ import {
   AccordionContent
 } from "@/components/ui/accordion";
 import { LAUNCH_CONFIG } from "@/config/launch";
+import { FaqSchema } from "@/components/seo/FaqSchema";
 
 export function NagpurHomeFaq() {
   const FAQS = [
@@ -51,6 +52,7 @@ export function NagpurHomeFaq() {
 
   return (
     <section className="py-24 bg-[var(--toggle-active)] border-t border-[var(--ink)]/10 px-4 sm:px-6 lg:px-8">
+      <FaqSchema faqs={FAQS} />
       <div className="max-w-4xl mx-auto space-y-12">
         <div className="text-center space-y-3">
           <h2 className="text-3xl sm:text-4xl font-medium text-[var(--ink)] tracking-tight">

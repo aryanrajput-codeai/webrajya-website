@@ -84,6 +84,34 @@ export function JsonLd() {
     }
   };
 
+  // Schema for MyGarage SaaS
+  const myGarageSoftwareSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MyGarage",
+    "url": "https://webrajya.com/mygarage",
+    "operatingSystem": "Web, Windows, macOS, Android, iOS",
+    "applicationCategory": "BusinessApplication",
+    "description": "Vehicle document locker, service ledger, automated expiry alerts, and fleet management software.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "WebRajya",
+      "url": "https://webrajya.com"
+    }
+  };
+
+  const webSiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "WebRajya",
+    "url": "https://webrajya.com",
+    "publisher": {
+      "@type": "Organization",
+      "name": "WebRajya",
+      "url": "https://webrajya.com"
+    }
+  };
+
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -96,9 +124,9 @@ export function JsonLd() {
     ],
     "contactPoint": {
       "@type": "ContactPoint",
-      "telephone": "+91-9313264426",
+      "telephone": "+91-9630013483",
       "contactType": "customer service",
-      "areaServed": "IN",
+      "areaServed": ["IN", "Worldwide"],
       "availableLanguage": ["English", "Hindi"]
     }
   };
@@ -143,6 +171,14 @@ export function JsonLd() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(posSoftwareSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(myGarageSoftwareSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteSchema) }}
       />
       <script
         type="application/ld+json"
